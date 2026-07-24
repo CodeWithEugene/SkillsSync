@@ -35,7 +35,7 @@ export default function ResetPasswordPage() {
       setEmailSent(true)
       notify.success("Reset link sent", `Check ${email} — link expires in 60 minutes.`)
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "An error occurred"
+      const msg = err instanceof Error ? err.message : "Unexpected reset error. Please check your email and try again."
       setError(msg)
       notify.error("Couldn't send reset link", msg)
     } finally {

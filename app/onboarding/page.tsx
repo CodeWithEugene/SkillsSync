@@ -69,12 +69,12 @@ export default function OnboardingPage() {
       })
       if (!response.ok) {
         const data = await response.json()
-        throw new Error(data.error || "Failed to save goals")
+        throw new Error(data.error || "Unable to save your onboarding details. Please review your input and try again.")
       }
       notify.success("Profile set up", "Heading to your dashboard…")
       window.location.href = "/dashboard"
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "An error occurred"
+      const msg = err instanceof Error ? err.message : "Unexpected error saving your profile. Please try again."
       setError(msg)
       notify.error("Couldn't save profile", msg)
     } finally {
