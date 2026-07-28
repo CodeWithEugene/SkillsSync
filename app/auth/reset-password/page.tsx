@@ -64,7 +64,7 @@ export default function ResetPasswordPage() {
             <p className="text-sm text-muted-foreground">
               {emailSent
                 ? "Check your email for the reset link."
-                : "We&rsquo;ll send a link to your inbox."}
+                : "We'll send a link to your inbox."}
             </p>
           </div>
 
