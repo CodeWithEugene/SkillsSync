@@ -9,7 +9,9 @@
     "start": "next start",
     "db:migrate": "node scripts/run-migrations.mjs",
     "onet:import": "node scripts/onet-import.mjs",
-    "lipana:webhook": "node scripts/setup-lipana-webhook.mjs"
+    "lipana:webhook": "node scripts/setup-lipana-webhook.mjs",
+    "storage:reconcile": "node scripts/reconcile-coursework-storage.mjs",
+    "storage:test": "node scripts/test-storage-lifecycle.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

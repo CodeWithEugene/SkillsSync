@@ -1,24 +1,31 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from "@/lib/supabase-auth"
 import { toggleProfilePublic } from "@/lib/db"
+import { HTTP, apiError, readJsonBody } from "@/lib/api-errors"
 
 export async function POST(request: NextRequest) {
   const user = await getCurrentUser()
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  if (!user) return apiError("Unauthorized", HTTP.UNAUTHORIZED)
 
-  let isPublic: boolean
-  try {
-    const body = await request.json()
-    if (typeof body.isPublic !== "boolean") throw new Error()
-    isPublic = body.isPublic
-  } catch {
-    return NextResponse.json({ error: "Invalid body" }, { status: 400 })
+  const parsed = await readJsonBody<{ isPublic?: unknown }>(request)
+  if (!parsed.ok) return parsed.response
+
+  if (typeof parsed.data.isPublic !== "boolean") {
+    return apiError("`isPublic` must be true or false.", HTTP.BAD_REQUEST)
   }
+  const isPublic = parsed.data.isPublic
 
   try {
     await toggleProfilePublic(user.id, isPublic)
     return NextResponse.json({ isPublic })
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error) {
+    // Log the real cause, return a generic message. Passing `error.message`
+    // straight to the browser leaks database internals to anyone who can
+    // trigger a failure.
+    console.error("[profile/visibility] Toggle failed:", error)
+    return apiError(
+      "Couldn't update your sharing setting. Please try again.",
+      HTTP.INTERNAL_SERVER_ERROR,
+    )
   }
 }
