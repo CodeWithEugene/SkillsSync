@@ -32,6 +32,7 @@ const migrations = [
   "009_upload_payments.sql",
   "011_user_soc_code.sql",
   "012_private_coursework_storage.sql",
+  "013_newsletter_subscribers.sql",
 ]
 
 const connectionString =
