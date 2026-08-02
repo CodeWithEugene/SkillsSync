@@ -47,13 +47,15 @@ export function PaymentModal({ open, onClose, onSuccess }: PaymentModalProps) {
 
   // Reset state every time the modal opens
   useEffect(() => {
-    if (open) {
+    if (!open) return
+    const timer = window.setTimeout(() => {
       setPhase("form")
       setError(null)
       setStatusMessage("")
       setReference(null)
       setSubmitting(false)
-    }
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [open])
 
   // Polling loop while waiting for STK push to settle

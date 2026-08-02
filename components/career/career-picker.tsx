@@ -45,13 +45,15 @@ export function CareerPicker({
     if (value) return // Already selected; don't search
     const trimmed = query.trim()
     if (trimmed.length < 2) {
-      setSuggestions([])
-      setLoading(false)
-      return
+      const timer = window.setTimeout(() => {
+        setSuggestions([])
+        setLoading(false)
+      }, 0)
+      return () => window.clearTimeout(timer)
     }
     const reqId = ++requestIdRef.current
-    setLoading(true)
     const t = setTimeout(async () => {
+      setLoading(true)
       try {
         const res = await fetch(`/api/onet/careers?q=${encodeURIComponent(trimmed)}`)
         if (!res.ok) {

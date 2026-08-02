@@ -3,13 +3,16 @@
 import { useEffect, useState } from "react"
 
 export default function PaymentCallbackPage() {
-  const [status, setStatus] = useState<"verifying" | "success" | "failed">("verifying")
+  const [status, setStatus] = useState<"verifying" | "success" | "failed">(() => {
+    if (typeof window === "undefined") return "verifying"
+    const params = new URLSearchParams(window.location.search)
+    return params.get("reference") ? "verifying" : "failed"
+  })
 
   useEffect(() => {
     const params = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "")
     const reference = params.get("reference")
     if (!reference) {
-      setStatus("failed")
       return
     }
 
