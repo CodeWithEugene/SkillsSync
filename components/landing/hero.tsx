@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { TrustedBy } from "@/components/landing/trusted-by"
@@ -56,10 +57,11 @@ export function Hero() {
 
               {/* Skill Growth card */}
               <div className="col-span-2 relative rounded-[20px] text-white p-5 flex items-start justify-between min-h-[200px] overflow-hidden">
-                <img
+                <Image
                   src="/images/hero/skill-growth.jpeg"
                   alt=""
-                  className="absolute inset-0 size-full object-cover"
+                  fill
+                  className="absolute inset-0 object-cover"
                 />
                 <span className="font-jakarta font-bold text-lg leading-tight self-end relative z-10">
                   Skill
@@ -71,10 +73,11 @@ export function Hero() {
 
             {/* Wide chart card — grows to align its bottom with the hero buttons */}
             <div className="flex-1 relative rounded-[20px] bg-ink text-ink-foreground p-6 sm:p-7 flex items-end justify-between gap-6 min-h-[150px]">
-              <img
+              <Image
                 src="/images/hero/skill-readiness-climb.jpeg"
                 alt=""
-                className="absolute inset-0 size-full object-cover rounded-[20px]"
+                fill
+                className="absolute inset-0 object-cover rounded-[20px]"
               />
               <div className="space-y-3 min-w-0 relative z-10">
                 <div className="flex items-center gap-3">
