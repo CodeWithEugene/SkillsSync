@@ -298,6 +298,7 @@ export async function updateUserGoal(
     topPriority?: string
     courses?: string
     walletAddress?: string | null
+    onboardingCompleted?: boolean
   },
 ): Promise<UserGoal> {
   const supabase = await createClient()
@@ -314,6 +315,7 @@ export async function updateUserGoal(
   if (goalData.topPriority !== undefined) updatePayload.top_priority = goalData.topPriority
   if (goalData.courses !== undefined) updatePayload.courses = goalData.courses
   if (goalData.walletAddress !== undefined) updatePayload.wallet_address = goalData.walletAddress
+  if (goalData.onboardingCompleted !== undefined) updatePayload.onboarding_completed = goalData.onboardingCompleted
 
   const { data, error } = await supabase
     .from("user_goals")
