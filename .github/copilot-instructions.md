@@ -27,7 +27,12 @@ All Supabase queries go through typed wrapper functions in `lib/db.ts`. DB colum
 Core types: `Document`, `ExtractedSkill`, `UserGoal`.
 
 ### AI Integration (`lib/openai.ts`)
-The `openai` client points to **DeepSeek** (`https://api.deepseek.com`) using the model `deepseek-chat`, not OpenAI. The `OPENAI_API_KEY` env var holds the DeepSeek key. PDF files are explicitly rejected at analysis time; only plain-text documents are supported. Content is capped at **15,000 characters** before sending to the model.
+The project uses Google Gemini (Generative AI) via the `@google/generative-ai` client in `lib/openai.ts`.
+
+- Env var: `GEMINI_API_KEY` (required)
+- Optional override: `GEMINI_MODEL` (defaults to `gemini-2.0-flash`)
+
+Gemini accepts media (PDFs, images) directly; the helper functions `generateText` and `generateTextFromMedia` are provided in `lib/openai.ts`.
 
 Document lifecycle: upload → Supabase Storage (`coursework` bucket) → `documents` row (`PROCESSING`) → fire-and-forget `POST /api/documents/analyze` → row updated to `COMPLETED` or `FAILED` + skills inserted.
 
@@ -65,12 +70,21 @@ pnpm lint       # eslint
 ```
 NEXT_PUBLIC_SUPABASE_URL
 NEXT_PUBLIC_SUPABASE_ANON_KEY
-OPENAI_API_KEY          # DeepSeek key
-OPENAI_BASE_URL         # defaults to https://api.deepseek.com
+GEMINI_API_KEY          # Google Gemini API key (used by lib/openai.ts)
+GEMINI_MODEL            # optional, defaults to gemini-2.0-flash
 NEXT_PUBLIC_APP_URL     # used in upload route to self-call /api/documents/analyze
+DATABASE_URL or SUPABASE_DB_URL  # required for running local migrations
 ```
 
 ## Database Schema
-SQL migration scripts are in `scripts/` (run manually in Supabase SQL editor – no migration runner). RLS is enabled on all tables; policies enforce `auth.uid() = user_id`. New tables must follow the same RLS pattern.
+SQL migration scripts are in `scripts/` and a simple runner is provided at `scripts/run-migrations.mjs`.
+
+Run locally with a Postgres connection string set in `DATABASE_URL` or `SUPABASE_DB_URL`:
+
+```bash
+pnpm run db:migrate
+```
+
+RLS is enabled on all tables; policies enforce `auth.uid() = user_id`. New tables must follow the same RLS pattern.
 
 Tables: `documents`, `extracted_skills`, `user_goals` (see `scripts/001_create_tables.sql`, `003_create_user_goals.sql`).

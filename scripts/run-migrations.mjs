@@ -5,24 +5,15 @@
  * Usage: pnpm run db:migrate
  */
 import pg from "pg"
-import { readFileSync, existsSync } from "fs"
+import dotenv from "dotenv"
+import { readFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, join } from "path"
-
+dotenv.config({ path: ".env.local" })
+dotenv.config({ path: ".env" })
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
-// Load .env from project root if present
-const envPath = join(__dirname, "..", ".env")
-if (existsSync(envPath)) {
-  const env = readFileSync(envPath, "utf8")
-  for (const line of env.split("\n")) {
-    const m = line.match(/^([^#=]+)=(.*)$/)
-    if (m) {
-      const val = m[2].trim().replace(/^["']|["']$/g, "")
-      if (!process.env[m[1].trim()]) process.env[m[1].trim()] = val
-    }
-  }
-}
+
 
 // 010_onet_tables.sql is intentionally excluded — it's owned by onet-import.mjs
 // (it DROPs and rebuilds the O*NET reference tables on every run).

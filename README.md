@@ -78,7 +78,7 @@
 | Technology                                                                        | Description                          |
 | --------------------------------------------------------------------------------- | ------------------------------------ |
 | ![Supabase](https://img.shields.io/badge/Supabase-Auth_&_DB-3ECF8E?logo=supabase) | PostgreSQL database & authentication |
-| ![OpenAI](https://img.shields.io/badge/OpenAI-API-412991?logo=openai)             | AI-powered skill extraction          |
+| Gemini (Google Generative AI)                                                     | AI-powered skill extraction (server-side via `lib/openai.ts`) |
 
 ### Deployment & Analytics
 
@@ -94,9 +94,9 @@
 ### Prerequisites
 
 - **Node.js** 18.17 or later
-- **pnpm** (recommended) or npm
+- **pnpm** (required) — `pnpm-lock.yaml` is the authoritative lockfile for this repo
 - **Supabase** account
-- **OpenAI API** key (or compatible API like DeepSeek)
+- **Gemini (Google Generative AI)** API key
 
 ### Installation
 
@@ -113,26 +113,91 @@
    pnpm install
    ```
 
-3. **Set up environment variables**
+3. **Set up environment / runtime variables**
 
-   Create a `.env` file in the root directory:
+Overview: Create a local `.env` or `.env.local`. Do NOT commit secrets. The README and `env.example` list the exact env names the runtime and scripts read.
 
-   ```env
-   # Supabase
-   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+Required (runtime & scripts)
+- `NEXT_PUBLIC_SUPABASE_URL` — Supabase client URL (browser).
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase anon key (browser).
+- `DATABASE_URL` or `SUPABASE_DB_URL` — Postgres connection string used by migration scripts (`scripts/run-migrations.mjs`) and preferred for imports. Provide at least one.
+- `GEMINI_API_KEY` — Google Gemini API key (used by `lib/openai.ts`).
 
-   # OpenAI (or compatible API)
-   OPENAI_API_KEY=your_openai_api_key
-   OPENAI_BASE_URL=https://api.openai.com/v1  # or custom endpoint
+Required for server/admin tasks
+- `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key (server/admin functions, seeds). Required for admin scripts and some server flows.
 
-   # App URL
-   NEXT_PUBLIC_APP_URL=http://localhost:3000
-   ```
+App runtime / redirects
+- `NEXT_PUBLIC_APP_URL` — Optional. Used for redirects/callbacks; code falls back to `http://localhost:3000` when not set (e.g., OTP email redirect).
+
+Optional / override
+- `GEMINI_MODEL` — Optional model override (defaults to `gemini-2.0-flash`).
+
+Database import fallback (O*NET)
+- The O*NET import script (`pnpm run onet:import`) accepts, in order of precedence: `DATABASE_URL` or `SUPABASE_DB_URL`, and as a fallback `POSTGRES_URL`. Prefer `DATABASE_URL` or `SUPABASE_DB_URL` for migrations and imports; set `POSTGRES_URL` only when required by local workflows.
+
+Email (optional — required if you send mail)
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` — SMTP server credentials used by `lib/email.ts`.
+- `GMAIL_USER`, `GMAIL_APP_PASSWORD` — Development convenience (used in a few routes); not required if SMTP is configured.
+
+Payments (optional — enable only if using payments)
+- Paystack (implemented): `PAYSTACK_SECRET_KEY`, `PAYSTACK_PUBLIC_KEY`, `PAYSTACK_CALLBACK_BASE_URL`, `PAYSTACK_AMOUNT`, `PAYSTACK_CURRENCY`.
+- Lipana (implemented): `LIPANA_SECRET_KEY`, `LIPANA_WEBHOOK_SECRET`, `LIPANA_ENVIRONMENT`.
+- Note: Daraja (M-PESA) is planned but not implemented — there are no Daraja env vars in this checkout.
+
+On-chain / Base (optional)
+- `NEXT_PUBLIC_SKILLS_REGISTRY_ADDRESS` — Contract address (set after deploy).
+- `NEXT_PUBLIC_BASE_CHAIN_ID` — Chain id (e.g., `84532` = Base Sepolia, `8453` = Base mainnet).
+- `NEXT_PUBLIC_BASE_RPC_URL` — Optional RPC override.
+
+Deployment / signing (optional)
+- `PRIVATE_KEY`, `DEPLOYER_PRIVATE_KEY` — Used by contract deployment scripts (optional; keep secret).
+
+Notes & tips
+- The application currently hardcodes the Supabase storage bucket name `coursework` (see `app/api/documents/upload/route.ts` and `scripts/002_create_storage_bucket.sql`). Ensure that `coursework` exists in your Supabase project — do NOT rely on a `STORAGE_BUCKET_NAME` env var (none is used at runtime).
+- `pnpm` is the required package manager for this repo. `pnpm-lock.yaml` is authoritative — use `pnpm install`.
+- The O*NET import and migrations accept `DATABASE_URL` or `SUPABASE_DB_URL`. The O*NET script additionally recognizes `POSTGRES_URL` as a fallback.
+
+Commands
+- Install dependencies:
+```bash
+pnpm install
+```
+- Apply migrations (requires `DATABASE_URL` or `SUPABASE_DB_URL`):
+```bash
+pnpm run db:migrate
+```
+- Import O*NET tables (accepts `DATABASE_URL`/`SUPABASE_DB_URL`, fallback `POSTGRES_URL`):
+```bash
+pnpm run onet:import
+```
+- Start dev server:
+```bash
+pnpm dev
+```
+
+References
+- See `env.example` for a copyable template of the above variable names.
+- Runtime locations: `lib/openai.ts`, `lib/email.ts`, `lib/paystack.ts`, `lib/lipana.ts`, `lib/base-contract.ts`, `app/api/documents/upload/route.ts`, `scripts/run-migrations.mjs`, `scripts/onet-import.mjs`.
+
 
 4. **Set up the database**
 
-   Run the following SQL in your Supabase SQL editor:
+  There are two supported workflows to apply schema and reference-data migrations:
+
+  - Fast (recommended for automated/local runs): use the included migration runner which applies a curated set of SQL files against your Postgres connection string:
+
+    ```bash
+    # Ensure DATABASE_URL or SUPABASE_DB_URL is set in your environment (see step 3)
+    pnpm run db:migrate
+    ```
+
+    The runner is `scripts/run-migrations.mjs` and applies the following files by default:
+    - `scripts/007_wallet_address.sql`
+    - `scripts/008_onchain_attestations.sql`
+    - `scripts/009_upload_payments.sql`
+    - `scripts/011_user_soc_code.sql`
+
+  - Manual: paste the SQL from `scripts/*.sql` into the Supabase SQL Editor. Use `scripts/010_onet_tables.sql` + `pnpm onet:import` to import the O*NET dataset (see below).
 
    ```sql
    -- Documents table
@@ -172,15 +237,21 @@
    );
    ```
 
-   **Optional – Pay-per-upload (Paystack):** Add `PAYSTACK_SECRET_KEY` and `PAYSTACK_PUBLIC_KEY` (live keys from [Paystack Dashboard](https://dashboard.paystack.com)) to `.env`, run migration `scripts/009_upload_payments.sql` (via `pnpm run db:migrate` or Supabase SQL Editor). Set your Paystack webhook URL to `https://your-domain.com/api/payments/webhook` for `charge.success` events.
+  **Optional – Pay-per-upload (Paystack / Lipana):** The repository contains support for Paystack and Lipana payment flows (see `lib/paystack.ts` and `lib/lipana.ts`) and schema in `scripts/009_upload_payments.sql`.
 
-   **Optional – Skills on Base (wallet + on-chain attestations):** Run migrations `scripts/007_wallet_address.sql` and `scripts/008_onchain_attestations.sql` either by:
+  If you prefer to apply only the payments migration after configuring keys in your `.env`, run:
 
-   - **Option A:** Adding your Supabase Postgres connection string to `.env` as `DATABASE_URL` (Dashboard → Project Settings → Database → Connection string URI), then running:
-     ```bash
-     pnpm run db:migrate
-     ```
-   - **Option B:** Opening the Supabase SQL Editor and running the contents of each file in order. For pay-per-upload, also run `scripts/009_upload_payments.sql`.
+  ```bash
+  pnpm run db:migrate
+  ```
+
+  Note: a migration runner exists (`scripts/run-migrations.mjs`).
+
+  **Payments status:**
+
+  - **Current (implemented):** Pay-per-upload flows using Paystack and Lipana are implemented and wired into the codebase (`lib/paystack.ts`, `lib/lipana.ts`) and the payments schema (`scripts/009_upload_payments.sql`).
+  - **Planned:** Daraja (Kenya M-PESA) support is planned but not yet implemented; there are no Daraja-specific env vars or code in the repo. Do not remove or replace Paystack/Lipana guidance until Daraja migration code lands.
+
 
 5. **Run the development server**
 
