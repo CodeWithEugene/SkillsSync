@@ -16,13 +16,24 @@ CREATE INDEX IF NOT EXISTS idx_upload_payments_user_status_consumed
 
 ALTER TABLE public.upload_payments ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Users can view own upload_payments"
+  ON public.upload_payments;
+
 CREATE POLICY "Users can view own upload_payments"
   ON public.upload_payments FOR SELECT TO authenticated
   USING (auth.uid() = user_id);
 
+
+DROP POLICY IF EXISTS "Users can insert own upload_payments"
+  ON public.upload_payments;
+
 CREATE POLICY "Users can insert own upload_payments"
   ON public.upload_payments FOR INSERT TO authenticated
   WITH CHECK (auth.uid() = user_id);
+
+
+DROP POLICY IF EXISTS "Users can update own upload_payments"
+  ON public.upload_payments;
 
 CREATE POLICY "Users can update own upload_payments"
   ON public.upload_payments FOR UPDATE TO authenticated
