@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { HTTP, apiError } from "@/lib/api-errors"
 import { getCurrentUser } from "@/lib/supabase-auth"
 import { getOccupationByCode, getRequiredSkillsForOccupation } from "@/lib/onet"
 
@@ -7,11 +8,11 @@ export async function GET(
   { params }: { params: Promise<{ soc: string }> },
 ) {
   const user = await getCurrentUser()
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  if (!user) return apiError("Unauthorized", HTTP.UNAUTHORIZED)
 
   const { soc } = await params
   if (!/^[0-9]{2}-[0-9]{4}\.[0-9]{2}$/.test(soc)) {
-    return NextResponse.json({ error: "Invalid SOC code" }, { status: 400 })
+    return apiError("Invalid SOC code", HTTP.BAD_REQUEST)
   }
 
   try {
@@ -20,11 +21,11 @@ export async function GET(
       getRequiredSkillsForOccupation(soc),
     ])
     if (!occupation) {
-      return NextResponse.json({ error: "Occupation not found" }, { status: 404 })
+      return apiError("Occupation not found", HTTP.NOT_FOUND)
     }
     return NextResponse.json({ occupation, skills })
   } catch (error) {
     console.error("[onet/required-skills]", error)
-    return NextResponse.json({ error: "Failed to load required skills" }, { status: 500 })
+    return apiError("Failed to load required skills", HTTP.INTERNAL_SERVER_ERROR)
   }
 }
