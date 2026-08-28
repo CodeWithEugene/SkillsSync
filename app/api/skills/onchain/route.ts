@@ -1,6 +1,8 @@
 import { createClient } from "@/lib/supabase/server"
 import { getOnchainAttestation, upsertOnchainAttestation } from "@/lib/db"
 import { NextResponse } from "next/server"
+import { HASH_32_RE, HTTP, apiError, readJsonBody } from "@/lib/api-errors"
+import { BASE_MAINNET_CHAIN_ID, BASE_SEPOLIA_CHAIN_ID } from "@/lib/base-contract"
 
 export async function GET() {
   try {
@@ -10,9 +12,11 @@ export async function GET() {
     } = await supabase.auth.getUser()
 
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+      return apiError("Unauthorized", HTTP.UNAUTHORIZED)
     }
 
+    // `null` with a 200 is deliberate: "you haven't recorded one yet" is a
+    // valid answer to this question, not a missing resource.
     const attestation = await getOnchainAttestation(user.id)
     if (!attestation) {
       return NextResponse.json({ attestation: null })
@@ -30,10 +34,7 @@ export async function GET() {
     })
   } catch (error) {
     console.error("[skills/onchain] GET error:", error)
-    return NextResponse.json(
-      { error: "Failed to get onchain attestation" },
-      { status: 500 }
-    )
+    return apiError("Failed to get onchain attestation", HTTP.INTERNAL_SERVER_ERROR)
   }
 }
 
@@ -45,20 +46,37 @@ export async function POST(request: Request) {
     } = await supabase.auth.getUser()
 
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+      return apiError("Unauthorized", HTTP.UNAUTHORIZED)
     }
 
-    const body = await request.json()
-    const { txHash, profileHash, chainId } = body as {
+    const parsed = await readJsonBody<{
       txHash?: string
       profileHash?: string
       chainId?: number
-    }
+    }>(request)
+    if (!parsed.ok) return parsed.response
+
+    const { txHash, profileHash, chainId } = parsed.data
 
     if (!txHash || !profileHash || chainId == null) {
-      return NextResponse.json(
-        { error: "txHash, profileHash, and chainId are required" },
-        { status: 400 }
+      return apiError(
+        "txHash, profileHash, and chainId are required",
+        HTTP.BAD_REQUEST,
+      )
+    }
+
+    // This row is what we later show as proof, so reject anything that isn't a
+    // real hash rather than storing junk and failing at display time.
+    if (!HASH_32_RE.test(txHash)) {
+      return apiError("That transaction hash isn't valid.", HTTP.BAD_REQUEST)
+    }
+    if (!HASH_32_RE.test(profileHash)) {
+      return apiError("That profile hash isn't valid.", HTTP.BAD_REQUEST)
+    }
+    if (chainId !== BASE_MAINNET_CHAIN_ID && chainId !== BASE_SEPOLIA_CHAIN_ID) {
+      return apiError(
+        "Attestations are only supported on Base mainnet and Base Sepolia.",
+        HTTP.BAD_REQUEST,
       )
     }
 
@@ -78,9 +96,6 @@ export async function POST(request: Request) {
     })
   } catch (error) {
     console.error("[skills/onchain] POST error:", error)
-    return NextResponse.json(
-      { error: "Failed to save onchain attestation" },
-      { status: 500 }
-    )
+    return apiError("Failed to save onchain attestation", HTTP.INTERNAL_SERVER_ERROR)
   }
 }

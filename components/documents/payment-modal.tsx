@@ -128,7 +128,7 @@ export function PaymentModal({ open, onClose, onSuccess }: PaymentModalProps) {
       })
       const data = await res.json()
       if (!res.ok || !data.reference) {
-        throw new Error(data.error || "Failed to start payment")
+        throw new Error(data.error || "Unable to start payment. Please confirm your phone number and try again.")
       }
       setReference(data.reference)
       setStatusMessage(data.message ?? "Approve the M-PESA prompt on your phone.")
@@ -138,7 +138,7 @@ export function PaymentModal({ open, onClose, onSuccess }: PaymentModalProps) {
         "Check your phone and approve the M-PESA pop-up.",
       )
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Something went wrong."
+      const msg = e instanceof Error ? e.message : "Unable to start payment. Please review your details and try again."
       setError(msg)
       notify.error("Couldn't start payment", msg)
     } finally {

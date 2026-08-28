@@ -83,7 +83,7 @@ export default function CompareClient() {
       })
       const data = await res.json()
       if (!res.ok) {
-        const msg = data.error ?? "Something went wrong."
+        const msg = data.error ?? "Unable to analyse this job description. Please try again."
         setError(msg)
         notify.error("Match analysis failed", msg)
         return
