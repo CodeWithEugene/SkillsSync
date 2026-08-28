@@ -38,7 +38,7 @@ export function CareerGoalCard({
         body: JSON.stringify({ socCode: picked.socCode }),
       })
       const data = await res.json()
-      if (!res.ok) throw new Error(data.error ?? "Failed to update career")
+      if (!res.ok) throw new Error(data.error ?? "Unable to save your career goal. Please try again.")
       setSocCode(data.socCode)
       setSocTitle(data.socTitle)
       setEditing(false)
