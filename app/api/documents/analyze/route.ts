@@ -6,6 +6,8 @@ import {
   SOFTWARE_ENGINEERING_INSIGHTS,
 } from "@/lib/software-engineering-insights"
 import { NextResponse } from "next/server"
+import { HTTP, apiError, isUuid, readJsonBody, upstreamStatus } from "@/lib/api-errors"
+import { COURSEWORK_BUCKET, storagePathFromLegacyUrl } from "@/lib/coursework-storage"
 
 // Gemini inline-data limit is ~20 MB request size. Cap at 18 MB to leave headroom
 // for headers + the prompt text.
@@ -13,15 +15,31 @@ const MAX_INLINE_BYTES = 18 * 1024 * 1024
 
 export async function POST(request: Request) {
   try {
-    const { documentId } = await request.json()
+    const parsed = await readJsonBody<{ documentId?: string }>(request)
+    if (!parsed.ok) return parsed.response
+    const { documentId } = parsed.data
 
     if (!documentId) {
-      return NextResponse.json({ error: "Document ID required" }, { status: 400 })
+      return apiError("Document ID required", HTTP.BAD_REQUEST)
+    }
+    // Guard the uuid cast so a malformed id is a 400, not a Postgres-thrown 500.
+    if (!isUuid(documentId)) {
+      return apiError("That document ID isn't valid.", HTTP.BAD_REQUEST)
     }
 
     const supabase = await createClient()
 
-    // Fetch document from database
+    // Signed-out callers would otherwise be told "document not found" (RLS hides
+    // every row from them), which is misleading — say 401 instead.
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+    if (!user) {
+      return apiError("Unauthorized", HTTP.UNAUTHORIZED)
+    }
+
+    // Fetch document from database. RLS restricts this to the caller's own rows,
+    // so somebody else's document correctly reads as "not found".
     const { data: document, error: docError } = await supabase
       .from("documents")
       .select("*")
@@ -29,13 +47,16 @@ export async function POST(request: Request) {
       .single()
 
     if (docError || !document) {
-      return NextResponse.json({ error: "Document not found" }, { status: 404 })
+      return apiError("Document not found", HTTP.NOT_FOUND)
     }
 
     const filename = (document.filename ?? (document as { file_name?: string }).file_name ?? "").trim()
     if (!filename) {
       await updateDocumentStatus(documentId, "FAILED")
-      return NextResponse.json({ error: "Document has no filename", status: "FAILED" }, { status: 400 })
+      return NextResponse.json(
+        { error: "Document has no filename", status: "FAILED" },
+        { status: HTTP.BAD_REQUEST },
+      )
     }
 
     const isPdf = filename.toLowerCase().endsWith(".pdf")
@@ -82,10 +103,41 @@ export async function POST(request: Request) {
     }
 
     // ── Standard AI extraction (PDF + plain-text/doc/docx) ─────────────────
-    const fileResponse = await fetch(document.file_url)
-    if (!fileResponse.ok) {
+    // The bucket is private, so read the object through the caller's session
+    // rather than fetching a URL. Storage RLS confines this to their own folder.
+    const storagePath =
+      document.storage_path ?? storagePathFromLegacyUrl(document.file_url)
+
+    if (!storagePath) {
+      console.error("[skillsync] Document has no storage path:", documentId)
       await updateDocumentStatus(documentId, "FAILED")
-      return NextResponse.json({ error: "Failed to fetch document" }, { status: 500 })
+      return apiError("This document's file is missing.", HTTP.NOT_FOUND)
+    }
+
+    // Downloading is an upstream call, so a failure here is 502 —
+    // "we couldn't get your file back", not "our code is broken".
+    let fileBlob: Blob
+    try {
+      const { data, error: downloadError } = await supabase.storage
+        .from(COURSEWORK_BUCKET)
+        .download(storagePath)
+
+      if (downloadError || !data) {
+        console.error("[skillsync] Storage download failed:", downloadError)
+        await updateDocumentStatus(documentId, "FAILED")
+        // "Object not found" means the stored file is gone; anything else is an
+        // upstream problem.
+        const missing = /not.?found/i.test(downloadError?.message ?? "")
+        return apiError(
+          "Failed to fetch document",
+          missing ? HTTP.NOT_FOUND : HTTP.BAD_GATEWAY,
+        )
+      }
+      fileBlob = data
+    } catch (fetchError) {
+      console.error("[skillsync] Storage fetch failed:", fetchError)
+      await updateDocumentStatus(documentId, "FAILED")
+      return apiError("Failed to fetch document", upstreamStatus(fetchError))
     }
 
     const baseInstructions = `Analyze the attached coursework/document and extract skills, technologies, and competencies demonstrated. Return a JSON array with the following structure:
@@ -111,35 +163,47 @@ Return only valid JSON array, no markdown formatting.`
 
     let responseText: string
 
-    if (isPdf) {
-      // Send the PDF directly to Gemini — it reads layout, tables, even handwriting.
-      const buffer = Buffer.from(await fileResponse.arrayBuffer())
-      if (buffer.byteLength > MAX_INLINE_BYTES) {
-        await updateDocumentStatus(documentId, "FAILED")
-        return NextResponse.json(
-          {
-            error: `PDF is too large (${(buffer.byteLength / 1024 / 1024).toFixed(1)} MB). Max 18 MB.`,
-            status: "FAILED",
-          },
-          { status: 400 },
+    try {
+      if (isPdf) {
+        // Send the PDF directly to Gemini — it reads layout, tables, even handwriting.
+        const buffer = Buffer.from(await fileBlob.arrayBuffer())
+        if (buffer.byteLength > MAX_INLINE_BYTES) {
+          await updateDocumentStatus(documentId, "FAILED")
+          // The file is bigger than we accept — 413, not a generic 400.
+          return NextResponse.json(
+            {
+              error: `PDF is too large (${(buffer.byteLength / 1024 / 1024).toFixed(1)} MB). Max 18 MB.`,
+              status: "FAILED",
+            },
+            { status: HTTP.PAYLOAD_TOO_LARGE },
+          )
+        }
+        responseText = await generateTextFromMedia(
+          baseInstructions,
+          { mimeType: "application/pdf", base64: buffer.toString("base64") },
+          systemInstruction,
         )
+      } else {
+        // Plain text path — used for .txt, and (best-effort) .doc/.docx.
+        const fileContent = await fileBlob.text()
+        const limitedContent = fileContent.substring(0, 15000)
+        const prompt = `${baseInstructions}\n\nDocument content:\n${limitedContent}`
+        responseText = await generateText(prompt, systemInstruction)
       }
-      responseText = await generateTextFromMedia(
-        baseInstructions,
-        { mimeType: "application/pdf", base64: buffer.toString("base64") },
-        systemInstruction,
+    } catch (aiError) {
+      // Gemini being rate-limited, unconfigured or unreachable is not our bug:
+      // 429 / 503 / 502 as appropriate, so the client knows retrying may work.
+      console.error("[skillsync] AI request failed:", aiError)
+      await updateDocumentStatus(documentId, "FAILED")
+      return apiError(
+        "The skill extraction service is unavailable right now. Please try again shortly.",
+        upstreamStatus(aiError),
       )
-    } else {
-      // Plain text path — used for .txt, and (best-effort) .doc/.docx.
-      const fileContent = await fileResponse.text()
-      const limitedContent = fileContent.substring(0, 15000)
-      const prompt = `${baseInstructions}\n\nDocument content:\n${limitedContent}`
-      responseText = await generateText(prompt, systemInstruction)
     }
 
     if (!responseText) {
       await updateDocumentStatus(documentId, "FAILED")
-      return NextResponse.json({ error: "No response from AI" }, { status: 500 })
+      return apiError("No response from AI", HTTP.BAD_GATEWAY)
     }
 
     // Parse the JSON response
@@ -156,7 +220,16 @@ Return only valid JSON array, no markdown formatting.`
     } catch (parseError) {
       console.error("[skillsync] Failed to parse AI response:", parseError)
       await updateDocumentStatus(documentId, "FAILED")
-      return NextResponse.json({ error: "Failed to parse AI response" }, { status: 500 })
+      // The upstream model answered with something we can't use → 502.
+      return apiError("Failed to parse AI response", HTTP.BAD_GATEWAY)
+    }
+
+    // A well-formed JSON reply that isn't the array we asked for is still an
+    // unusable upstream response — catch it before the loop below.
+    if (!Array.isArray(skills)) {
+      console.error("[skillsync] AI response was not an array:", responseText.slice(0, 200))
+      await updateDocumentStatus(documentId, "FAILED")
+      return apiError("Failed to parse AI response", HTTP.BAD_GATEWAY)
     }
 
     // Store extracted skills in database
@@ -201,6 +274,6 @@ Return only valid JSON array, no markdown formatting.`
     return NextResponse.json({ status: "COMPLETED", skillsCount: skills.length })
   } catch (error) {
     console.error("[skillsync] Error analyzing document:", error)
-    return NextResponse.json({ error: "Failed to analyze document" }, { status: 500 })
+    return apiError("Failed to analyze document", HTTP.INTERNAL_SERVER_ERROR)
   }
 }

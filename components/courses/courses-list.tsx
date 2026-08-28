@@ -160,7 +160,7 @@ export default function CoursesList({ initialCourses }: { initialCourses: Course
       })
       if (!res.ok) {
         const data = await res.json().catch(() => ({}))
-        throw new Error(data.error || "Couldn't add course")
+        throw new Error(data.error || "Unable to add course. Please try again.")
       }
       const { course } = await res.json()
       setCourses((prev) => [course, ...prev])
@@ -170,7 +170,7 @@ export default function CoursesList({ initialCourses }: { initialCourses: Course
     } catch (err) {
       notify.error(
         "Couldn't add course",
-        err instanceof Error ? err.message : "Try again.",
+        err instanceof Error ? err.message : "Unable to add course. Please try again.",
       )
     }
   }
@@ -184,7 +184,7 @@ export default function CoursesList({ initialCourses }: { initialCourses: Course
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status }),
       })
-      if (!res.ok) throw new Error("update failed")
+      if (!res.ok) throw new Error("Unable to update course status. Please retry.")
     } catch {
       // Revert optimistic update
       if (previous) {
@@ -201,12 +201,12 @@ export default function CoursesList({ initialCourses }: { initialCourses: Course
     setCourses((prev) => prev.filter((c) => c.id !== id))
     try {
       const res = await fetch(`/api/courses/${id}`, { method: "DELETE" })
-      if (!res.ok) throw new Error("delete failed")
+      if (!res.ok) throw new Error("Unable to delete course. Please try again.")
       notify.success("Course removed", course?.name ?? undefined)
     } catch {
       // Revert
       if (course) setCourses((prev) => [course, ...prev])
-      notify.error("Couldn't delete course", "Try again in a moment.")
+      notify.error("Couldn't delete course", "Unable to remove the course. Please try again.")
     }
   }
 

@@ -1,8 +1,19 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Github, Linkedin, Twitter, ArrowRight } from "lucide-react"
+import { Github } from "lucide-react"
+import { NewsletterForm } from "@/components/landing/newsletter-form"
 
-const COLUMNS = [
+const REPO_URL = "https://github.com/CodeWithEugene/SkillsSync"
+
+// Every href below resolves to something real: an existing section on this page,
+// an existing route, a mailto, or the public repository. About Us, Blog, Careers,
+// Guides, Status and Terms of Use previously pointed at "#" — there is no page or
+// official URL for any of them, so they were removed rather than left as dead
+// links. Re-add each one only when its destination actually exists.
+const COLUMNS: Array<{
+  title: string
+  links: Array<{ label: string; href: string; external?: boolean }>
+}> = [
   {
     title: "Product",
     links: [
@@ -15,37 +26,35 @@ const COLUMNS = [
   },
   {
     title: "Company",
-    links: [
-      { label: "About Us", href: "#" },
-      { label: "Blog", href: "#" },
-      { label: "Careers", href: "#" },
-      { label: "Contact", href: "mailto:hello@skillssync.xyz" },
-    ],
+    links: [{ label: "Contact", href: "mailto:hello@skillssync.xyz" }],
   },
   {
     title: "Resources",
     links: [
-      { label: "Documentation", href: "#" },
-      { label: "Guides", href: "#" },
+      { label: "Documentation", href: `${REPO_URL}#readme`, external: true },
+      { label: "Source Code", href: REPO_URL, external: true },
       { label: "Support", href: "mailto:hello@skillssync.xyz" },
-      { label: "Status", href: "#" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Use", href: "#" },
-      { label: "Cookie Policy", href: "#" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Cookie Policy", href: "/privacy#cookies" },
     ],
   },
 ]
 
-const SOCIALS = [
-  { Icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-  { Icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { Icon: Github, href: "https://github.com", label: "GitHub" },
-]
+// Only accounts that can actually be verified as belonging to this project. The
+// repository is confirmed public; no official SkillSync Twitter/X or LinkedIn
+// account exists, so those icons were removed instead of pointing at a platform
+// home page.
+const SOCIALS = [{ Icon: Github, href: REPO_URL, label: "SkillSync on GitHub" }]
+
+// Shared so keyboard focus is visible on the dark background for every link in
+// the columns, not just on hover.
+const LINK_CLASS =
+  "inline-block text-sm text-white/60 hover:text-white transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
 
 export function LandingFooter({ year }: { year: number }) {
   return (
@@ -77,30 +86,8 @@ export function LandingFooter({ year }: { year: number }) {
               made for the African graduate.
             </p>
 
-            {/* Newsletter */}
-            <div className="max-w-sm mx-auto lg:mx-0">
-              <h3 className="text-sm font-jakarta font-bold mb-2.5">
-                Stay In The Loop
-              </h3>
-              <form className="flex items-center gap-2">
-                <label htmlFor="footer-email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="footer-email"
-                  type="email"
-                  placeholder="you@email.com"
-                  className="flex-1 min-w-0 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#007AFF] transition-colors"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="inline-flex items-center justify-center size-[42px] shrink-0 rounded-full bg-[#007AFF] text-white hover:bg-[#0070e0] transition-colors"
-                >
-                  <ArrowRight className="size-5" />
-                </button>
-              </form>
-            </div>
+            {/* Newsletter — client island so the footer stays a server component */}
+            <NewsletterForm />
           </div>
 
           {/* Link columns */}
@@ -109,16 +96,27 @@ export function LandingFooter({ year }: { year: number }) {
               <div key={col.title}>
                 <h3 className="text-sm font-jakarta font-bold mb-4">{col.title}</h3>
                 <ul className="space-y-3">
-                  {col.links.map((l) => (
-                    <li key={l.label}>
-                      <Link
-                        href={l.href}
-                        className="text-sm text-white/60 hover:text-white transition-colors"
-                      >
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
+                  {col.links.map((l) =>
+                    l.external ? (
+                      <li key={l.label}>
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={LINK_CLASS}
+                        >
+                          {l.label}
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      </li>
+                    ) : (
+                      <li key={l.label}>
+                        <Link href={l.href} className={LINK_CLASS}>
+                          {l.label}
+                        </Link>
+                      </li>
+                    ),
+                  )}
                 </ul>
               </div>
             ))}
@@ -139,10 +137,10 @@ export function LandingFooter({ year }: { year: number }) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={label}
-                className="inline-flex items-center justify-center size-9 rounded-full border border-white/20 text-white/60 hover:text-white hover:border-white/40 transition-colors"
+                aria-label={`${label} (opens in a new tab)`}
+                className="inline-flex items-center justify-center size-9 rounded-full border border-white/20 text-white/60 hover:text-white hover:border-white/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
               >
-                <Icon className="size-4" />
+                <Icon className="size-4" aria-hidden="true" />
               </a>
             ))}
           </div>

@@ -110,7 +110,7 @@ async function seedDocumentsAndSkills(userId) {
   const docs = [
     {
       filename: "Alex_Rivera_Resume_2025.txt",
-      file_url: "https://uhgejyqqwefbpwxvnjqi.supabase.co/storage/v1/object/public/coursework/demo/resume.txt",
+      storage_path: "demo/resume.txt",
       status:   "COMPLETED",
       upload_date: new Date("2026-01-10T09:15:00Z").toISOString(),
       skills: [
@@ -126,7 +126,7 @@ async function seedDocumentsAndSkills(userId) {
     },
     {
       filename: "CS_Transcript_2025.txt",
-      file_url: "https://uhgejyqqwefbpwxvnjqi.supabase.co/storage/v1/object/public/coursework/demo/transcript.txt",
+      storage_path: "demo/transcript.txt",
       status:   "COMPLETED",
       upload_date: new Date("2026-01-18T14:30:00Z").toISOString(),
       skills: [
@@ -140,7 +140,7 @@ async function seedDocumentsAndSkills(userId) {
     },
     {
       filename: "Internship_Project_Report.txt",
-      file_url: "https://uhgejyqqwefbpwxvnjqi.supabase.co/storage/v1/object/public/coursework/demo/report.txt",
+      storage_path: "demo/report.txt",
       status:   "COMPLETED",
       upload_date: new Date("2026-02-02T11:00:00Z").toISOString(),
       skills: [
@@ -163,7 +163,7 @@ async function seedDocumentsAndSkills(userId) {
       .insert({
         user_id:     userId,
         filename:    doc.filename,
-        file_url:    doc.file_url,
+        storage_path: doc.storage_path,
         status:      doc.status,
         upload_date: doc.upload_date,
       })
