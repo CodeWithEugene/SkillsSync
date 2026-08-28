@@ -74,7 +74,7 @@ export default function RegisterPage() {
         window.location.href = "/onboarding"
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "An error occurred"
+      const msg = err instanceof Error ? err.message : "Unexpected sign-up error. Please try again."
       setError(msg)
       notify.error("Sign-up failed", msg)
       setIsLoading(false)
@@ -92,7 +92,7 @@ export default function RegisterPage() {
       })
       if (error) throw error
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "An error occurred")
+      setError(err instanceof Error ? err.message : "Unexpected sign-up error. Please try again.")
       setIsGoogleLoading(false)
     }
   }

@@ -104,7 +104,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
     setLinkError(null)
     try {
       const nonceRes = await fetch("/api/profile/wallet/nonce")
-      if (!nonceRes.ok) throw new Error("Failed to get nonce")
+      if (!nonceRes.ok) throw new Error("Unable to get wallet nonce. Please refresh and try again.")
       const { nonce } = await nonceRes.json()
       const message = getWalletLinkMessage(nonce)
       const signature = await signMessageAsync({ message })
@@ -115,7 +115,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
       })
       if (!linkRes.ok) {
         const err = await linkRes.json().catch(() => ({}))
-        throw new Error(err.error || "Failed to link wallet")
+        throw new Error(err.error || "Unable to link wallet. Please review your wallet and try again.")
       }
       setLinkedAddress(address.toLowerCase())
       notify.success(
@@ -123,7 +123,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
         `${address.slice(0, 6)}…${address.slice(-4)} is now bound to your account.`,
       )
     } catch (e) {
-      const message = e instanceof Error ? e.message : "Failed to link wallet"
+      const message = e instanceof Error ? e.message : "Unable to link wallet. Please review your wallet and try again."
       setLinkError(message)
       // Skip noisy toast for user-rejected signature ("User rejected the request")
       if (!/reject/i.test(message)) {
@@ -173,7 +173,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
         }, 4000)
       }
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Record failed"
+      const msg = e instanceof Error ? e.message : "Unable to record on Base. Please try again."
       console.error("Record on Base failed:", e)
       if (!/reject/i.test(msg)) {
         notify.error("Couldn't record on Base", msg)

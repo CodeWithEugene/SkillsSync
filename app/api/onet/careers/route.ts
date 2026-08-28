@@ -1,10 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server"
+import { HTTP, apiError } from "@/lib/api-errors"
 import { getCurrentUser } from "@/lib/supabase-auth"
 import { searchOccupations } from "@/lib/onet"
 
 export async function GET(request: NextRequest) {
   const user = await getCurrentUser()
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  if (!user) return apiError("Unauthorized", HTTP.UNAUTHORIZED)
 
   const q = request.nextUrl.searchParams.get("q")?.trim() ?? ""
   if (q.length < 2) return NextResponse.json({ careers: [] })
@@ -14,6 +15,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ careers })
   } catch (error) {
     console.error("[onet/careers]", error)
-    return NextResponse.json({ error: "Failed to search careers" }, { status: 500 })
+    return apiError("Failed to search careers", HTTP.INTERNAL_SERVER_ERROR)
   }
 }

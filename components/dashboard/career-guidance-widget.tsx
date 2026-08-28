@@ -93,7 +93,7 @@ export function CareerGuidanceWidget({
     try {
       const res = await fetch("/api/career-guidance", { method: "POST" })
       const data = await res.json()
-      if (!res.ok) throw new Error(data.error || "Failed to generate guidance")
+      if (!res.ok) throw new Error(data.error || "Unable to generate guidance. Please try again.")
       setGuidance(data)
       notify.success(
         "Guidance ready",

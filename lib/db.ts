@@ -4,7 +4,14 @@ export type Document = {
   id: string
   userId: string
   filename: string
-  fileUrl: string
+  /**
+   * Key of the object inside the private `coursework` bucket, e.g.
+   * `<user_id>/<timestamp>.pdf`. Never a URL — the bucket is private, so files
+   * are reached with a short-lived signed URL or a server-side download.
+   * Null only for legacy rows whose object is missing (see the reconciliation
+   * report in scripts/reconcile-coursework-storage.mjs).
+   */
+  storagePath: string | null
   status: "PROCESSING" | "COMPLETED" | "FAILED"
   uploadDate: string
 }
@@ -73,7 +80,7 @@ function mapDocumentFromDb(doc: any): Document {
     id: doc.id,
     userId: doc.user_id,
     filename: doc.filename,
-    fileUrl: doc.file_url,
+    storagePath: doc.storage_path ?? null,
     status: doc.status,
     uploadDate: doc.upload_date,
   }
@@ -140,14 +147,23 @@ function mapSkillHistoryFromDb(row: any): SkillHistory {
   }
 }
 
-export async function createDocument(userId: string, filename: string, fileUrl: string): Promise<Document> {
+/**
+ * Record an uploaded document. `storagePath` is the object key inside the
+ * private `coursework` bucket — deliberately not a URL, so no publicly
+ * fetchable link is ever persisted.
+ */
+export async function createDocument(
+  userId: string,
+  filename: string,
+  storagePath: string,
+): Promise<Document> {
   const supabase = await createClient()
   const { data, error } = await supabase
     .from("documents")
     .insert({
       user_id: userId,
       filename,
-      file_url: fileUrl,
+      storage_path: storagePath,
       status: "PROCESSING",
     })
     .select()
@@ -177,6 +193,39 @@ export async function updateDocumentStatus(
   const { error } = await supabase.from("documents").update({ status }).eq("id", documentId)
 
   if (error) throw error
+}
+
+/**
+ * Queue an orphaned storage object for a later retry.
+ *
+ * Called when a document row was deleted but its file could not be removed from
+ * the bucket. Best-effort by design: the user's delete already succeeded, so a
+ * failure to enqueue must not surface as an error. The reconciliation report
+ * (scripts/reconcile-coursework-storage.mjs) is the backstop that catches
+ * anything this misses.
+ */
+export async function enqueueStorageCleanup(
+  userId: string,
+  storagePath: string,
+  documentId: string | null,
+  lastError: string,
+): Promise<void> {
+  try {
+    const supabase = await createClient()
+    await supabase.from("storage_cleanup_tasks").insert({
+      user_id: userId,
+      bucket: "coursework",
+      storage_path: storagePath,
+      document_id: documentId,
+      last_error: lastError.slice(0, 500),
+      attempts: 1,
+      last_attempt_at: new Date().toISOString(),
+    })
+  } catch (err) {
+    // A duplicate pending task for the same path hits the unique index — that's
+    // the desired outcome (already queued), not a problem worth reporting.
+    console.error("[storage-cleanup] Could not enqueue cleanup task:", err)
+  }
 }
 
 export async function createExtractedSkill(
@@ -298,6 +347,7 @@ export async function updateUserGoal(
     topPriority?: string
     courses?: string
     walletAddress?: string | null
+    onboardingCompleted?: boolean
   },
 ): Promise<UserGoal> {
   const supabase = await createClient()
@@ -314,6 +364,7 @@ export async function updateUserGoal(
   if (goalData.topPriority !== undefined) updatePayload.top_priority = goalData.topPriority
   if (goalData.courses !== undefined) updatePayload.courses = goalData.courses
   if (goalData.walletAddress !== undefined) updatePayload.wallet_address = goalData.walletAddress
+  if (goalData.onboardingCompleted !== undefined) updatePayload.onboarding_completed = goalData.onboardingCompleted
 
   const { data, error } = await supabase
     .from("user_goals")
@@ -756,13 +807,20 @@ export async function updateCourse(
   return mapCourseFromDb(data)
 }
 
-export async function deleteCourse(courseId: string, userId: string): Promise<void> {
+/**
+ * Delete a course. Returns false when no row matched — either it never existed
+ * or it belongs to another user — so the caller can answer 404 instead of
+ * reporting a success that didn't happen.
+ */
+export async function deleteCourse(courseId: string, userId: string): Promise<boolean> {
   const supabase = await createClient()
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("courses")
     .delete()
     .eq("id", courseId)
     .eq("user_id", userId)
+    .select("id")
 
   if (error) throw error
+  return (data?.length ?? 0) > 0
 }
