@@ -25,7 +25,7 @@ export function Reveal({ children }: { children: React.ReactNode }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
     if (!desktop.matches || reduce.matches) return
 
-    setActive(true)
+    const timer = window.setTimeout(() => setActive(true), 0)
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -38,7 +38,10 @@ export function Reveal({ children }: { children: React.ReactNode }) {
       { threshold: 0, rootMargin: "-12% 0px -12% 0px" },
     )
     io.observe(el)
-    return () => io.disconnect()
+    return () => {
+      io.disconnect()
+      window.clearTimeout(timer)
+    }
   }, [])
 
   const transform =
