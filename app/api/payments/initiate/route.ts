@@ -6,6 +6,7 @@ import {
   paystackChargeMobileMoney,
 } from "@/lib/paystack"
 import { NextResponse } from "next/server"
+import { HTTP, apiError, readJsonBody } from "@/lib/api-errors"
 
 /**
  * Direct M-PESA STK push — no Paystack hosted page.
@@ -20,29 +21,42 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser()
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+      return apiError("Unauthorized", HTTP.UNAUTHORIZED)
     }
 
-    const body = await request.json()
-    const phoneRaw = body?.phone
+    const parsed = await readJsonBody<{ phone?: string }>(request)
+    if (!parsed.ok) return parsed.response
+
+    const phoneRaw = parsed.data?.phone
     if (!phoneRaw || typeof phoneRaw !== "string" || phoneRaw.trim().length < 8) {
-      return NextResponse.json(
-        { error: "A valid M-PESA phone number is required." },
-        { status: 400 }
-      )
+      return apiError("A valid M-PESA phone number is required.", HTTP.BAD_REQUEST)
     }
 
     const email = (user.email ?? "").trim()
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json(
-        { error: "Your account needs a valid email. Add one in account settings." },
-        { status: 400 }
+      return apiError(
+        "Your account needs a valid email. Add one in account settings.",
+        HTTP.BAD_REQUEST,
       )
     }
 
     const reference = `up_${user.id.slice(0, 8)}_${Date.now()}`
-    const amount = getPaystackAmount()
-    const currency = getPaystackCurrency()
+
+    // These throw when PAYSTACK_SECRET_KEY isn't configured. That's a
+    // deployment problem, so 503 ("we can't serve this right now") is honest —
+    // and it stops us creating a payment row we can never charge against.
+    let amount: number
+    let currency: string
+    try {
+      amount = getPaystackAmount()
+      currency = getPaystackCurrency()
+    } catch (configError) {
+      console.error("[payments/initiate] Paystack not configured:", configError)
+      return apiError(
+        "Payments are temporarily unavailable. Please try again later.",
+        HTTP.SERVICE_UNAVAILABLE,
+      )
+    }
 
     await createUploadPayment(user.id, reference, amount)
 
@@ -60,7 +74,7 @@ export async function POST(request: Request) {
       console.error("[payments/initiate] charge error:", err)
       const message =
         err instanceof Error ? err.message : "Couldn't reach Paystack"
-      return NextResponse.json({ error: message }, { status: 502 })
+      return apiError(message, HTTP.BAD_GATEWAY)
     }
 
     // Charge.status is 'pay_offline' | 'send_pin' | 'pending' | 'success' | 'failed' …
@@ -74,8 +88,8 @@ export async function POST(request: Request) {
         "Approve the M-PESA prompt on your phone to complete payment.",
     })
   } catch (err) {
+    // Log the detail; don't hand raw internal messages to the browser.
     console.error("[payments/initiate]", err)
-    const message = err instanceof Error ? err.message : "Failed to initiate payment"
-    return NextResponse.json({ error: message }, { status: 500 })
+    return apiError("Failed to initiate payment", HTTP.INTERNAL_SERVER_ERROR)
   }
 }

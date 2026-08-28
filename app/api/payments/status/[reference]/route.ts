@@ -5,6 +5,7 @@ import {
 } from "@/lib/db"
 import { paystackVerifyTransaction } from "@/lib/paystack"
 import { NextResponse } from "next/server"
+import { HTTP, apiError } from "@/lib/api-errors"
 
 /**
  * Polled by the payment modal during STK-push waiting state.
@@ -26,13 +27,13 @@ export async function GET(
       data: { user },
     } = await supabase.auth.getUser()
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+      return apiError("Unauthorized", HTTP.UNAUTHORIZED)
     }
 
     const { reference } = await params
     const payment = await getUploadPaymentByReference(reference)
     if (!payment || payment.userId !== user.id) {
-      return NextResponse.json({ error: "Not found" }, { status: 404 })
+      return apiError("Not found", HTTP.NOT_FOUND)
     }
 
     // Already settled in our DB
@@ -61,6 +62,6 @@ export async function GET(
     return NextResponse.json({ status: "pending" })
   } catch (err) {
     console.error("[payments/status]", err)
-    return NextResponse.json({ error: "Failed to get status" }, { status: 500 })
+    return apiError("Failed to get status", HTTP.INTERNAL_SERVER_ERROR)
   }
 }
