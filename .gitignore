@@ -30,3 +30,9 @@ yarn-error.log*
 next-env.d.ts
 .env*.local
 .env.local
+# Foundry generated artifacts
+/contracts/out/
+/contracts/cache/
+
+# Android build output
+/android/**/build/
