@@ -14,6 +14,7 @@ import {
 } from "@/lib/onet"
 import { generateText } from "@/lib/openai"
 import { NextResponse } from "next/server"
+import { HTTP, apiError, upstreamStatus } from "@/lib/api-errors"
 
 export async function GET() {
   try {
@@ -21,13 +22,13 @@ export async function GET() {
     const {
       data: { user },
     } = await supabase.auth.getUser()
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    if (!user) return apiError("Unauthorized", HTTP.UNAUTHORIZED)
 
     const guidance = await getCareerGuidance(user.id)
     return NextResponse.json(guidance)
   } catch (error) {
     console.error("[career-guidance] GET", error)
-    return NextResponse.json({ error: "Failed to fetch guidance" }, { status: 500 })
+    return apiError("Failed to fetch guidance", HTTP.INTERNAL_SERVER_ERROR)
   }
 }
 
@@ -59,23 +60,22 @@ export async function POST() {
     const {
       data: { user },
     } = await supabase.auth.getUser()
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    if (!user) return apiError("Unauthorized", HTTP.UNAUTHORIZED)
 
     const [skills, userGoal] = await Promise.all([
       getExtractedSkills(user.id),
       getUserGoal(user.id),
     ])
 
+    // These two aren't malformed requests — the account simply isn't in a state
+    // where guidance can be generated yet. 409 Conflict is the precise code.
     if (!userGoal) {
-      return NextResponse.json(
-        { error: "Please complete onboarding first." },
-        { status: 400 },
-      )
+      return apiError("Please complete onboarding first.", HTTP.CONFLICT)
     }
     if (skills.length === 0) {
-      return NextResponse.json(
-        { error: "No skills found. Upload and analyze a document first." },
-        { status: 400 },
+      return apiError(
+        "No skills found. Upload and analyze a document first.",
+        HTTP.CONFLICT,
       )
     }
 
@@ -84,20 +84,17 @@ export async function POST() {
     let socTitle = userGoal.socTitle
     if (!socCode) {
       if (!userGoal.careerGoal) {
-        return NextResponse.json(
-          { error: "No career goal set. Please complete onboarding first." },
-          { status: 400 },
+        return apiError(
+          "No career goal set. Please complete onboarding first.",
+          HTTP.CONFLICT,
         )
       }
       const resolved = await lazyResolveSocCode(user.id, userGoal.careerGoal)
       if (!resolved) {
-        return NextResponse.json(
-          {
-            error:
-              `Couldn't match "${userGoal.careerGoal}" to a known career. ` +
-              `Update your career goal on the Goals page to pick a specific occupation.`,
-          },
-          { status: 400 },
+        return apiError(
+          `Couldn't match "${userGoal.careerGoal}" to a known career. ` +
+            `Update your career goal on the Goals page to pick a specific occupation.`,
+          HTTP.NOT_FOUND,
         )
       }
       socCode = resolved.socCode
@@ -105,18 +102,19 @@ export async function POST() {
     }
 
     // ── Pull O*NET required skills ──────────────────────────────────────────
+    // The saved SOC code points at an occupation we don't hold — that's a
+    // missing resource (404), not a malformed request (400).
     const occupation = await getOccupationByCode(socCode)
     if (!occupation) {
-      return NextResponse.json(
-        { error: "Career not found in O*NET. Update your goal." },
-        { status: 400 },
-      )
+      return apiError("Career not found in O*NET. Update your goal.", HTTP.NOT_FOUND)
     }
     const requiredSkills = await getRequiredSkillsForOccupation(socCode, 3.0)
     if (requiredSkills.length === 0) {
-      return NextResponse.json(
-        { error: "No required skills available for this career." },
-        { status: 500 },
+      // The occupation exists but we have no benchmark rows for it — reference
+      // data we don't have, so 404 rather than blaming the server with a 500.
+      return apiError(
+        "No required skills available for this career.",
+        HTTP.NOT_FOUND,
       )
     }
 
@@ -163,12 +161,23 @@ Return ONLY valid JSON in this exact shape (no markdown fences):
 }
 Use the EXACT required-skill names from the list above as keys in "matches" and "gapSuggestions".`
 
-    const responseText = await generateText(
-      prompt,
-      "You are a career intelligence advisor. Output strict JSON only.",
-    )
+    let responseText: string
+    try {
+      responseText = await generateText(
+        prompt,
+        "You are a career intelligence advisor. Output strict JSON only.",
+      )
+    } catch (aiError) {
+      // Rate limit / unconfigured / unreachable — 429, 503 or 502, never 500.
+      console.error("[career-guidance] AI request failed:", aiError)
+      return apiError(
+        "The guidance service is unavailable right now. Please try again shortly.",
+        upstreamStatus(aiError),
+      )
+    }
+
     if (!responseText) {
-      return NextResponse.json({ error: "No response from AI" }, { status: 500 })
+      return apiError("No response from AI", HTTP.BAD_GATEWAY)
     }
 
     let parsed: {
@@ -180,7 +189,8 @@ Use the EXACT required-skill names from the list above as keys in "matches" and 
     try {
       parsed = JSON.parse(responseText)
     } catch {
-      return NextResponse.json({ error: "Failed to parse AI response" }, { status: 500 })
+      // The model replied with something unusable → upstream failure, not ours.
+      return apiError("Failed to parse AI response", HTTP.BAD_GATEWAY)
     }
 
     // ── Deterministic computation ──────────────────────────────────────────
@@ -240,6 +250,6 @@ Use the EXACT required-skill names from the list above as keys in "matches" and 
     return NextResponse.json(guidance)
   } catch (error) {
     console.error("[career-guidance] POST", error)
-    return NextResponse.json({ error: "Failed to generate guidance" }, { status: 500 })
+    return apiError("Failed to generate guidance", HTTP.INTERNAL_SERVER_ERROR)
   }
 }

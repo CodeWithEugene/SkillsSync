@@ -42,7 +42,7 @@ export default function LoginPage() {
         body: JSON.stringify({ email: otpEmail, action: "send" }),
       })
       const data = await res.json()
-      if (!res.ok || !data.success) throw new Error(data.error || "Failed to send OTP")
+      if (!res.ok || !data.success) throw new Error(data.error || "Unable to send OTP. Confirm your email address and try again.")
       setOtpSent(true)
       notify.success("OTP sent", `Check ${otpEmail} for the code.`)
     } catch (err: any) {
@@ -63,7 +63,7 @@ export default function LoginPage() {
         body: JSON.stringify({ email: otpEmail, action: "verify", code: otpCode }),
       })
       const data = await res.json()
-      if (!res.ok || !data.success) throw new Error(data.error || "Failed to verify OTP")
+      if (!res.ok || !data.success) throw new Error(data.error || "OTP verification failed. Check the code and submit again.")
       window.location.href = data.redirect || "/dashboard"
     } catch (err: any) {
       setOtpError(err.message)
@@ -96,7 +96,7 @@ export default function LoginPage() {
         window.location.href = "/dashboard"
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "An error occurred"
+      const msg = err instanceof Error ? err.message : "Unexpected sign-in error. Please refresh and try again."
       setError(msg)
       notify.error("Sign-in failed", msg)
     } finally {
@@ -115,7 +115,7 @@ export default function LoginPage() {
       })
       if (error) throw error
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "An error occurred")
+      setError(err instanceof Error ? err.message : "Unexpected sign-in error. Please refresh and try again.")
       setIsGoogleLoading(false)
     }
   }

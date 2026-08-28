@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server"
 import { getDocuments } from "@/lib/db"
 import { NextResponse } from "next/server"
+import { HTTP, apiError } from "@/lib/api-errors"
 
 export async function GET() {
   try {
@@ -10,13 +11,13 @@ export async function GET() {
     } = await supabase.auth.getUser()
 
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+      return apiError("Unauthorized", HTTP.UNAUTHORIZED)
     }
 
     const documents = await getDocuments(user.id)
     return NextResponse.json(documents)
   } catch (error) {
     console.error("[v0] Error fetching documents:", error)
-    return NextResponse.json({ error: "Failed to fetch documents" }, { status: 500 })
+    return apiError("Failed to fetch documents", HTTP.INTERNAL_SERVER_ERROR)
   }
 }
