@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server"
 import { getSkillHistory } from "@/lib/db"
 import { NextResponse } from "next/server"
+import { HTTP, apiError } from "@/lib/api-errors"
 
 export async function GET() {
   try {
@@ -9,12 +10,12 @@ export async function GET() {
       data: { user },
     } = await supabase.auth.getUser()
 
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    if (!user) return apiError("Unauthorized", HTTP.UNAUTHORIZED)
 
     const history = await getSkillHistory(user.id)
     return NextResponse.json(history)
   } catch (error) {
     console.error("[skillsync] Error fetching skill history:", error)
-    return NextResponse.json({ error: "Failed to fetch skill history" }, { status: 500 })
+    return apiError("Failed to fetch skill history", HTTP.INTERNAL_SERVER_ERROR)
   }
 }

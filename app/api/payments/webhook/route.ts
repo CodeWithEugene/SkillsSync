@@ -1,6 +1,7 @@
 import { markUploadPaymentCompletedByReference } from "@/lib/db"
 import { paystackVerifyWebhookSignature } from "@/lib/paystack"
 import { NextResponse } from "next/server"
+import { HTTP, apiError } from "@/lib/api-errors"
 
 export async function POST(request: Request) {
   try {
@@ -8,10 +9,19 @@ export async function POST(request: Request) {
     const signature = request.headers.get("x-paystack-signature") ?? ""
 
     if (!paystackVerifyWebhookSignature(rawBody, signature)) {
-      return NextResponse.json({ error: "Invalid signature" }, { status: 401 })
+      return apiError("Invalid signature", HTTP.UNAUTHORIZED)
     }
 
-    const payload = JSON.parse(rawBody) as { event?: string; data?: { reference?: string } }
+    // A signed-but-unparseable body will never become parseable, so answer 400.
+    // Returning 500 here would make Paystack retry the same broken payload.
+    let payload: { event?: string; data?: { reference?: string } }
+    try {
+      payload = JSON.parse(rawBody) as { event?: string; data?: { reference?: string } }
+    } catch {
+      console.error("[payments/webhook] Unparseable payload")
+      return apiError("Malformed webhook payload", HTTP.BAD_REQUEST)
+    }
+
     if (payload.event !== "charge.success") {
       return NextResponse.json({ received: true })
     }
@@ -23,7 +33,8 @@ export async function POST(request: Request) {
     await markUploadPaymentCompletedByReference(reference)
     return NextResponse.json({ received: true })
   } catch (err) {
+    // Deliberately 500: our database write failed, so Paystack *should* retry.
     console.error("[payments/webhook]", err)
-    return NextResponse.json({ error: "Webhook error" }, { status: 500 })
+    return apiError("Webhook error", HTTP.INTERNAL_SERVER_ERROR)
   }
 }
