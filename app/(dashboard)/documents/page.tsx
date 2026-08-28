@@ -25,12 +25,21 @@ export default function DocumentsPage() {
   // After successful payment redirect: show document upload
   useEffect(() => {
     if (typeof window === "undefined") return
-    const params = new URLSearchParams(window.location.search)
-    if (params.get("payment") === "success") {
-      setHasCredit(true)
-      setShowPaymentModal(false)
-      setShowUpload(true)
-      window.history.replaceState({}, "", "/documents")
+
+    const url = new URL(window.location.href)
+    if (url.searchParams.get("payment") === "success") {
+      url.searchParams.delete("payment")
+
+      const cleanUrl = `${url.pathname}${url.searchParams.toString() ? `?${url.searchParams.toString()}` : ""}${url.hash}`
+      window.history.replaceState({}, "", cleanUrl)
+
+      const timer = window.setTimeout(() => {
+        setHasCredit(true)
+        setShowPaymentModal(false)
+        setShowUpload(true)
+      }, 0)
+
+      return () => window.clearTimeout(timer)
     }
   }, [])
 
@@ -63,12 +72,42 @@ export default function DocumentsPage() {
   }
 
   useEffect(() => {
-    fetchDocuments()
+    const timer = window.setTimeout(() => {
+      void (async () => {
+        try {
+          const response = await fetch("/api/documents")
+          if (response.ok) {
+            const data = await response.json()
+            setDocuments(data)
+          }
+        } catch (error) {
+          console.error("[v0] Failed to fetch documents:", error)
+        } finally {
+          setIsLoading(false)
+        }
+      })()
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [])
 
   useEffect(() => {
     if (showUpload || showPaymentModal) return
-    fetchCredits()
+    const timer = window.setTimeout(() => {
+      void (async () => {
+        try {
+          const res = await fetch("/api/payments/credits")
+          if (res.ok) {
+            const data = await res.json()
+            setHasCredit(data.hasCredit)
+          } else {
+            setHasCredit(false)
+          }
+        } catch {
+          setHasCredit(false)
+        }
+      })()
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [showUpload, showPaymentModal])
 
   const handleDelete = async (doc: Document) => {

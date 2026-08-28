@@ -75,8 +75,8 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
 
   useEffect(() => {
     if (!linkedAddress) {
-      setVerifiedOnChain(null)
-      return
+      const timer = window.setTimeout(() => setVerifiedOnChain(null), 0)
+      return () => window.clearTimeout(timer)
     }
     const fetchVerified = async () => {
       try {

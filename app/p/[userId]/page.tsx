@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { getPublicUserProfile } from "@/lib/db"
 import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
@@ -182,9 +183,9 @@ export default async function PublicProfilePage({ params }: PageProps) {
         <footer className="border-t border-border pt-6 text-center">
           <p className="text-xs text-muted-foreground">
             Powered by{" "}
-            <a href="/" className="font-semibold text-foreground underline decoration-border hover:decoration-primary underline-offset-4">
+            <Link href="/" className="font-semibold text-foreground underline decoration-border hover:decoration-primary underline-offset-4">
               SkillSync
-            </a>
+            </Link>
             {" "}— evidence-based skill tracking for African students.
           </p>
         </footer>

@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { Play, Plus, X } from "lucide-react"
 import { useState, useEffect, useCallback } from "react"
 
@@ -39,10 +40,11 @@ export function ServicesIntro() {
           <div className="grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
             {/* Left — dark stat card */}
             <div className="lg:col-span-4 relative overflow-hidden rounded-[30px] bg-ink text-ink-foreground p-8 sm:p-9 flex flex-col min-h-[340px] sm:min-h-[382px]">
-              <img
+              <Image
                 src="/images/service-intro/students-skills-bg.jpeg"
                 alt=""
-                className="absolute inset-0 size-full object-cover"
+                fill
+                className="absolute inset-0 object-cover"
               />
               <div
                 aria-hidden
@@ -56,10 +58,12 @@ export function ServicesIntro() {
                 <div className="flex items-center shrink-0">
                   <div className="flex items-center">
                     {[0, 1, 2, 3].map((i) => (
-                      <img
+                      <Image
                         key={i}
                         src={`/images/avatars/student-${i}.jpeg`}
                         alt=""
+                        width={40}
+                        height={40}
                         className="size-8 sm:size-10 rounded-full ring-2 ring-black/30 object-cover -ml-2 first:ml-0"
                       />
                     ))}
@@ -87,10 +91,11 @@ export function ServicesIntro() {
             <div className="lg:col-span-8 relative rounded-[30px] bg-[#c7c8ca] dark:bg-[#26262b] min-h-[300px] sm:min-h-[382px] flex items-center justify-center px-8 group cursor-pointer w-full">
               {/* Image clipped to rounded corners */}
               <div className="absolute inset-0 overflow-hidden rounded-[30px]">
-                <img
+                <Image
                   src={YT_THUMB}
                   alt=""
-                  className="absolute inset-0 size-full object-cover"
+                  fill
+                  className="absolute inset-0 object-cover"
                 />
                 <div className="absolute inset-0 bg-black/25 dark:bg-black/45" />
               </div>
