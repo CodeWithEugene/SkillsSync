@@ -7,9 +7,12 @@
     "dev": "next dev",
     "lint": "eslint .",
     "start": "next start",
+    "test": "vitest run",
     "db:migrate": "node scripts/run-migrations.mjs",
     "onet:import": "node scripts/onet-import.mjs",
-    "lipana:webhook": "node scripts/setup-lipana-webhook.mjs"
+    "lipana:webhook": "node scripts/setup-lipana-webhook.mjs",
+    "storage:reconcile": "node scripts/reconcile-coursework-storage.mjs",
+    "storage:test": "node scripts/test-storage-lifecycle.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -83,6 +86,7 @@
     "postcss": "^8.5",
     "tailwindcss": "^4.1.9",
     "tw-animate-css": "1.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^2.1.8"
   }
 }
