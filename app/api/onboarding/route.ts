@@ -1,6 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
-import { createUserGoal } from "@/lib/db"
+import { createUserGoal, getUserGoal, updateUserGoal } from "@/lib/db"
+import { HTTP, apiError, isUniqueViolation, readJsonBody } from "@/lib/api-errors"
+import { onboardingSchema } from "@/lib/validations"
 
 export async function POST(request: NextRequest) {
   try {
@@ -10,35 +12,48 @@ export async function POST(request: NextRequest) {
     } = await supabase.auth.getUser()
 
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+      return apiError("Unauthorized", HTTP.UNAUTHORIZED)
     }
 
-    const body = await request.json()
-    const {
-      careerGoal,
-      socCode,
-      socTitle,
-      educationLevel,
-      currentStudy,
-      studyYear,
-      topPriority,
-      courses,
-    } = body
+    const parsed = await readJsonBody<unknown>(request)
+    if (!parsed.ok) return parsed.response
 
-    const userGoal = await createUserGoal(user.id, {
-      careerGoal,
-      socCode: socCode || null,
-      socTitle: socTitle || null,
-      educationLevel,
-      currentStudy,
-      studyYear,
-      topPriority,
-      courses,
-    })
+    const validation = onboardingSchema.safeParse(parsed.data)
+    if (!validation.success) {
+      const issue = validation.error.issues[0]
+      return apiError(issue?.message || "Invalid onboarding payload.", HTTP.BAD_REQUEST)
+    }
 
-    return NextResponse.json(userGoal)
+    const payload = validation.data
+    const existingGoal = await getUserGoal(user.id)
+
+    const goalPayload = {
+      careerGoal: payload.careerGoal,
+      socCode: payload.socCode ?? null,
+      socTitle: payload.socTitle ?? null,
+      educationLevel: payload.educationLevel,
+      currentStudy: payload.currentStudy,
+      studyYear: payload.studyYear,
+      topPriority: payload.topPriority,
+      courses: payload.courses,
+    }
+
+    const userGoal = existingGoal
+      ? await updateUserGoal(user.id, {
+          ...goalPayload,
+          onboardingCompleted: true,
+        })
+      : await createUserGoal(user.id, goalPayload)
+
+    return NextResponse.json(userGoal, { status: existingGoal ? 200 : 201 })
   } catch (error) {
+    if (isUniqueViolation(error)) {
+      return apiError(
+        "You've already completed onboarding. Edit your answers on the Goals page.",
+        HTTP.CONFLICT,
+      )
+    }
     console.error("Error saving user goals:", error)
-    return NextResponse.json({ error: "Failed to save goals" }, { status: 500 })
+    return apiError("Failed to save goals", HTTP.INTERNAL_SERVER_ERROR)
   }
 }
