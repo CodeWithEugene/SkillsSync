@@ -1,0 +1,99 @@
+export type SignInContext = {
+  location?: string
+  device?: string
+  browser?: string
+}
+
+function header(headers: Headers, name: string) {
+  return headers.get(name)?.trim() || ""
+}
+
+function decodeValue(value: string) {
+  try {
+    return decodeURIComponent(value.replace(/\+/g, " ")).trim()
+  } catch {
+    return value.trim()
+  }
+}
+
+function countryName(code: string) {
+  if (!/^[a-z]{2}$/i.test(code) || /^XX|T1|A1|A2$/i.test(code)) return ""
+  try {
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(code.toUpperCase()) || ""
+  } catch {
+    return code.toUpperCase()
+  }
+}
+
+export function parseLocation(headers: Headers) {
+  const city = decodeValue(
+    header(headers, "x-vercel-ip-city") || header(headers, "cf-ipcity"),
+  )
+  const country = countryName(
+    header(headers, "x-vercel-ip-country") || header(headers, "cf-ipcountry"),
+  )
+  if (city && country) return `${city}, ${country}`
+  return city || country || ""
+}
+
+function stripQuotes(value: string) {
+  return value.replace(/^"+|"+$/g, "").trim()
+}
+
+export function parseBrowser(ua: string, chUa = "") {
+  const brands = [...chUa.matchAll(/"([^"]+)";v="([\d.]+)"/g)]
+  const brand = brands.find(
+    ([, name]) => name !== "Chromium" && !/not.?a.?brand/i.test(name),
+  )
+  if (brand) return `${brand[1]} ${brand[2]}`.trim()
+
+  const rules: Array<[RegExp, string]> = [
+    [/Edg(?:e|A|iOS)?\/([\d.]+)/, "Edge"],
+    [/OPR\/([\d.]+)/, "Opera"],
+    [/Firefox\/([\d.]+)/, "Firefox"],
+    [/Chrome\/([\d.]+)/, "Chrome"],
+    [/Version\/([\d.]+).*Safari/, "Safari"],
+    [/Safari\/([\d.]+)/, "Safari"],
+  ]
+  for (const [re, name] of rules) {
+    if (name === "Chrome" && /Edg|OPR\//.test(ua)) continue
+    const match = ua.match(re)
+    if (match) return `${name} ${match[1].split(".")[0]}`
+  }
+  return ""
+}
+
+export function parseDevice(ua: string, headers: Headers) {
+  const model = stripQuotes(header(headers, "sec-ch-ua-model"))
+  if (model) return model
+  const platform = stripQuotes(header(headers, "sec-ch-ua-platform"))
+  if (/iPad/.test(ua)) return "iPad"
+  if (/iPhone/.test(ua)) return "iPhone"
+  if (/Android/i.test(ua)) {
+    const android = ua.match(/Android [^;]*; ([^)]+)\)/i)
+    const label = android?.[1]?.replace(/^wv;?\s*/i, "").trim()
+    if (label && label !== "K") return label
+    return "Android phone"
+  }
+  if (/Macintosh|Mac OS X/.test(ua) || platform === "macOS") return "Mac"
+  if (/Windows/.test(ua) || platform === "Windows") return "Windows PC"
+  if (/CrOS/.test(ua) || platform === "Chrome OS") return "Chromebook"
+  if (/Linux/.test(ua) || platform === "Linux") return "Linux"
+  return platform
+}
+
+export function signInContextFromHeaders(headers: Headers): SignInContext {
+  const ua = header(headers, "user-agent")
+  const location = parseLocation(headers)
+  const device = parseDevice(ua, headers)
+  const browser = parseBrowser(ua, header(headers, "sec-ch-ua"))
+  return {
+    ...(location ? { location } : {}),
+    ...(device ? { device } : {}),
+    ...(browser ? { browser } : {}),
+  }
+}
+
+export function signInContextFromRequest(request: Request): SignInContext {
+  return signInContextFromHeaders(request.headers)
+}

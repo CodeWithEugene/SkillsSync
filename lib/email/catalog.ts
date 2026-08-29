@@ -1,5 +1,5 @@
 import { appUrl, EMAIL_SITE } from "./brand"
-import { renderEmailHtml, type EmailContent } from "./layout"
+import { renderEmailHtml, type EmailContent, type EmailFact } from "./layout"
 
 export const EMAIL_KINDS = [
   "signup",
@@ -43,6 +43,9 @@ export type EmailParams = {
   otpCode?: string
   actionUrl?: string
   unsubscribeUrl?: string
+  location?: string
+  device?: string
+  browser?: string
 }
 
 type Spec = {
@@ -60,6 +63,14 @@ function shortWallet(addr: string) {
   const a = addr.trim()
   if (a.length < 12) return a
   return `${a.slice(0, 6)}…${a.slice(-4)}`
+}
+
+function signInFacts(params: EmailParams): EmailFact[] {
+  const facts: EmailFact[] = []
+  if (params.location) facts.push({ label: "Location", value: params.location })
+  if (params.device) facts.push({ label: "Device", value: params.device })
+  if (params.browser) facts.push({ label: "Browser", value: params.browser })
+  return facts
 }
 
 export function emailSpec(kind: EmailKind, params: EmailParams = {}): Spec {
@@ -98,6 +109,7 @@ export function emailSpec(kind: EmailKind, params: EmailParams = {}): Spec {
         firstName,
         title: "New Sign-In",
         body: "Someone just signed in to your SkillsSync account. If that was you, no action is needed. If it was not you, change your password from You immediately, and write to hello@skillssync.xyz if you need the account locked.",
+        facts: signInFacts(params),
         ctaLabel: "Open Home",
         ctaUrl: `${app}/dashboard`,
       },

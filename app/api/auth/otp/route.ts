@@ -4,6 +4,7 @@ import { sendAuthNotification } from "@/lib/email"
 import { displayFirstName } from "@/lib/email/brand"
 import { HTTP, apiError, readJsonBody } from "@/lib/api-errors"
 import { generateAuthEmailLink, magicLinkUrl, safeAppOrigin } from "@/lib/email/auth-links"
+import { signInContextFromRequest } from "@/lib/email/sign-in-context"
 
 export async function POST(request: NextRequest) {
   try {
@@ -122,6 +123,7 @@ export async function POST(request: NextRequest) {
           verifiedEmail,
           "login",
           displayFirstName(authData.user.user_metadata, verifiedEmail),
+          signInContextFromRequest(request),
         ).catch((err) => console.error("Auth notification email failed:", err))
       }
 

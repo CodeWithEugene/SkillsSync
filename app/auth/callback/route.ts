@@ -4,10 +4,11 @@ import type { EmailOtpType } from "@supabase/supabase-js"
 import { getUserGoal } from "@/lib/db"
 import { sendAuthNotification } from "@/lib/email"
 import { displayFirstName } from "@/lib/email/brand"
+import { signInContextFromRequest } from "@/lib/email/sign-in-context"
 
 const HASH_TYPES = new Set<EmailOtpType>(["recovery", "magiclink", "email", "signup"])
 
-async function finishSignIn(origin: string) {
+async function finishSignIn(origin: string, request: Request) {
   const supabase = await createClient()
   const {
     data: { user },
@@ -25,6 +26,7 @@ async function finishSignIn(origin: string) {
       user.email,
       isNewAccount ? "signup" : "login",
       displayFirstName(user.user_metadata, user.email),
+      isNewAccount ? undefined : signInContextFromRequest(request),
     ).catch((err) => console.error("Auth notification email failed:", err))
   }
 
@@ -51,7 +53,7 @@ export async function GET(request: Request) {
     if (type === "recovery") {
       return NextResponse.redirect(`${origin}/auth/update-password`)
     }
-    return finishSignIn(origin)
+    return finishSignIn(origin, request)
   }
 
   if (code) {
@@ -59,7 +61,7 @@ export async function GET(request: Request) {
     if (error) {
       return NextResponse.redirect(`${origin}/auth/login?error=${encodeURIComponent(error.message)}`)
     }
-    return finishSignIn(origin)
+    return finishSignIn(origin, request)
   }
 
   return NextResponse.redirect(`${origin}/auth/login`)

@@ -11,6 +11,13 @@ import { dirname, join } from "path"
 import { fileURLToPath } from "url"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
+try {
+  const { config } = await import("dotenv")
+  config({ path: join(root, ".env") })
+  config({ path: join(root, ".env.local") })
+} catch {
+  // dotenv is optional when BREVO_API_KEY is already in the environment
+}
 const LOGO = "https://www.skillssync.xyz/logo.png"
 const FROM_NAME = "SkillsSync Global"
 const FROM = "noreply@skillssync.xyz"
@@ -67,6 +74,26 @@ const HTML = `<!DOCTYPE html>
               <p style="margin:0 0 20px; color:#111827; font-family:Arial, Helvetica, sans-serif; font-size:16px; text-align:center;">Hi {{params.firstName}},</p>
               <h1 style="margin:0 0 16px; color:${BRAND}; font-family:Arial, Helvetica, sans-serif; font-size:26px; line-height:1.25; font-weight:700; text-align:center;">{{params.title}}</h1>
               <p style="margin:0 0 16px; color:#374151; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.65; text-align:center;">{{params.body}}</p>
+              {% if params.signInContext %}<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:4px auto 24px; width:100%; max-width:320px;">
+                {% if params.location %}<tr>
+                  <td style="padding:10px 0; border-bottom:1px solid #e5e7eb;">
+                    <p style="margin:0; color:#6b7280; font-family:Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; text-align:center;">Location</p>
+                    <p style="margin:4px 0 0; color:#010205; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.4; text-align:center;">{{params.location}}</p>
+                  </td>
+                </tr>{% endif %}
+                {% if params.device %}<tr>
+                  <td style="padding:10px 0; border-bottom:1px solid #e5e7eb;">
+                    <p style="margin:0; color:#6b7280; font-family:Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; text-align:center;">Device</p>
+                    <p style="margin:4px 0 0; color:#010205; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.4; text-align:center;">{{params.device}}</p>
+                  </td>
+                </tr>{% endif %}
+                {% if params.browser %}<tr>
+                  <td style="padding:10px 0; border-bottom:1px solid #e5e7eb;">
+                    <p style="margin:0; color:#6b7280; font-family:Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; text-align:center;">Browser</p>
+                    <p style="margin:4px 0 0; color:#010205; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.4; text-align:center;">{{params.browser}}</p>
+                  </td>
+                </tr>{% endif %}
+              </table>{% endif %}
               {% if params.code %}<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:4px auto 24px;">
                 <tr>
                   <td align="center" style="background:#f3f4f6; border:1px solid #e5e7eb; border-radius:12px; padding:22px 28px;">

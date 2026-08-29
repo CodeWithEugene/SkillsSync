@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { sendAuthNotification } from "@/lib/email"
 import { displayFirstName } from "@/lib/email/brand"
+import { signInContextFromRequest } from "@/lib/email/sign-in-context"
 import { HTTP, apiError, upstreamStatus } from "@/lib/api-errors"
 
 export async function POST(request: NextRequest) {
@@ -22,10 +23,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true })
     }
 
+    const kind = type === "signup" ? "signup" : "login"
     await sendAuthNotification(
       user.email,
-      type === "signup" ? "signup" : "login",
+      kind,
       displayFirstName(user.user_metadata, user.email),
+      kind === "login" ? signInContextFromRequest(request) : undefined,
     )
     return NextResponse.json({ ok: true })
   } catch (err) {

@@ -45,6 +45,10 @@ export async function sendSkillSyncEmail(
     ctaLabel: spec.content.ctaLabel,
     ctaUrl: spec.content.ctaUrl,
     unsubscribeUrl: unsubPage,
+    location: params.location || "",
+    device: params.device || "",
+    browser: params.browser || "",
+    signInContext: params.location || params.device || params.browser ? "1" : "",
   }
 
   const headers = {
@@ -85,8 +89,12 @@ export async function sendAuthNotification(
   toEmail: string,
   type: AuthNotificationType,
   firstName?: string,
+  extra: EmailParams = {},
 ) {
-  await sendSkillSyncEmail(type === "signup" ? "signup" : "login", toEmail, { firstName })
+  await sendSkillSyncEmail(type === "signup" ? "signup" : "login", toEmail, {
+    firstName,
+    ...extra,
+  })
 }
 
 /** Fire-and-forget. Never throw into the request path. */
