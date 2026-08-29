@@ -37,3 +37,5 @@ next-env.d.ts
 # Android build output
 /android/**/build/
 .gstack/
+SkillsSync_PrototypesForHumanity_Application.pdf
+
