@@ -8,27 +8,27 @@ import { cn } from "@/lib/utils"
 
 const FAQS = [
   {
-    q: "How does SkillSync know what skills I have?",
+    q: "How Does SkillSync Know What Skills I Have?",
     a: "You upload the documents you already produce — notes, assignments, projects, a transcript. SkillSync reads them and extracts the skills, technologies and competencies you've demonstrated, quoting the exact evidence from your own work so nothing is invented.",
   },
   {
-    q: "Where do the 'required skills' come from?",
+    q: "Where Do The 'Required Skills' Come From?",
     a: "From the U.S. Department of Labor's O*NET taxonomy — the same occupational database universities and government agencies rely on. You're measured against real labor-market requirements, not an AI's guess about your field.",
   },
   {
-    q: "What file types can I upload?",
+    q: "What File Types Can I Upload?",
     a: "Plain text, .doc and .docx work out of the box — no PDF gymnastics required. Drop in coursework, lab reports, project write-ups or a transcript and SkillSync handles the rest.",
   },
   {
-    q: "How long does an analysis take?",
+    q: "How Long Does An Analysis Take?",
     a: "Most documents are read and benchmarked in under a minute. You get a ranked skill map showing what you already have, what you're missing for your target career, and what to learn next.",
   },
   {
-    q: "Is my data private?",
+    q: "Is My Data Private?",
     a: "Your documents are yours. They're used only to generate your own skill analysis, and you stay in control of what you upload and keep.",
   },
   {
-    q: "Which careers can I target?",
+    q: "Which Careers Can I Target?",
     a: "Any occupation in the O*NET taxonomy — from software developer and data scientist to civil engineer and beyond. Pick a target role and SkillSync benchmarks your coursework against its real-world skill requirements.",
   },
 ]
@@ -52,7 +52,7 @@ export function Faq() {
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
             {/* Left */}
             <div className="lg:max-w-sm text-center lg:text-left">
-              <h2 className="font-jakarta font-bold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-4xl xl:text-5xl">
+              <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-4xl xl:text-5xl">
                 SkillSync <span className="text-[#0190fe]">FAQs</span>
               </h2>
               <p className="mt-5 text-sm sm:text-base text-landing-muted leading-relaxed">
@@ -95,7 +95,7 @@ export function Faq() {
                       aria-expanded={isOpen}
                       className="w-full flex items-start justify-between gap-6 py-5 text-left"
                     >
-                      <span className="font-jakarta font-semibold text-base sm:text-lg leading-snug">
+                      <span className="font-sans font-semibold text-base sm:text-lg leading-snug">
                         {item.q}
                       </span>
                       <span className="shrink-0 mt-0.5 text-foreground">

@@ -7,7 +7,7 @@
  * Editorial-architectural design system.
  * Paper-cream + ink + cobalt in light; charcoal + bone + cobalt in dark.
  * Accent matches the SkillSync logo blue.
- * Single accent. Hairline borders. Display serif for big moments.
+ * Single accent. Hairline borders. Geist (shadcn) for type.
  */
 
 :root {
@@ -84,8 +84,8 @@
 }
 
 .dark {
-  /* Charcoal, never pitch black — paper analog, lifted from the void */
-  --background: oklch(0.16 0.015 280);
+  /* True black canvas in dark mode */
+  --background: oklch(0 0 0);
   --foreground: oklch(0.93 0.01 80);
 
   --card: oklch(0.2 0.015 280);
@@ -94,7 +94,7 @@
   --popover: oklch(0.2 0.015 280);
   --popover-foreground: oklch(0.93 0.01 80);
 
-  /* Lifted cobalt for dark — same logo blue, brightened for charcoal contrast */
+  /* Lifted cobalt for dark — same logo blue, brightened for black contrast */
   --primary: oklch(0.7 0.19 250);
   --primary-foreground: oklch(0.16 0.015 280);
 
@@ -110,7 +110,7 @@
   /* Landing accent — lifted logo blue for dark mode (matches dark --primary). */
   --lime: oklch(0.7 0.19 250);
   --lime-foreground: oklch(0.16 0.015 280);
-  --ink: oklch(0.135 0.015 265);
+  --ink: oklch(0 0 0);
   --ink-foreground: oklch(0.985 0.005 80);
   --ink-muted: oklch(0.66 0.01 265);
   --landing-surface: oklch(0.225 0.015 280);
@@ -139,7 +139,7 @@
   --chart-4: oklch(0.78 0.13 65);
   --chart-5: oklch(0.6 0.12 320);
 
-  --sidebar: oklch(0.18 0.015 280);
+  --sidebar: oklch(0 0 0);
   --sidebar-foreground: oklch(0.93 0.01 80);
   --sidebar-primary: oklch(0.7 0.19 250);
   --sidebar-primary-foreground: oklch(0.16 0.015 280);
@@ -151,9 +151,9 @@
 
 @theme inline {
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), ui-serif, Georgia, serif;
+  --font-display: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
-  --font-jakarta: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-jakarta: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -233,14 +233,30 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Display type defaults */
-  h1, h2 {
-    font-family: var(--font-display);
-    font-feature-settings: "ss01";
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
     letter-spacing: -0.02em;
   }
-  h1 { font-variation-settings: "opsz" 144, "SOFT" 30; }
-  h2 { font-variation-settings: "opsz" 96, "SOFT" 50; }
+
+  h1, h2, h3, h4, h5, h6,
+  button,
+  a,
+  label,
+  [data-slot="button"],
+  [data-slot="card-title"],
+  [data-slot="sheet-title"],
+  [data-slot="label"],
+  .display-serif,
+  .pill {
+    text-transform: capitalize;
+  }
+
+  a[href^="mailto:"],
+  a[href^="tel:"],
+  .normal-case,
+  code, kbd, samp, pre {
+    text-transform: none;
+  }
 
   /* Tabular numerals for any data display */
   [data-tabular="true"], .tabular {
@@ -294,10 +310,8 @@
 
   /* ── Display & editorial type ─────────────────────────────────────────── */
   .display-serif {
-    font-family: var(--font-display);
-    font-feature-settings: "ss01";
+    font-family: var(--font-sans);
     letter-spacing: -0.025em;
-    font-variation-settings: "opsz" 144, "SOFT" 30;
   }
 
   /* Section numerals — small caps tracking, mono numerals */
@@ -411,8 +425,7 @@
 
   /* Oversized metric block — big serif numeral with a small-caps label */
   .metric-block .metric-value {
-    font-family: var(--font-display);
-    font-variation-settings: "opsz" 144, "SOFT" 25;
+    font-family: var(--font-sans);
     font-weight: 600;
     line-height: 0.95;
     letter-spacing: -0.04em;

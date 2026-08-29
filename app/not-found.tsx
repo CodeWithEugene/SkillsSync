@@ -17,7 +17,7 @@ export default function NotFound() {
         <p className="editorial-eyebrow">Error 404</p>
 
         <h1 className="display-serif text-4xl sm:text-5xl leading-[0.95] tracking-tight">
-          This page doesn&rsquo;t <span className="italic font-light text-primary">exist</span>.
+          This Page Doesn&rsquo;t <span className="italic font-light text-primary">Exist</span>.
         </h1>
 
         <p className="text-sm sm:text-base text-muted-foreground">
@@ -32,12 +32,12 @@ export default function NotFound() {
           <Button asChild>
             <Link href="/" className="gap-2">
               <Home className="size-4" />
-              Back to home
+              Back To Home
             </Link>
           </Button>
           <Button asChild variant="ghost">
             <Link href="/dashboard" className="gap-2">
-              Go to dashboard
+              Go To Dashboard
               <ArrowUpRight className="size-4" />
             </Link>
           </Button>

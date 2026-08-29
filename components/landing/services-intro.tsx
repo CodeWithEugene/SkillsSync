@@ -25,7 +25,7 @@ export function ServicesIntro() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-14 sm:py-20">
           {/* ── Header ─────────────────────────────────── */}
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 mb-10 sm:mb-14 text-center lg:text-left">
-            <h2 className="lg:col-span-7 font-jakarta font-bold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-5xl xl:text-[3.5rem]">
+            <h2 className="lg:col-span-7 font-sans font-bold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-5xl xl:text-[3.5rem]">
               Built On <span className="text-[#0190fe]">Real Labor-Market Data</span>, Not An <span className="text-[#0190fe]">AI&rsquo;s Opinion</span>.
             </h2>
             <p className="lg:col-span-4 lg:col-start-9 self-start text-base sm:text-[1.05rem] text-landing-muted leading-relaxed">
@@ -73,10 +73,10 @@ export function ServicesIntro() {
 
                 <div className="flex flex-col items-end">
                   <div className="flex items-start leading-none">
-                    <span className="font-jakarta font-bold tracking-[-0.03em] tabular-nums text-3xl sm:text-4xl xl:text-[3rem] text-white">
+                    <span className="font-sans font-bold tracking-[-0.03em] tabular-nums text-3xl sm:text-4xl xl:text-[3rem] text-white">
                       1,000
                     </span>
-                    <span className="font-jakarta font-bold text-2xl sm:text-3xl text-lime ml-1">
+                    <span className="font-sans font-bold text-2xl sm:text-3xl text-lime ml-1">
                       +
                     </span>
                   </div>
@@ -105,14 +105,14 @@ export function ServicesIntro() {
                 type="button"
                 onClick={() => setOpen(true)}
                 className="absolute inset-0 z-10"
-                aria-label="Play video: How SkillSync works"
+                aria-label="Play Video: How SkillSync Works"
               />
 
               {/* Play button — lime circle inside a white ring, overflowing the corner */}
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                aria-label="Watch how SkillSync works"
+                aria-label="Watch How SkillSync Works"
                 className="group absolute -bottom-5 right-6 sm:bottom-6 sm:right-0 sm:translate-x-1/3 rounded-full bg-background p-2.5 sm:p-3 shadow-lg z-20"
               >
                 <span className="flex items-center justify-center size-16 sm:size-24 rounded-full bg-lime text-lime-foreground transition-transform group-hover:scale-105">
@@ -148,7 +148,7 @@ export function ServicesIntro() {
               type="button"
               onClick={close}
               className="absolute top-3 right-3 size-9 flex items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 transition-colors"
-              aria-label="Close video"
+              aria-label="Close Video"
             >
               <X className="size-5" />
             </button>

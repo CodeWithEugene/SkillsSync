@@ -20,7 +20,7 @@ export default async function HomePage() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <div className="font-jakarta min-h-screen flex flex-col bg-background text-foreground">
+    <div className="font-sans min-h-screen flex flex-col bg-background text-foreground">
       <LandingNav />
       <main className="flex-1">
         <Reveal><Hero /></Reveal>

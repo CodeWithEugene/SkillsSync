@@ -16,7 +16,7 @@ export default async function ProfilePage() {
         eyebrow="09 — Profile"
         title={
           <>
-            Your <span className="italic font-light text-primary">account</span>.
+            Your <span className="italic font-light text-primary">Account</span>.
           </>
         }
         description="Identity, verification, and what you make public to the world."
@@ -72,7 +72,7 @@ export default async function ProfilePage() {
         <div>
           <p className="editorial-eyebrow mb-2">Distribution</p>
           <h2 className="display-serif text-2xl sm:text-3xl tracking-tight">
-            Share your profile
+            Share Your Profile
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
             Toggle public access for recruiters or peers — your skills and readiness only.

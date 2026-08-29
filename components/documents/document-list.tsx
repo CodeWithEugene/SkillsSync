@@ -18,7 +18,7 @@ export function DocumentList({ documents, onDelete, deletingId }: DocumentListPr
       <Card className="border-dashed">
         <CardContent className="p-12 text-center">
           <File className="mx-auto size-12 text-muted-foreground opacity-50" />
-          <p className="mt-4 text-lg font-semibold">No documents yet</p>
+          <p className="mt-4 text-lg font-semibold">No Documents Yet</p>
           <p className="text-sm text-muted-foreground mt-1">Upload your first document to get started</p>
         </CardContent>
       </Card>

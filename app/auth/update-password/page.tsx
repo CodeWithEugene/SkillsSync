@@ -89,7 +89,7 @@ export default function UpdatePasswordPage() {
           <div className="mb-8 space-y-2">
             <p className="editorial-eyebrow">New password</p>
             <h1 className="display-serif text-4xl sm:text-5xl leading-[1] tracking-tight">
-              Pick a new <span className="italic font-light text-primary">passphrase</span>.
+              Pick A New <span className="italic font-light text-primary">Passphrase</span>.
             </h1>
           </div>
 
@@ -105,7 +105,7 @@ export default function UpdatePasswordPage() {
                 </div>
               </div>
               <Button onClick={() => router.push("/auth/login")} className="w-full">
-                Go to sign in
+                Go To Sign In
               </Button>
             </div>
           ) : (

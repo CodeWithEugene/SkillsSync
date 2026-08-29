@@ -83,12 +83,12 @@ export default function OnboardingPage() {
   }
 
   const stepConfig = [
-    { eyebrow: "Step 01 — Career", title: "What career are you aiming for?", help: "We benchmark every analysis against this O*NET occupation." },
-    { eyebrow: "Step 02 — Education", title: "Where are you in your studies?", help: null },
-    { eyebrow: "Step 03 — Field", title: "What are you studying right now?", help: null },
-    { eyebrow: "Step 04 — Year", title: "How far along are you?", help: "This helps us judge your skill depth." },
-    { eyebrow: "Step 05 — Courses", title: "What courses are you taking?", help: "Comma-separated; helps us tailor recommendations." },
-    { eyebrow: "Step 06 — Priority", title: "What matters most right now?", help: null },
+    { eyebrow: "Step 01 — Career", title: "What Career Are You Aiming For?", help: "We benchmark every analysis against this O*NET occupation." },
+    { eyebrow: "Step 02 — Education", title: "Where Are You In Your Studies?", help: null },
+    { eyebrow: "Step 03 — Field", title: "What Are You Studying Right Now?", help: null },
+    { eyebrow: "Step 04 — Year", title: "How Far Along Are You?", help: "This helps us judge your skill depth." },
+    { eyebrow: "Step 05 — Courses", title: "What Courses Are You Taking?", help: "Comma-separated; helps us tailor recommendations." },
+    { eyebrow: "Step 06 — Priority", title: "What Matters Most Right Now?", help: null },
   ]
   const cur = stepConfig[step - 1]
 
@@ -232,7 +232,7 @@ export default function OnboardingPage() {
               </Button>
             ) : (
               <Button type="button" onClick={handleSubmit} disabled={isSubmitting}>
-                {isSubmitting ? "Saving…" : "Complete setup"}
+                {isSubmitting ? "Saving…" : "Complete Setup"}
               </Button>
             )}
           </div>

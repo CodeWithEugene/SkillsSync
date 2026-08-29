@@ -105,7 +105,7 @@ export default async function InsightsPage() {
         eyebrow="07 — Insights"
         title={
           <>
-            Looking <span className="italic font-light text-primary">closer</span>.
+            Looking <span className="italic font-light text-primary">Closer</span>.
           </>
         }
         description="A deeper read of your skill composition, document health, and growth over time."

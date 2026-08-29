@@ -33,7 +33,7 @@ export function LogoutButton() {
       className="w-full justify-start rounded-md px-3 py-2 hover:bg-destructive/10 hover:text-destructive"
     >
       {isLoading ? <Loader2 className="mr-2 size-4 animate-spin" /> : <LogOut className="mr-2 size-4" />}
-      {isLoading ? "Signing out…" : "Sign out"}
+      {isLoading ? "Signing Out…" : "Sign Out"}
     </Button>
   )
 }

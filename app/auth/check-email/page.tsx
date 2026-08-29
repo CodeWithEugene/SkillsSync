@@ -22,7 +22,7 @@ export default function CheckEmailPage() {
           </div>
           <p className="editorial-eyebrow">Confirm your inbox</p>
           <h1 className="display-serif text-4xl sm:text-5xl leading-[1] tracking-tight">
-            Check your <span className="italic font-light text-primary">email</span>.
+            Check Your <span className="italic font-light text-primary">Email</span>.
           </h1>
           <p className="text-sm text-muted-foreground max-w-sm mx-auto">
             We sent a confirmation link. Click it to activate your account, then sign in.
@@ -31,7 +31,7 @@ export default function CheckEmailPage() {
             href="/auth/login"
             className="inline-block text-sm text-foreground underline decoration-border hover:decoration-primary underline-offset-4"
           >
-            Back to sign in
+            Back To Sign In
           </Link>
         </div>
       </div>

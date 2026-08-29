@@ -51,14 +51,14 @@ export default function PaymentCallbackPage() {
         <>
           <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />
           <p className="editorial-eyebrow">Verifying</p>
-          <p className="display-serif text-3xl tracking-tight">One moment.</p>
+          <p className="display-serif text-3xl tracking-tight">One Moment.</p>
         </>
       )}
       {status === "success" && (
         <>
           <p className="editorial-eyebrow text-success">Confirmed</p>
           <h1 className="display-serif text-4xl sm:text-5xl tracking-tight leading-[1]">
-            Payment <span className="italic font-light text-primary">received</span>.
+            Payment <span className="italic font-light text-primary">Received</span>.
           </h1>
           <p className="text-sm text-muted-foreground max-w-sm">
             You can close this window.
@@ -69,7 +69,7 @@ export default function PaymentCallbackPage() {
         <>
           <p className="editorial-eyebrow text-destructive">Failed</p>
           <h1 className="display-serif text-4xl sm:text-5xl tracking-tight leading-[1]">
-            Could not verify.
+            Could Not Verify.
           </h1>
           <p className="text-sm text-muted-foreground max-w-sm">
             Please try again from the Documents page.

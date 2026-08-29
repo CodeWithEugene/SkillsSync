@@ -174,9 +174,9 @@ export function PaymentModal({ open, onClose, onSuccess }: PaymentModalProps) {
               {phase === "success"
                 ? "Received."
                 : phase === "waiting"
-                  ? "Check your phone."
-                  : phase === "failed"
-                    ? "Try again."
+                    ? "Check Your Phone."
+                    : phase === "failed"
+                      ? "Try Again."
                     : `Pay ${UPLOAD_FEE} KES`}
             </CardTitle>
           </div>

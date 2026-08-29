@@ -18,7 +18,7 @@ export default async function GoalsPage() {
         eyebrow="03 — Goals"
         title={
           <>
-            Your <span className="italic font-light text-primary">north star</span>.
+            Your <span className="italic font-light text-primary">North Star</span>.
           </>
         }
         description="Career, education, and current focus — the inputs that shape every analysis."

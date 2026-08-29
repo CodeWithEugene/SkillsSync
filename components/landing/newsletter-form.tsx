@@ -79,7 +79,7 @@ export function NewsletterForm() {
 
   return (
     <div className="max-w-sm mx-auto lg:mx-0">
-      <h3 className="text-sm font-jakarta font-bold mb-2.5">Stay In The Loop</h3>
+      <h3 className="text-sm font-sans font-bold mb-2.5">Stay In The Loop</h3>
       <form className="flex items-center gap-2" onSubmit={handleSubmit} noValidate>
         <label htmlFor="footer-email" className="sr-only">
           Email address
@@ -104,7 +104,7 @@ export function NewsletterForm() {
         />
         <button
           type="submit"
-          aria-label="Subscribe to the newsletter"
+          aria-label="Subscribe To The Newsletter"
           disabled={isSubmitting}
           className="inline-flex items-center justify-center size-[42px] shrink-0 rounded-full bg-[#007AFF] text-white hover:bg-[#0070e0] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:opacity-60 disabled:pointer-events-none"
         >

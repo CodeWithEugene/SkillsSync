@@ -20,7 +20,7 @@ export default async function ComparePage() {
         eyebrow="08 — Job match"
         title={
           <>
-            How well do you <span className="italic font-light text-primary">fit</span>?
+            How Well Do You <span className="italic font-light text-primary">Fit</span>?
           </>
         }
         description="Paste a job description. We score it against your extracted skills, instantly."
@@ -30,14 +30,14 @@ export default async function ComparePage() {
         <div className="bento-card flex flex-col items-start gap-4 py-10">
           <AlertCircle className="size-6 text-warning" />
           <div className="space-y-1">
-            <p className="display-serif text-2xl tracking-tight">No skills yet.</p>
+            <p className="display-serif text-2xl tracking-tight">No Skills Yet.</p>
             <p className="text-sm text-muted-foreground max-w-md">
               Upload a CV, transcript, or portfolio to extract your skills before running a match.
             </p>
           </div>
           <Button asChild>
             <Link href="/documents" className="gap-2">
-              Upload documents
+              Upload Documents
               <ArrowUpRight className="size-4" />
             </Link>
           </Button>

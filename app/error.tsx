@@ -32,7 +32,7 @@ export default function Error({
         <p className="editorial-eyebrow">Error 500</p>
 
         <h1 className="display-serif text-4xl sm:text-5xl leading-[0.95] tracking-tight">
-          Something broke on <span className="italic font-light text-primary">our end</span>.
+          Something Broke On <span className="italic font-light text-primary">Our End</span>.
         </h1>
 
         <p className="text-sm sm:text-base text-muted-foreground">
@@ -51,12 +51,12 @@ export default function Error({
         <div className="flex flex-wrap items-center gap-3">
           <Button onClick={reset} className="gap-2">
             <RotateCcw className="size-4" />
-            Try again
+            Try Again
           </Button>
           <Button asChild variant="ghost">
             <Link href="/" className="gap-2">
               <Home className="size-4" />
-              Back to home
+              Back To Home
             </Link>
           </Button>
         </div>

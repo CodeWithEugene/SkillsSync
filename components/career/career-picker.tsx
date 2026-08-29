@@ -109,7 +109,7 @@ export function CareerPicker({
         <button
           type="button"
           onClick={clearSelection}
-          aria-label="Change career"
+          aria-label="Change Career"
           className="rounded-lg p-1.5 text-muted-foreground hover:bg-background/50 hover:text-destructive transition-colors shrink-0"
         >
           <X className="size-3.5" />

@@ -10,7 +10,7 @@ export function Hero() {
         <div className="w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* ── Copy ─────────────────────────────────────────────── */}
           <div className="lg:col-span-6 xl:col-span-7 space-y-7 min-w-0 text-center lg:text-left">
-            <h1 className="font-jakarta font-bold tracking-[-0.03em] leading-[1.02] text-[2.6rem] sm:text-6xl xl:text-[4.5rem]">
+            <h1 className="font-sans font-bold tracking-[-0.03em] leading-[1.02] text-[2.6rem] sm:text-6xl xl:text-[4.5rem]">
               Turn Your Coursework Into{" "}
               <span className="relative whitespace-nowrap text-lime">
                 Career-Ready
@@ -46,7 +46,7 @@ export function Hero() {
             <div className="grid grid-cols-5 gap-4 sm:gap-5">
               {/* Stat card */}
               <div className="col-span-3 rounded-[20px] rounded-tl-[80px] bg-[#0190fe] text-white p-6 sm:p-7 flex flex-col justify-end min-h-[200px]">
-                <p className="font-jakarta font-bold text-5xl sm:text-6xl tracking-[-0.03em] tabular-nums">
+                <p className="font-sans font-bold text-5xl sm:text-6xl tracking-[-0.03em] tabular-nums">
                   230+
                 </p>
                 <p className="mt-3 text-sm text-white/70 leading-snug">
@@ -63,7 +63,7 @@ export function Hero() {
                   fill
                   className="absolute inset-0 object-cover"
                 />
-                <span className="font-jakarta font-bold text-lg leading-tight self-end relative z-10">
+                <span className="font-sans font-bold text-lg leading-tight self-end relative z-10">
                   Skill
                   <br />
                   Growth
@@ -83,10 +83,10 @@ export function Hero() {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-lime" />
                   <span className="text-xs font-semibold tracking-wide text-ink-muted">
-                    Measure your growth
+                    Measure Your Growth
                   </span>
                 </div>
-                <p className="font-jakarta font-semibold text-xl sm:text-2xl leading-tight tracking-[-0.02em] text-ink-foreground">
+                <p className="font-sans font-semibold text-xl sm:text-2xl leading-tight tracking-[-0.02em] text-ink-foreground">
                   See Your Skill Readiness Climb.
                 </p>
               </div>

@@ -14,7 +14,7 @@ const NAV: NavItem[] = [
   {
     label: "Product",
     children: [
-      { label: "How it works", href: "#how-it-works", desc: "Upload, extract, benchmark" },
+      { label: "How It Works", href: "#how-it-works", desc: "Upload, extract, benchmark" },
       { label: "Outcomes", href: "#outcomes", desc: "Real coursework → careers" },
       { label: "Services", href: "#services", desc: "Your degree, mapped to roles" },
     ],
@@ -22,15 +22,15 @@ const NAV: NavItem[] = [
   {
     label: "Use Cases",
     children: [
-      { label: "For students", href: "/auth/register", desc: "Prove what you've learned" },
-      { label: "For institutions", href: "#outcomes", desc: "Objective skill mapping" },
+      { label: "For Students", href: "/auth/register", desc: "Prove what you've learned" },
+      { label: "For Institutions", href: "#outcomes", desc: "Objective skill mapping" },
     ],
   },
   {
     label: "Resources",
     children: [
       { label: "FAQ", href: "#faq", desc: "Common questions" },
-      { label: "Built on O*NET", href: "#how-it-works", desc: "U.S. Dept. of Labor taxonomy" },
+      { label: "Built On O*NET", href: "#how-it-works", desc: "U.S. Dept. of Labor taxonomy" },
     ],
   },
   { label: "Contact", href: "mailto:hello@skillssync.xyz" },
@@ -99,7 +99,7 @@ function Dropdown({ item }: { item: NavItem }) {
             >
               <span className="block text-sm font-semibold text-foreground">{c.label}</span>
               {c.desc && (
-                <span className="block text-xs text-landing-muted mt-0.5">{c.desc}</span>
+                <span className="block text-xs text-landing-muted mt-0.5 normal-case">{c.desc}</span>
               )}
             </Link>
           ))}
@@ -156,14 +156,14 @@ export function LandingNav() {
           </Link>
           <Link
             href="/auth/login"
-            aria-label="Sign in"
-            className="hidden sm:inline-flex items-center justify-center size-[42px] rounded-full bg-[#0190fe] text-white hover:bg-[#017fe0] transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#0190fe] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#017fe0] transition-colors"
           >
+            Login
             <ArrowUpRight className="size-5" />
           </Link>
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label="Toggle Menu"
             onClick={() => setOpen((v) => !v)}
             className="lg:hidden inline-flex items-center justify-center size-10 rounded-full border border-border text-foreground"
           >
@@ -202,7 +202,7 @@ export function LandingNav() {
           </Link>
           <button
             type="button"
-            aria-label="Close menu"
+            aria-label="Close Menu"
             onClick={() => setOpen(false)}
             className="inline-flex items-center justify-center size-10 rounded-full border border-border text-foreground"
           >

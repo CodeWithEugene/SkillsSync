@@ -18,7 +18,7 @@ export function ThemeToggle() {
   if (!mounted) {
     return (
       <Button variant="ghost" size="icon" className="size-9">
-        <span className="sr-only">Toggle theme</span>
+        <span className="sr-only">Toggle Theme</span>
       </Button>
     )
   }
@@ -35,7 +35,7 @@ export function ThemeToggle() {
       ) : (
         <Moon className="size-4 transition-all" />
       )}
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">Toggle Theme</span>
     </Button>
   )
 }

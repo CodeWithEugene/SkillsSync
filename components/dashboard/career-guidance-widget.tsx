@@ -114,7 +114,7 @@ export function CareerGuidanceWidget({
         <CardHeader className="pt-5">
           <p className="editorial-eyebrow">Career readiness</p>
           <CardTitle className="display-serif text-2xl sm:text-3xl font-normal tracking-tight">
-            Awaiting evidence
+            Awaiting Evidence
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col items-start gap-3 pb-5">
@@ -133,7 +133,7 @@ export function CareerGuidanceWidget({
         <CardHeader className="pt-5">
           <p className="editorial-eyebrow">Career readiness</p>
           <CardTitle className="display-serif text-2xl sm:text-3xl font-normal tracking-tight">
-            Run the benchmark
+            Run The Benchmark
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 pb-5">
@@ -154,7 +154,7 @@ export function CareerGuidanceWidget({
                 Analysing…
               </>
             ) : (
-              "Generate guidance"
+              "Generate Guidance"
             )}
           </Button>
         </CardContent>

@@ -42,7 +42,7 @@ export function SkillTimeline({ initialHistory = [] }: SkillTimelineProps) {
         <CardHeader className="pt-5">
           <p className="editorial-eyebrow">Trajectory</p>
           <CardTitle className="display-serif text-2xl sm:text-3xl font-normal tracking-tight">
-            Skill growth
+            Skill Growth
           </CardTitle>
         </CardHeader>
         <CardContent className="flex items-center justify-center py-12">
@@ -59,7 +59,7 @@ export function SkillTimeline({ initialHistory = [] }: SkillTimelineProps) {
         <CardHeader className="pt-5">
           <p className="editorial-eyebrow">Trajectory</p>
           <CardTitle className="display-serif text-2xl sm:text-3xl font-normal tracking-tight">
-            Skill growth
+            Skill Growth
           </CardTitle>
         </CardHeader>
         <CardContent className="pb-5">
@@ -87,7 +87,7 @@ export function SkillTimeline({ initialHistory = [] }: SkillTimelineProps) {
           <div>
             <p className="editorial-eyebrow">Trajectory</p>
             <CardTitle className="display-serif text-2xl sm:text-3xl font-normal tracking-tight leading-tight">
-              Skill growth
+              Skill Growth
             </CardTitle>
           </div>
           {points.length > 1 && (

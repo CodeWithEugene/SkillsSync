@@ -144,7 +144,7 @@ export default async function RoadmapPage() {
         eyebrow="02 — Roadmap"
         title={
           <>
-            From here <span className="italic font-light text-primary">to there</span>.
+            From Here <span className="italic font-light text-primary">To There</span>.
           </>
         }
         description="Your career journey, charted: current standing, the gap, the destination."
@@ -155,7 +155,7 @@ export default async function RoadmapPage() {
         {/* Where You Are */}
         <Card className="bento-card bento-card-info">
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            <CardTitle className="text-sm font-semibold tracking-wide text-muted-foreground">
               Where You Are
             </CardTitle>
           </CardHeader>
@@ -191,7 +191,7 @@ export default async function RoadmapPage() {
         {/* The Gap */}
         <Card className="bento-card bento-card-warning">
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            <CardTitle className="text-sm font-semibold tracking-wide text-muted-foreground">
               The Gap
             </CardTitle>
           </CardHeader>
@@ -232,7 +232,7 @@ export default async function RoadmapPage() {
                 <p className="text-xs text-muted-foreground">Generate AI guidance to see your skill gaps</p>
                 <Link href="/dashboard">
                   <Button variant="outline" size="sm" className="mt-3 rounded-xl text-xs h-7">
-                    Go to Dashboard
+                    Go To Dashboard
                   </Button>
                 </Link>
               </div>
@@ -243,7 +243,7 @@ export default async function RoadmapPage() {
         {/* Where You're Going */}
         <Card className="bento-card bento-card-success">
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            <CardTitle className="text-sm font-semibold tracking-wide text-muted-foreground">
               Where You&apos;re Going
             </CardTitle>
           </CardHeader>
@@ -257,7 +257,7 @@ export default async function RoadmapPage() {
             )}
             {guidance && guidance.recommendations.length > 0 && (
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Next steps</p>
+                <p className="text-xs font-semibold text-muted-foreground tracking-wide">Next Steps</p>
                 {guidance.recommendations.slice(0, 3).map((r, i) => (
                   <div key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
                     <span className="mt-0.5 size-4 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[9px] font-bold shrink-0">
@@ -387,7 +387,7 @@ export default async function RoadmapPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold">Upload Documents</p>
-                <p className="text-xs text-muted-foreground">Add more to improve your score</p>
+                <p className="text-xs text-muted-foreground normal-case">Add more to improve your score</p>
               </div>
               <ArrowRight className="size-4 text-muted-foreground transition-colors shrink-0" />
             </CardContent>
@@ -401,7 +401,7 @@ export default async function RoadmapPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold">Browse Courses</p>
-                <p className="text-xs text-muted-foreground">Close your skill gaps faster</p>
+                <p className="text-xs text-muted-foreground normal-case">Close your skill gaps faster</p>
               </div>
               <ArrowRight className="size-4 text-muted-foreground transition-colors shrink-0" />
             </CardContent>
@@ -415,7 +415,7 @@ export default async function RoadmapPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold">Match a Job</p>
-                <p className="text-xs text-muted-foreground">See how well you fit a role</p>
+                <p className="text-xs text-muted-foreground normal-case">See how well you fit a role</p>
               </div>
               <ArrowRight className="size-4 text-muted-foreground transition-colors shrink-0" />
             </CardContent>

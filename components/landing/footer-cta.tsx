@@ -20,7 +20,7 @@ export function FooterCta() {
 
           <div className="relative z-10 w-full flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-3xl space-y-5">
-              <h2 className="font-jakarta font-bold tracking-[-0.03em] leading-[1.02] text-4xl sm:text-5xl xl:text-[4rem]">
+              <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.02] text-4xl sm:text-5xl xl:text-[4rem]">
                 Ready To <span className="text-[#0190fe]">Prove</span> What You&rsquo;ve <span className="text-[#0190fe]">Learned</span>?
               </h2>
               <p className="text-base sm:text-lg text-ink-foreground/70 leading-relaxed max-w-xl">

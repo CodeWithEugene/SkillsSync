@@ -82,7 +82,7 @@ export function DashboardShell({ children, user: _user, firstName: _firstName }:
             variant="ghost"
             size="icon-sm"
             onClick={() => setCollapsed((c) => !c)}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
             className="shrink-0"
           >
             {collapsed ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}

@@ -64,7 +64,7 @@ export default async function DashboardPage() {
         eyebrow="01 — Dashboard"
         title={
           <>
-            Welcome back,{" "}
+            Welcome Back,{" "}
             <span className="italic font-light text-primary">{firstName}</span>.
           </>
         }
@@ -126,7 +126,7 @@ export default async function DashboardPage() {
           <CardHeader className="pb-3 sm:pb-4 pt-5">
             <p className="editorial-eyebrow">Library</p>
             <CardTitle className="display-serif text-2xl sm:text-3xl tracking-tight font-normal">
-              Recent documents
+              Recent Documents
             </CardTitle>
           </CardHeader>
           <CardContent className="flex-1 overflow-y-auto scrollbar-primary pb-5">

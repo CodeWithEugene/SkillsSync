@@ -96,7 +96,7 @@ export function CaseStudies() {
   return (
     <section ref={sectionRef} id="outcomes" className="bg-black text-ink-foreground">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-16 sm:py-24">
-        <h2 className="font-jakarta font-bold tracking-[-0.03em] leading-[1.08] text-center text-3xl sm:text-4xl xl:text-5xl max-w-4xl mx-auto">
+        <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.08] text-center text-3xl sm:text-4xl xl:text-5xl max-w-4xl mx-auto">
           <span className="text-[#0190fe]">Real Coursework</span>, Turned Into <span className="text-[#0190fe]">Career Evidence</span>.
         </h2>
 
@@ -145,7 +145,7 @@ export function CaseStudies() {
 
                 {/* bottom scrim + title */}
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 pt-24 bg-gradient-to-t from-[#007AFF]/85 via-[#007AFF]/25 to-transparent">
-                  <h3 className="font-jakarta font-semibold text-2xl sm:text-[1.7rem] text-black tracking-[-0.02em] leading-tight">
+                  <h3 className="font-sans font-semibold text-2xl sm:text-[1.7rem] text-black tracking-[-0.02em] leading-tight">
                     {c.student}
                   </h3>
                   <p className="mt-1 text-sm text-black/80">→ {c.target}</p>

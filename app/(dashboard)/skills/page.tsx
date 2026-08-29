@@ -34,7 +34,7 @@ export default function SkillsPage() {
         eyebrow="05 — Skills"
         title={
           <>
-            Your <span className="italic font-light text-primary">competency</span> ledger.
+            Your <span className="italic font-light text-primary">Competency</span> Ledger.
           </>
         }
         description="Every skill we extracted, with evidence quoted from your documents. Anchor it on Base for tamper-evident proof."

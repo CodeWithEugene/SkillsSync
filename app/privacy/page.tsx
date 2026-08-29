@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
         </header>
 
         <section className="space-y-3">
-          <h2 className="display-serif text-2xl tracking-tight">What we collect</h2>
+          <h2 className="display-serif text-2xl tracking-tight">What We Collect</h2>
           <ul className="space-y-2 text-sm text-muted-foreground list-disc pl-5">
             <li>
               <strong className="text-foreground">Account details.</strong> Your email
@@ -84,7 +84,7 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-3">
           <h2 className="display-serif text-2xl tracking-tight">
-            Who else processes your data
+            Who Else Processes Your Data
           </h2>
           <ul className="space-y-2 text-sm text-muted-foreground list-disc pl-5">
             <li>
@@ -118,7 +118,7 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-3">
           <h2 className="display-serif text-2xl tracking-tight">
-            Who can see your profile
+            Who Can See Your Profile
           </h2>
           <p className="text-sm text-muted-foreground">
             Your documents and skills are private by default. Uploaded files are kept in
@@ -132,7 +132,7 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-3">
           <h2 className="display-serif text-2xl tracking-tight">
-            The blockchain feature is permanent
+            The Blockchain Feature Is Permanent
           </h2>
           <p className="text-sm text-muted-foreground">
             If you choose to record your skills on Base, a one-way fingerprint (hash) of
@@ -144,7 +144,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="display-serif text-2xl tracking-tight">How long we keep it</h2>
+          <h2 className="display-serif text-2xl tracking-tight">How Long We Keep It</h2>
           <ul className="space-y-2 text-sm text-muted-foreground list-disc pl-5">
             <li>
               <strong className="text-foreground">Uploaded files:</strong> up to 24 months
@@ -167,7 +167,7 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-3">
           <h2 className="display-serif text-2xl tracking-tight">
-            Removing your data
+            Removing Your Data
           </h2>
           <p className="text-sm text-muted-foreground">
             You can delete any uploaded document from the Documents page, and turn off
@@ -211,7 +211,7 @@ export default function PrivacyPolicyPage() {
             href="/"
             className="text-foreground underline decoration-border hover:decoration-foreground underline-offset-4"
           >
-            Back to home
+            Back To Home
           </Link>
         </p>
       </div>

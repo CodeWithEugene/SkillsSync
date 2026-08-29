@@ -59,7 +59,7 @@ export default function ResetPasswordPage() {
           <div className="mb-8 space-y-2">
             <p className="editorial-eyebrow">Recover access</p>
             <h1 className="display-serif text-4xl sm:text-5xl leading-[1] tracking-tight">
-              Reset your <span className="italic font-light text-primary">password</span>.
+              Reset Your <span className="italic font-light text-primary">Password</span>.
             </h1>
             <p className="text-sm text-muted-foreground">
               {emailSent
@@ -83,7 +83,7 @@ export default function ResetPasswordPage() {
                 href="/auth/login"
                 className="text-sm text-foreground underline decoration-border hover:decoration-primary underline-offset-4"
               >
-                Back to sign in
+                Back To Sign In
               </Link>
             </div>
           ) : (
@@ -107,7 +107,7 @@ export default function ResetPasswordPage() {
                     Sending…
                   </>
                 ) : (
-                  "Send reset link"
+                  "Send Reset Link"
                 )}
               </Button>
               <p className="text-center text-xs text-muted-foreground pt-2">
@@ -116,7 +116,7 @@ export default function ResetPasswordPage() {
                   href="/auth/login"
                   className="text-foreground underline decoration-border hover:decoration-primary underline-offset-4"
                 >
-                  Sign in
+                  Sign In
                 </Link>
               </p>
             </form>

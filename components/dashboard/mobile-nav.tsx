@@ -60,7 +60,7 @@ export function MobileNav() {
         {/* Radix requires a title (and description) on every Dialog/Sheet for
             screen readers. The visible header is the logo image, so these are
             sr-only — no layout impact, since sr-only is out of flow. */}
-        <SheetTitle className="sr-only">Navigation menu</SheetTitle>
+        <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
         <SheetDescription className="sr-only">
           Links to your dashboard, library and analysis pages.
         </SheetDescription>

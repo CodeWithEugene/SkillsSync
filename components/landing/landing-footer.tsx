@@ -94,7 +94,7 @@ export function LandingFooter({ year }: { year: number }) {
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-6 text-center sm:text-left">
             {COLUMNS.map((col) => (
               <div key={col.title}>
-                <h3 className="text-sm font-jakarta font-bold mb-4">{col.title}</h3>
+                <h3 className="text-sm font-sans font-bold mb-4">{col.title}</h3>
                 <ul className="space-y-3">
                   {col.links.map((l) =>
                     l.external ? (
@@ -106,7 +106,7 @@ export function LandingFooter({ year }: { year: number }) {
                           className={LINK_CLASS}
                         >
                           {l.label}
-                          <span className="sr-only"> (opens in a new tab)</span>
+                          <span className="sr-only normal-case"> (opens in a new tab)</span>
                         </a>
                       </li>
                     ) : (

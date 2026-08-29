@@ -160,8 +160,8 @@ export function DocumentUpload({ onUploadComplete, onPaymentRequired }: Document
                 {isUploading
                   ? "Uploading…"
                   : isDragActive
-                    ? "Drop to upload."
-                    : "Drag a document here, or click to choose."}
+                    ? "Drop To Upload."
+                    : "Drag A Document Here, Or Click To Choose."}
               </p>
               <p className="mt-2 text-xs text-muted-foreground">
                 One document per 20 KES payment · PDF, DOCX, DOC, TXT · up to 18 MB

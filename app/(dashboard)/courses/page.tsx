@@ -33,7 +33,7 @@ export default async function CoursesPage() {
         eyebrow="06 — Courses"
         title={
           <>
-            What you&rsquo;re <span className="italic font-light text-primary">learning</span>.
+            What You&rsquo;re <span className="italic font-light text-primary">Learning</span>.
           </>
         }
         description="Track courses you&rsquo;re taking or planning, mapped to your skill gaps."

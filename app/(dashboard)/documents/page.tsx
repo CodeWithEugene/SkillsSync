@@ -156,7 +156,7 @@ export default function DocumentsPage() {
         eyebrow="04 — Library"
         title={
           <>
-            Your <span className="italic font-light text-primary">documents</span>.
+            Your <span className="italic font-light text-primary">Documents</span>.
           </>
         }
         description="Upload coursework, assignments, projects, transcripts. KES 20 per upload — paid via M-PESA."
