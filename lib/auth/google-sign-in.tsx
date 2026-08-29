@@ -112,7 +112,10 @@ export function GoogleIdentityButton({
   const overlayRef = useRef<HTMLDivElement>(null)
   const onErrorRef = useRef(onError)
   const [loading, setLoading] = useState(false)
-  onErrorRef.current = onError
+
+  useEffect(() => {
+    onErrorRef.current = onError
+  }, [onError])
 
   useEffect(() => {
     let cancelled = false
