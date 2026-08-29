@@ -12,13 +12,12 @@ import {
 } from "@/lib/password-validation"
 import { notify } from "@/lib/notify"
 import { AuthSplitLayout } from "@/components/auth/auth-split-layout"
-import { preloadGoogleIdentity, startGoogleSignIn } from "@/lib/auth/google-sign-in"
+import { GoogleIdentityButton, preloadGoogleIdentity } from "@/lib/auth/google-sign-in"
 import {
   AuthDivider,
   AuthField,
   AuthFooter,
   AuthPasswordField,
-  GoogleButton,
 } from "@/components/auth/auth-fields"
 
 export default function RegisterPage() {
@@ -29,7 +28,6 @@ export default function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false)
   const [showPasswordRequirements, setShowPasswordRequirements] = useState(false)
 
   useEffect(() => {
@@ -83,23 +81,6 @@ export default function RegisterPage() {
       setError(msg)
       notify.error("Sign-up failed", msg)
       setIsLoading(false)
-    }
-  }
-
-  const handleGoogleSignUp = async () => {
-    setIsGoogleLoading(true)
-    setError(null)
-    try {
-      await startGoogleSignIn()
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Unexpected sign-up error. Please try again."
-      if (msg.toLowerCase().includes("popup_closed") || msg.toLowerCase().includes("cancelled")) {
-        setIsGoogleLoading(false)
-        return
-      }
-      setError(msg)
-      notify.error("Sign-up failed", msg)
-      setIsGoogleLoading(false)
     }
   }
 
@@ -226,7 +207,7 @@ export default function RegisterPage() {
         <Button
           type="submit"
           className="h-12 w-full rounded-lg text-[15px] font-semibold"
-          disabled={isLoading || isGoogleLoading}
+          disabled={isLoading}
         >
           {isLoading ? (
             <>
@@ -237,14 +218,18 @@ export default function RegisterPage() {
             "Sign Up"
           )}
         </Button>
+      </form>
 
+      <div className="mt-4 space-y-4">
         <AuthDivider />
 
-        <GoogleButton
-          onClick={handleGoogleSignUp}
-          disabled={isGoogleLoading || isLoading}
-          loading={isGoogleLoading}
+        <GoogleIdentityButton
           label="Continue With Google"
+          disabled={isLoading}
+          onError={(msg) => {
+            setError(msg)
+            notify.error("Sign-up failed", msg)
+          }}
         />
 
         <AuthFooter
@@ -252,7 +237,7 @@ export default function RegisterPage() {
           href="/auth/login"
           linkLabel="Sign In"
         />
-      </form>
+      </div>
     </AuthSplitLayout>
   )
 }

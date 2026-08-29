@@ -10,13 +10,12 @@ import { Loader2, Mail } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { notify } from "@/lib/notify"
 import { AuthSplitLayout } from "@/components/auth/auth-split-layout"
-import { preloadGoogleIdentity, startGoogleSignIn } from "@/lib/auth/google-sign-in"
+import { GoogleIdentityButton, preloadGoogleIdentity } from "@/lib/auth/google-sign-in"
 import {
   AuthDivider,
   AuthField,
   AuthFooter,
   AuthPasswordField,
-  GoogleButton,
 } from "@/components/auth/auth-fields"
 
 export default function LoginPage() {
@@ -32,7 +31,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false)
 
   useEffect(() => {
     document.title = "Sign In | SkillSync"
@@ -113,23 +111,6 @@ export default function LoginPage() {
     }
   }
 
-  const handleGoogleSignIn = async () => {
-    setIsGoogleLoading(true)
-    setError(null)
-    try {
-      await startGoogleSignIn()
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Unexpected sign-in error. Please refresh and try again."
-      if (msg.toLowerCase().includes("popup_closed") || msg.toLowerCase().includes("cancelled")) {
-        setIsGoogleLoading(false)
-        return
-      }
-      setError(msg)
-      notify.error("Sign-in failed", msg)
-      setIsGoogleLoading(false)
-    }
-  }
-
   return (
     <AuthSplitLayout
       headline={
@@ -186,7 +167,7 @@ export default function LoginPage() {
         <Button
           type="submit"
           className="h-12 w-full rounded-lg text-[15px] font-semibold"
-          disabled={isLoading || isGoogleLoading}
+          disabled={isLoading}
         >
           {isLoading ? (
             <>
@@ -197,14 +178,18 @@ export default function LoginPage() {
             "Sign In"
           )}
         </Button>
+      </form>
 
+      <div className="mt-5 space-y-5">
         <AuthDivider />
 
-        <GoogleButton
-          onClick={handleGoogleSignIn}
-          disabled={isGoogleLoading || isLoading}
-          loading={isGoogleLoading}
+        <GoogleIdentityButton
           label="Continue With Google"
+          disabled={isLoading}
+          onError={(msg) => {
+            setError(msg)
+            notify.error("Sign-in failed", msg)
+          }}
         />
 
         <Button
@@ -276,7 +261,7 @@ export default function LoginPage() {
           href="/auth/register"
           linkLabel="Sign Up"
         />
-      </form>
+      </div>
     </AuthSplitLayout>
   )
 }
