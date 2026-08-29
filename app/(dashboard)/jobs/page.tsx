@@ -10,6 +10,7 @@ import {
   JOB_SOURCE_IDEAS,
   JOB_STEPS,
   countSkillTypes,
+  namesForType,
   uniqueSkillNames,
 } from "@/components/dashboard/page-fill"
 import Link from "next/link"
@@ -23,6 +24,10 @@ export default async function JobsPage() {
   const hasSkills = skills.length > 0
   const types = countSkillTypes(skills)
   const { names, total } = uniqueSkillNames(skills, 18)
+  const playChips = uniqueSkillNames(skills, 1).names
+  const techChips = namesForType(skills, "technical", 1).names
+  const softChips = namesForType(skills, "soft", 1).names
+  const transferChips = namesForType(skills, "transferable", 1).names
 
   return (
     <div className="space-y-8">
@@ -35,26 +40,31 @@ export default async function JobsPage() {
       </header>
 
       <StatGrid
+        filled
         items={[
           {
             label: "Skills in play",
             value: String(skills.length),
             hint: hasSkills ? `${total} unique names` : "Upload coursework first",
+            chips: playChips,
           },
           {
             label: "Technical",
             value: String(types.technical),
             hint: "Tools, languages, methods",
+            chips: techChips,
           },
           {
             label: "Soft",
             value: String(types.soft),
             hint: "How you work with people",
+            chips: softChips,
           },
           {
             label: "Transferable",
             value: String(types.transferable),
             hint: "Carry across roles",
+            chips: transferChips,
           },
         ]}
       />
@@ -83,8 +93,8 @@ export default async function JobsPage() {
               <p className="text-xs text-muted-foreground">+{total - names.length} more on Skills.</p>
             ) : null}
           </div>
-          <StepRail heading="How a match is built" steps={JOB_STEPS} />
           <CompareClient />
+          <StepRail heading="How a match is built" steps={JOB_STEPS} />
         </div>
       )}
     </div>

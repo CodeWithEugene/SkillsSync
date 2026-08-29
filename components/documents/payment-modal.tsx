@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Loader2, X, CheckCircle2, AlertCircle, Smartphone } from "lucide-react"
+import { createPortal } from "react-dom"
 import { notify } from "@/lib/notify"
 
 const UPLOAD_FEE = 20
@@ -155,9 +156,9 @@ export function PaymentModal({ open, onClose, onSuccess }: PaymentModalProps) {
 
   if (!open) return null
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-md p-4"
       onClick={(e) => {
         // Allow click-outside-to-close only when not mid-payment
         if (e.target === e.currentTarget && phase !== "waiting") onClose()
@@ -289,6 +290,7 @@ export function PaymentModal({ open, onClose, onSuccess }: PaymentModalProps) {
           )}
         </CardContent>
       </Card>
-    </div>
+    </div>,
+    document.body,
   )
 }

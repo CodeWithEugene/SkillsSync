@@ -69,7 +69,7 @@ export default function CompareClient() {
   return (
     <div className="space-y-6">
       {!result && (
-        <div className="border border-border bg-card p-5 sm:p-6 space-y-4">
+        <div className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
           <div className="space-y-1">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
               The posting
@@ -79,7 +79,7 @@ export default function CompareClient() {
             </p>
           </div>
           <textarea
-            className="w-full min-h-52 border border-border bg-background px-4 py-3 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-primary/40 placeholder:text-muted-foreground/50"
+            className="min-h-52 w-full resize-y rounded-xl border border-border bg-background px-4 py-3 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/40"
             placeholder="Paste the full job description here…"
             value={jobDescription}
             onChange={(e) => {

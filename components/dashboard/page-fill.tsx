@@ -33,11 +33,14 @@ export function ChipRow({
 }) {
   if (labels.length === 0) return null
   return (
-    <ul className="flex flex-wrap gap-1.5">
+    <ul className="flex min-w-0 flex-wrap gap-1.5">
       {labels.map((label) => (
-        <li key={label}>
-          <Badge variant="secondary" className={cn("font-normal normal-case", badgeClassName)}>
-            {label}
+        <li key={label} className="min-w-0 max-w-full">
+          <Badge
+            variant="secondary"
+            className={cn("max-w-full font-normal normal-case", badgeClassName)}
+          >
+            <span className="block truncate">{label}</span>
           </Badge>
         </li>
       ))}
@@ -45,19 +48,88 @@ export function ChipRow({
   )
 }
 
+export function namesForType(
+  skills: ExtractedSkill[],
+  type: ExtractedSkill["skillType"],
+  limit = 3,
+) {
+  return uniqueSkillNames(
+    skills.filter((skill) => skill.skillType === type),
+    limit,
+  )
+}
+
+export function clipLabel(label: string, max = 22) {
+  const trimmed = label.trim()
+  if (trimmed.length <= max) return trimmed
+  return `${trimmed.slice(0, max - 1)}…`
+}
+
+export const LOGO_FILL = "min-w-0 overflow-hidden border-[#0190fe] bg-[#0190fe] text-white shadow-sm"
+export const LOGO_FILL_CARD = `gap-0 min-h-[10.5rem] py-0 ${LOGO_FILL}`
+export const CHIP_ON_LOGO = "border-white/25 bg-white/15 text-white"
+
+export type StatItem = {
+  label: string
+  value: string
+  hint?: string
+  detail?: string
+  chips?: string[]
+}
+
 export function StatGrid({
   items,
+  filled = false,
 }: {
-  items: Array<{ label: string; value: string; hint?: string }>
+  items: StatItem[]
+  filled?: boolean
 }) {
   return (
-    <div className={`grid gap-3 ${items.length === 4 ? "grid-cols-2 md:grid-cols-4" : items.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+    <div
+      className={`grid items-stretch gap-3 ${
+        items.length === 4 ? "grid-cols-2 md:grid-cols-4" : items.length === 3 ? "grid-cols-3" : "grid-cols-2"
+      }`}
+    >
       {items.map((item) => (
-        <Card key={item.label}>
-          <CardContent className="p-4 space-y-1">
-            <p className="text-xs font-medium text-muted-foreground">{item.label}</p>
-            <p className="text-2xl font-semibold tabular-nums tracking-tight truncate">{item.value}</p>
-            {item.hint ? <p className="text-xs text-muted-foreground leading-snug">{item.hint}</p> : null}
+        <Card key={item.label} className={filled ? LOGO_FILL_CARD : "min-w-0"}>
+          <CardContent className={filled ? "flex h-full min-w-0 flex-col gap-1.5 p-4" : "space-y-1 p-4"}>
+            <p
+              className={
+                filled
+                  ? "truncate text-xs font-medium text-white/80"
+                  : "text-xs font-medium text-muted-foreground"
+              }
+            >
+              {item.label}
+            </p>
+            <p className="truncate text-2xl font-semibold tabular-nums tracking-tight">{item.value}</p>
+            {item.hint ? (
+              <p
+                className={
+                  filled
+                    ? "line-clamp-2 text-xs leading-snug text-white/75"
+                    : "text-xs leading-snug text-muted-foreground"
+                }
+              >
+                {item.hint}
+              </p>
+            ) : null}
+            {item.detail ? (
+              <p
+                className={
+                  filled
+                    ? "line-clamp-2 text-xs leading-snug text-white/70"
+                    : "text-xs leading-snug text-muted-foreground"
+                }
+              >
+                {item.detail}
+              </p>
+            ) : null}
+            {item.chips && item.chips.length > 0 ? (
+              <div className={filled ? "mt-auto min-w-0 pt-1" : "min-w-0"}>
+                <ChipRow labels={item.chips} badgeClassName={filled ? CHIP_ON_LOGO : undefined} />
+              </div>
+            ) : null}
           </CardContent>
         </Card>
       ))}

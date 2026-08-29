@@ -6,6 +6,14 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Lightbulb, Code2, Heart, Repeat2 } from "lucide-react"
 import { useState } from "react"
+import {
+  CHIP_ON_LOGO,
+  ChipRow,
+  LOGO_FILL,
+  namesForType,
+  uniqueSkillNames,
+} from "@/components/dashboard/page-fill"
+import { cn } from "@/lib/utils"
 
 interface SkillsGridProps {
   skills: ExtractedSkill[]
@@ -13,12 +21,22 @@ interface SkillsGridProps {
 
 type Tab = "all" | "technical" | "soft" | "transferable"
 
-const TABS: { key: Tab; label: string; icon: React.ElementType; color: string }[] = [
-  { key: "all", label: "All Skills", icon: Lightbulb, color: "text-primary" },
-  { key: "technical", label: "Technical", icon: Code2, color: "text-blue-500" },
-  { key: "soft", label: "Soft Skills", icon: Heart, color: "text-pink-500" },
-  { key: "transferable", label: "Transferable", icon: Repeat2, color: "text-emerald-500" },
+const TABS: {
+  key: Tab
+  label: string
+  icon: React.ElementType
+  blurb: string
+}[] = [
+  { key: "all", label: "All Skills", icon: Lightbulb, blurb: "Quoted from your files" },
+  { key: "technical", label: "Technical", icon: Code2, blurb: "Tools, languages, methods" },
+  { key: "soft", label: "Soft Skills", icon: Heart, blurb: "How you work with people" },
+  { key: "transferable", label: "Transferable", icon: Repeat2, blurb: "Carry across roles" },
 ]
+
+function samplesForTab(skills: ExtractedSkill[], tab: Tab) {
+  if (tab === "all") return uniqueSkillNames(skills, 1).names
+  return namesForType(skills, tab, 1).names
+}
 
 export function SkillsGrid({ skills }: SkillsGridProps) {
   const [activeTab, setActiveTab] = useState<Tab>("all")
@@ -30,9 +48,7 @@ export function SkillsGrid({ skills }: SkillsGridProps) {
           <Lightbulb className="mx-auto size-12 text-muted-foreground" />
           <p className="mt-4 text-lg font-medium">No skills extracted yet</p>
           <p className="text-sm text-muted-foreground">
-          <p className="text-sm text-muted-foreground">
             Upload coursework on Documents to extract skills from your files.
-          </p>
           </p>
         </CardContent>
       </Card>
@@ -60,34 +76,46 @@ export function SkillsGrid({ skills }: SkillsGridProps) {
 
   return (
     <div className="space-y-6">
-      {/* Skill type summary bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-4">
         {TABS.map((tab) => {
           const Icon = tab.icon
           const isActive = activeTab === tab.key
+          const count = counts[tab.key]
+          const samples = samplesForTab(skills, tab.key)
           return (
             <button
               key={tab.key}
+              type="button"
+              aria-pressed={isActive}
               onClick={() => setActiveTab(tab.key)}
-              className={`flex items-center gap-3 rounded-xl border p-3 sm:p-4 text-left transition-all hover:border-primary/40 ${
-                isActive ? "border-primary bg-primary/5" : "border-border bg-card"
-              }`}
+              className={cn(
+                "flex min-h-[10.5rem] min-w-0 flex-col gap-1.5 overflow-hidden rounded-xl border p-4 text-left transition-shadow",
+                LOGO_FILL,
+                isActive
+                  ? "ring-2 ring-white ring-offset-2 ring-offset-background"
+                  : "hover:ring-1 hover:ring-white/50",
+              )}
             >
-              <div className={`rounded-lg p-2 ${isActive ? "bg-primary/10" : "bg-muted"}`}>
-                <Icon className={`size-4 ${isActive ? tab.color : "text-muted-foreground"}`} />
+              <div className="flex min-w-0 items-center gap-2">
+                <div className="shrink-0 rounded-lg bg-white/15 p-2">
+                  <Icon className="size-4 text-white" />
+                </div>
+                <p className="truncate text-xs font-medium text-white/80">{tab.label}</p>
               </div>
-              <div>
-                <p className={`text-xs font-medium ${isActive ? "text-primary" : "text-muted-foreground"}`}>
-                  {tab.label}
-                </p>
-                <p className="text-xl font-bold">{counts[tab.key]}</p>
-              </div>
+              <p className="truncate text-2xl font-semibold tabular-nums tracking-tight">{count}</p>
+              <p className="line-clamp-2 text-xs leading-snug text-white/75">{tab.blurb}</p>
+              {samples.length > 0 ? (
+                <div className="mt-auto min-w-0 pt-1">
+                  <ChipRow labels={samples} badgeClassName={CHIP_ON_LOGO} />
+                </div>
+              ) : (
+                <p className="mt-auto truncate text-xs text-white/65">None extracted yet</p>
+              )}
             </button>
           )
         })}
       </div>
 
-      {/* Category groups */}
       {Object.keys(skillsByCategory).length === 0 ? (
         <Card>
           <CardContent className="p-8 text-center">

@@ -18,7 +18,9 @@ import {
   StepRail,
   LOOP_STEPS,
   PROOF_IDEAS,
+  clipLabel,
   countSkillTypes,
+  uniqueSkillNames,
 } from "@/components/dashboard/page-fill"
 import { Upload } from "lucide-react"
 
@@ -98,7 +100,24 @@ export function EvidenceClient() {
   const types = countSkillTypes(skills)
   const completed = documents.filter((d) => d.status === "COMPLETED").length
   const failed = documents.filter((d) => d.status === "FAILED").length
+  const processing = documents.filter((d) => d.status === "PROCESSING").length
   const empty = !docsLoading && documents.length === 0
+  const fileChips = documents
+    .slice(0, 1)
+    .map((doc) => clipLabel(doc.filename.replace(/\.[^.]+$/, "") || doc.filename, 16))
+  const { names: skillChips } = uniqueSkillNames(skills, 1)
+  const peopleChips = uniqueSkillNames(
+    skills.filter((skill) => skill.skillType === "soft" || skill.skillType === "transferable"),
+    1,
+  ).names
+  const readHint =
+    processing === 1
+      ? "One still reading"
+      : processing > 1
+        ? `${processing} still reading`
+        : documents.length === 0
+          ? "Waiting on a first file"
+          : "Extract finished"
 
   return (
     <div className="space-y-8">
@@ -116,26 +135,38 @@ export function EvidenceClient() {
       />
 
       <StatGrid
+        filled
         items={[
           {
             label: "Documents",
             value: docsLoading ? "—" : String(documents.length),
             hint: failed ? `${failed} failed` : "Private to you",
+            chips: fileChips.slice(0, 1),
           },
           {
             label: "Read",
             value: docsLoading ? "—" : String(completed),
-            hint: hasProcessing ? "One still reading" : "Extract finished",
+            hint: readHint,
+            chips: completed
+              ? documents
+                  .filter((doc) => doc.status === "COMPLETED")
+                  .slice(0, 1)
+                  .map((doc) => clipLabel(doc.filename.replace(/\.[^.]+$/, "") || doc.filename, 16))
+              : undefined,
           },
           {
             label: "Skills",
             value: skillsLoading ? "—" : String(skills.length),
             hint: skills.length ? `${types.technical} technical` : "Named from the files",
+            chips: skillChips.slice(0, 1),
           },
           {
             label: "Soft / transferable",
             value: skillsLoading ? "—" : String(types.soft + types.transferable),
-            hint: skills.length ? `${types.soft} soft · ${types.transferable} transferable` : "After the first extract",
+            hint: skills.length
+              ? `${types.soft} soft · ${types.transferable} transferable`
+              : "After the first extract",
+            chips: peopleChips.slice(0, 1),
           },
         ]}
       />
