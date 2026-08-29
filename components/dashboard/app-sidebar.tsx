@@ -152,9 +152,9 @@ export function AppSidebar({ snapshot, collapsed = false, onNavigate }: AppSideb
             <p className="truncate text-sm font-medium">{snapshot.firstName}</p>
           </div>
         )}
-        <div className={cn("flex items-center gap-1", collapsed ? "flex-col" : "justify-between")}>
+        <div className={cn("flex items-center gap-1", collapsed && "flex-col")}>
+          {!collapsed && <LogoutButton className="min-w-0 flex-1" />}
           <ThemeToggle />
-          {!collapsed && <LogoutButton />}
         </div>
       </div>
     </div>

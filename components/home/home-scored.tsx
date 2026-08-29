@@ -23,10 +23,16 @@ type HomeScoredProps = {
   onOpenGap: (gap: GapItem) => void
 }
 
-const CARD = "gap-3 overflow-hidden py-4 lg:h-64"
+const CARD =
+  "gap-3 overflow-hidden border-primary bg-primary py-4 text-white shadow-sm lg:h-64"
 const HEADER = "shrink-0 px-4 pb-0"
-const BODY = "flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4"
+const BODY =
+  "flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 [scrollbar-color:white_transparent]"
 const FOOTER = "shrink-0 px-4 pt-0"
+const MUTED = "text-xs text-white/75"
+const CHIP = "border-white/25 bg-white/15 text-white"
+const BTN_ON_BLUE =
+  "border-white/50 bg-transparent text-white hover:bg-white/15 hover:text-white"
 
 export function HomeScored({
   careerLabel,
@@ -57,22 +63,22 @@ export function HomeScored({
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className={CARD}>
           <CardHeader className={HEADER}>
-            <CardTitle className="text-sm">1. Skills You Have</CardTitle>
+            <CardTitle className="text-sm text-white">1. Skills You Have</CardTitle>
           </CardHeader>
           <CardContent className={BODY}>
             <div className="flex items-baseline gap-2">
               <p className="text-2xl font-semibold tabular-nums">{skills.length}</p>
-              <p className="text-xs text-muted-foreground">
+              <p className={MUTED}>
                 From {documents.length} file{documents.length === 1 ? "" : "s"}
               </p>
             </div>
-            <ChipRow labels={names} />
+            <ChipRow labels={names} badgeClassName={CHIP} />
             {total > names.length ? (
-              <p className="text-xs text-muted-foreground">+{total - names.length} more</p>
+              <p className={MUTED}>+{total - names.length} more</p>
             ) : null}
           </CardContent>
           <CardFooter className={FOOTER}>
-            <Button asChild variant="outline" size="sm">
+            <Button asChild variant="outline" size="sm" className={BTN_ON_BLUE}>
               <Link href="/skills">
                 See All Skills
                 <ArrowRight className="size-3.5" />
@@ -83,12 +89,12 @@ export function HomeScored({
 
         <Card className={CARD}>
           <CardHeader className={HEADER}>
-            <CardTitle className="text-sm">2. Skills This Job Needs</CardTitle>
+            <CardTitle className="text-sm text-white">2. Skills This Job Needs</CardTitle>
           </CardHeader>
           <CardContent className={BODY}>
             {guidance ? (
               <>
-                <ReadinessScore score={guidance.readinessScore} careerLabel={careerLabel} />
+                <ReadinessScore score={guidance.readinessScore} careerLabel={careerLabel} inverted />
                 {gaps.length > 0 ? (
                   <ul className="space-y-1">
                     {gaps.map((gap) => (
@@ -96,10 +102,10 @@ export function HomeScored({
                         <button
                           type="button"
                           onClick={() => onOpenGap(gap)}
-                          className="flex w-full items-center justify-between gap-2 rounded-md border border-border px-2 py-1 text-left text-sm hover:bg-muted/50"
+                          className="flex w-full items-center justify-between gap-2 rounded-md border border-white/25 px-2 py-1 text-left text-sm text-white hover:bg-white/10"
                         >
                           <span className="truncate font-medium">{gap.skill}</span>
-                          <span className="shrink-0 text-[11px] capitalize text-muted-foreground">
+                          <span className="shrink-0 text-[11px] capitalize text-white/70">
                             {gap.importance}
                           </span>
                         </button>
@@ -107,11 +113,11 @@ export function HomeScored({
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-xs text-muted-foreground">No named gaps yet — keep adding proof.</p>
+                  <p className={MUTED}>No named gaps yet — keep adding proof.</p>
                 )}
               </>
             ) : (
-              <p className="text-xs text-muted-foreground">
+              <p className={MUTED}>
                 The score against {careerLabel} will land here in a moment.
               </p>
             )}
@@ -120,11 +126,11 @@ export function HomeScored({
 
         <Card className={CARD}>
           <CardHeader className={HEADER}>
-            <CardTitle className="text-sm">3. What to Do Next</CardTitle>
+            <CardTitle className="text-sm text-white">3. What to Do Next</CardTitle>
           </CardHeader>
           <CardContent className={BODY}>
             {recs.length > 0 ? (
-              <ul className="space-y-1.5 text-xs text-muted-foreground">
+              <ul className="space-y-1.5 text-xs text-white/80">
                 {recs.map((rec) => (
                   <li key={rec} className="line-clamp-2 leading-relaxed">
                     {rec}
@@ -132,22 +138,22 @@ export function HomeScored({
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-muted-foreground">
+              <p className={MUTED}>
                 Actions appear once we finish scoring. Until then, add another piece of proof.
               </p>
             )}
             {planned.length > 0 && (
-              <p className="text-xs text-muted-foreground">
+              <p className={MUTED}>
                 {planned.length} course{planned.length === 1 ? "" : "s"} on your plan.
               </p>
             )}
           </CardContent>
           <CardFooter className={`${FOOTER} flex flex-wrap gap-2`}>
-            <Button asChild size="sm">
+            <Button asChild variant="outline" size="sm" className={BTN_ON_BLUE}>
               <Link href="/roadmap">Open Plan</Link>
             </Button>
             {!showUpload && (
-              <Button type="button" size="sm" variant="outline" onClick={onUpload}>
+              <Button type="button" size="sm" variant="outline" className={BTN_ON_BLUE} onClick={onUpload}>
                 <Upload className="size-3.5" />
                 Add Proof
               </Button>

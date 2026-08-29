@@ -2,6 +2,7 @@ import type { ExtractedSkill } from "@/lib/db"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { DOCUMENT_ACCEPT_LABEL } from "@/lib/documents/types"
+import { cn } from "@/lib/utils"
 
 export function countSkillTypes(skills: ExtractedSkill[]) {
   return {
@@ -23,13 +24,19 @@ export function uniqueSkillNames(skills: ExtractedSkill[], limit = 16) {
   return { names: names.slice(0, limit), total: names.length }
 }
 
-export function ChipRow({ labels }: { labels: string[] }) {
+export function ChipRow({
+  labels,
+  badgeClassName,
+}: {
+  labels: string[]
+  badgeClassName?: string
+}) {
   if (labels.length === 0) return null
   return (
     <ul className="flex flex-wrap gap-1.5">
       {labels.map((label) => (
         <li key={label}>
-          <Badge variant="secondary" className="font-normal normal-case">
+          <Badge variant="secondary" className={cn("font-normal normal-case", badgeClassName)}>
             {label}
           </Badge>
         </li>

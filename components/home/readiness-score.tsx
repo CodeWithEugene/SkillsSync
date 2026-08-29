@@ -1,4 +1,12 @@
-export function ReadinessScore({ score, careerLabel }: { score: number; careerLabel: string }) {
+export function ReadinessScore({
+  score,
+  careerLabel,
+  inverted = false,
+}: {
+  score: number
+  careerLabel: string
+  inverted?: boolean
+}) {
   const radius = 22
   const circumference = 2 * Math.PI * radius
   const offset = circumference - (score / 100) * circumference
@@ -15,7 +23,7 @@ export function ReadinessScore({ score, careerLabel }: { score: number; careerLa
             fill="none"
             stroke="currentColor"
             strokeWidth="5"
-            className="text-muted"
+            className={inverted ? "text-white/25" : "text-muted"}
           />
           <circle
             cx="28"
@@ -27,16 +35,22 @@ export function ReadinessScore({ score, careerLabel }: { score: number; careerLa
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             strokeLinecap="round"
-            className="text-primary transition-[stroke-dashoffset] duration-700 ease-out"
+            className={
+              inverted
+                ? "text-white transition-[stroke-dashoffset] duration-700 ease-out"
+                : "text-primary transition-[stroke-dashoffset] duration-700 ease-out"
+            }
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-base font-semibold leading-none tabular-nums">{score}</span>
+          <span className={inverted ? "text-base font-semibold leading-none tabular-nums text-white" : "text-base font-semibold leading-none tabular-nums"}>{score}</span>
         </div>
       </div>
       <div className="min-w-0">
-        <p className="text-sm font-medium">{verdict}</p>
-        <p className="truncate text-xs text-muted-foreground">Vs {careerLabel || "Your Target"}</p>
+        <p className={inverted ? "text-sm font-medium text-white" : "text-sm font-medium"}>{verdict}</p>
+        <p className={inverted ? "truncate text-xs text-white/75" : "truncate text-xs text-muted-foreground"}>
+          Vs {careerLabel || "Your Target"}
+        </p>
       </div>
     </div>
   )
