@@ -24,7 +24,7 @@ type HomeScoredProps = {
 }
 
 const CARD =
-  "gap-3 overflow-hidden border-primary bg-primary py-4 text-white shadow-sm lg:h-64"
+  "gap-3 overflow-hidden border-[#0190fe] bg-[#0190fe] py-4 text-white shadow-sm lg:h-64"
 const HEADER = "shrink-0 px-4 pb-0"
 const BODY =
   "flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 [scrollbar-color:white_transparent]"
