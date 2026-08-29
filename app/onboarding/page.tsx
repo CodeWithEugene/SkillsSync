@@ -92,7 +92,7 @@ export default function OnboardingPage() {
       overlayKicker: "01 — Career",
       overlayHeadline: (
         <>
-          Name The Job. We&rsquo;ll Map The <em className="font-light italic">Proof</em>.
+          Name The Job. We&rsquo;ll Map The Proof.
         </>
       ),
       overlayBody: "Every skill we extract is measured against a real occupation — not a guess.",
@@ -105,7 +105,7 @@ export default function OnboardingPage() {
       overlayKicker: "02 — Education",
       overlayHeadline: (
         <>
-          Where You Stand Shapes What We <em className="font-light italic">See</em>.
+          Where You Stand Shapes What We See.
         </>
       ),
       overlayBody: "Campus, bootcamp, or self-taught — the path still counts as evidence.",
@@ -118,7 +118,7 @@ export default function OnboardingPage() {
       overlayKicker: "03 — Field",
       overlayHeadline: (
         <>
-          Your Degree Has A Map. We&rsquo;ll <em className="font-light italic">Draw</em> It.
+          Your Degree Has A Map. We&rsquo;ll Draw It.
         </>
       ),
       overlayBody: "Computer science, statistics, engineering — we read the work inside the programme.",
@@ -131,7 +131,7 @@ export default function OnboardingPage() {
       overlayKicker: "04 — Year",
       overlayHeadline: (
         <>
-          Progress Isn&rsquo;t A Feeling. It&rsquo;s <em className="font-light italic">Evidence</em>.
+          Progress Isn&rsquo;t A Feeling. It&rsquo;s Evidence.
         </>
       ),
       overlayBody: "Year one and final year leave different traces. We weight the work accordingly.",
@@ -144,7 +144,7 @@ export default function OnboardingPage() {
       overlayKicker: "05 — Courses",
       overlayHeadline: (
         <>
-          The Work You&rsquo;re Already Doing <em className="font-light italic">Counts</em>.
+          The Work You&rsquo;re Already Doing Counts.
         </>
       ),
       overlayBody: "Assignments, labs, and notes are the raw material. Name the courses and we look closer.",
@@ -157,7 +157,7 @@ export default function OnboardingPage() {
       overlayKicker: "06 — Priority",
       overlayHeadline: (
         <>
-          Tell Us What Matters. We&rsquo;ll <em className="font-light italic">Aim</em> There.
+          Tell Us What Matters. We&rsquo;ll Aim There.
         </>
       ),
       overlayBody: "Internship, skill gaps, or a degree check — the next screen follows this.",

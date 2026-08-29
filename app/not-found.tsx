@@ -17,7 +17,7 @@ export default function NotFound() {
         <p className="editorial-eyebrow">Error 404</p>
 
         <h1 className="display-serif text-4xl sm:text-5xl leading-[0.95] tracking-tight">
-          This Page Doesn&rsquo;t <span className="italic font-light text-primary">Exist</span>.
+          This Page Doesn&rsquo;t Exist.
         </h1>
 
         <p className="text-sm sm:text-base text-muted-foreground">

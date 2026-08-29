@@ -58,7 +58,7 @@ export default function PaymentCallbackPage() {
         <>
           <p className="editorial-eyebrow text-success">Confirmed</p>
           <h1 className="display-serif text-4xl sm:text-5xl tracking-tight leading-[1]">
-            Payment <span className="italic font-light text-primary">Received</span>.
+            Payment Received.
           </h1>
           <p className="text-sm text-muted-foreground max-w-sm">
             You can close this window.

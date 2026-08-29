@@ -107,7 +107,7 @@ export default function RegisterPage() {
     <AuthSplitLayout
       headline={
         <>
-          A Profile Employers Can Actually <em className="font-light italic">Read</em>.
+          A Profile Employers Can Actually Read.
         </>
       }
       quote="It stopped me guessing. Instead of an opinion, I got my own work measured against what the job actually requires. The evidence it quoted from my projects is what I took into the interview room."

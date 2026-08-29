@@ -43,7 +43,7 @@ export function Testimonial() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-16 sm:py-24">
         <div className="text-center">
           <Quote className="mx-auto size-9 sm:size-11 text-lime fill-lime" />
-          <blockquote className="mt-6 flex items-center justify-center min-h-[260px] sm:min-h-[230px] xl:min-h-[210px] font-sans font-medium tracking-[-0.01em] text-2xl sm:text-3xl xl:text-[2.5rem] leading-[1.25]">
+          <blockquote className="mt-6 flex min-h-[260px] items-center justify-center font-sans text-2xl font-medium not-italic leading-[1.25] tracking-[-0.01em] sm:min-h-[230px] sm:text-3xl xl:min-h-[210px] xl:text-[2.5rem]">
             <span>&ldquo;{t.quote}&rdquo;</span>
           </blockquote>
         </div>

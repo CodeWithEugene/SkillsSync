@@ -32,7 +32,7 @@ export default function Error({
         <p className="editorial-eyebrow">Error 500</p>
 
         <h1 className="display-serif text-4xl sm:text-5xl leading-[0.95] tracking-tight">
-          Something Broke On <span className="italic font-light text-primary">Our End</span>.
+          Something Broke On Our End.
         </h1>
 
         <p className="text-sm sm:text-base text-muted-foreground">

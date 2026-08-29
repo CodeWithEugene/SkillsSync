@@ -7,6 +7,8 @@ export type BrevoAuth = { header: "api-key" | "Authorization"; value: string }
 const CRED_PATH = join(homedir(), ".brevo", "credentials.json")
 const OAUTH_REFRESH = "https://oauth-cli.brevo.com/refresh"
 const SKEW_MS = 60_000
+const CHROME_UA =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 
 type CliAuth = {
   kind?: string
@@ -50,7 +52,11 @@ async function refreshOauthToken(refreshToken: string): Promise<string | null> {
   refreshInFlight = (async () => {
     const res = await fetch(OAUTH_REFRESH, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "User-Agent": CHROME_UA,
+      },
       body: JSON.stringify({ refresh_token: refreshToken }),
       signal: AbortSignal.timeout(15_000),
     })
@@ -95,9 +101,13 @@ async function resolveAuth(): Promise<BrevoAuth> {
   const refreshToken = auth?.refreshToken
   const access = auth?.accessToken
   const expiresAt = auth?.expiresAt ?? 0
-  if (refreshToken && (!access || expiresAt < Date.now() + SKEW_MS)) {
+  const stale = !access || expiresAt < Date.now() + SKEW_MS
+  if (refreshToken && stale) {
     const next = await refreshOauthToken(refreshToken)
     if (next) return { header: "Authorization", value: `Bearer ${next}` }
+    throw new Error(
+      "Brevo login expired. Set BREVO_API_KEY in .env.local, or run `brevo login` again.",
+    )
   }
   if (access) return { header: "Authorization", value: `Bearer ${access}` }
 
@@ -111,8 +121,7 @@ export async function brevoHeaders(extra: Record<string, string> = {}) {
   return {
     accept: "application/json",
     "content-type": "application/json",
-    "User-Agent":
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+    "User-Agent": CHROME_UA,
     [auth.header]: auth.value,
     ...extra,
   }

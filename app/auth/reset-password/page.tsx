@@ -6,10 +6,9 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import Link from "next/link"
-import Image from "next/image"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Loader2, CheckCircle2 } from "lucide-react"
 import { notify } from "@/lib/notify"
+import { AuthSplitLayout } from "@/components/auth/auth-split-layout"
 
 export default function ResetPasswordPage() {
   const [email, setEmail] = useState("")
@@ -49,85 +48,77 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
-      <header className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center">
-            <Image src="/logo.png" alt="SkillSync" width={595} height={118} priority className="h-9 w-auto max-w-[200px] object-contain object-left" />
-          </Link>
-          <ThemeToggle />
-        </div>
-      </header>
-
-      <div className="flex flex-1 items-center justify-center px-5 py-10 sm:py-16">
-        <div className="w-full max-w-md">
-          <div className="mb-8 space-y-2">
-            <p className="editorial-eyebrow">Recover access</p>
-            <h1 className="display-serif text-4xl sm:text-5xl leading-[1] tracking-tight">
-              Reset Your <span className="italic font-light text-primary">Password</span>.
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              {emailSent
-                ? "Check your email for the reset link."
-                : "We'll send a link to your inbox."}
-            </p>
-          </div>
-
-          {emailSent ? (
-            <div className="space-y-5">
-              <div className="rounded-md border border-success/30 bg-success/5 p-4 flex items-start gap-3">
-                <CheckCircle2 className="size-5 text-success flex-shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <p className="text-sm font-medium text-success">Email sent.</p>
-                  <p className="text-xs text-muted-foreground">
-                    The link expires in 60 minutes.
-                  </p>
-                </div>
-              </div>
-              <Link
-                href="/auth/login"
-                className="text-sm text-foreground underline decoration-border hover:decoration-primary underline-offset-4"
-              >
-                Back To Sign In
-              </Link>
-            </div>
-          ) : (
-            <form onSubmit={handleResetPassword} className="space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="email" className="text-xs">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-              {error && <p className="text-xs text-destructive">{error}</p>}
-              <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading ? (
-                  <>
-                    <Loader2 className="size-4 animate-spin" />
-                    Sending…
-                  </>
-                ) : (
-                  "Send Reset Link"
-                )}
-              </Button>
-              <p className="text-center text-xs text-muted-foreground pt-2">
-                Remembered it?{" "}
-                <Link
-                  href="/auth/login"
-                  className="text-foreground underline decoration-border hover:decoration-primary underline-offset-4"
-                >
-                  Sign In
-                </Link>
-              </p>
-            </form>
-          )}
-        </div>
+    <AuthSplitLayout
+      headline="Forgot The Password. We Will Send A Link."
+      quote="I had three years of assignments and no idea how to put them on a CV. SkillSync showed me I was already 80% of the way to a data analyst role — and exactly which two skills to learn next."
+      quoteName="Aisha Mwangi"
+      quoteRole="BSc Statistics graduate, Nairobi"
+      quoteImage="/images/avatars/student-1.jpeg"
+    >
+      <div className="mb-8 space-y-2">
+        <h1 className="display-serif text-4xl leading-[1.05] tracking-tight sm:text-[2.75rem]">
+          Reset Your Password
+        </h1>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {emailSent
+            ? "Check your email for the reset link."
+            : "We'll send a link to your inbox."}
+        </p>
       </div>
-    </div>
+
+      {emailSent ? (
+        <div className="space-y-5">
+          <div className="rounded-md border border-success/30 bg-success/5 p-4 flex items-start gap-3">
+            <CheckCircle2 className="size-5 text-success flex-shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <p className="text-sm font-medium text-success">Email sent.</p>
+              <p className="text-xs text-muted-foreground">
+                The link expires in 60 minutes.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/auth/login"
+            className="text-sm text-foreground underline decoration-border hover:decoration-primary underline-offset-4"
+          >
+            Back To Sign In
+          </Link>
+        </div>
+      ) : (
+        <form onSubmit={handleResetPassword} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="email" className="text-xs">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+          {error && <p className="text-xs text-destructive">{error}</p>}
+          <Button type="submit" className="w-full" disabled={isLoading}>
+            {isLoading ? (
+              <>
+                <Loader2 className="size-4 animate-spin" />
+                Sending…
+              </>
+            ) : (
+              "Send Reset Link"
+            )}
+          </Button>
+          <p className="text-center text-xs text-muted-foreground pt-2">
+            Remembered it?{" "}
+            <Link
+              href="/auth/login"
+              className="text-foreground underline decoration-border hover:decoration-primary underline-offset-4"
+            >
+              Sign In
+            </Link>
+          </p>
+        </form>
+      )}
+    </AuthSplitLayout>
   )
 }

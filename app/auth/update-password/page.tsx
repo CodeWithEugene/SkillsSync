@@ -6,9 +6,6 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import Link from "next/link"
-import Image from "next/image"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Loader2, CheckCircle2, XCircle } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import {
@@ -17,6 +14,7 @@ import {
   getPasswordStrengthColor,
 } from "@/lib/password-validation"
 import { notify } from "@/lib/notify"
+import { AuthSplitLayout } from "@/components/auth/auth-split-layout"
 
 export default function UpdatePasswordPage() {
   const [password, setPassword] = useState("")
@@ -79,26 +77,23 @@ export default function UpdatePasswordPage() {
   const validation = password ? validatePasswordStrength(password) : null
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
-      <header className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center">
-            <Image src="/logo.png" alt="SkillSync" width={595} height={118} priority className="h-9 w-auto max-w-[200px] object-contain object-left" />
-          </Link>
-          <ThemeToggle />
-        </div>
-      </header>
+    <AuthSplitLayout
+      headline="Pick A New Password For This Account."
+      quote="I had three years of assignments and no idea how to put them on a CV. SkillSync showed me I was already 80% of the way to a data analyst role — and exactly which two skills to learn next."
+      quoteName="Aisha Mwangi"
+      quoteRole="BSc Statistics graduate, Nairobi"
+      quoteImage="/images/avatars/student-1.jpeg"
+    >
+      <div className="mb-8 space-y-2">
+        <h1 className="display-serif text-4xl leading-[1.05] tracking-tight sm:text-[2.75rem]">
+          New Password
+        </h1>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Choose a passphrase you have not used here before.
+        </p>
+      </div>
 
-      <div className="flex flex-1 items-center justify-center px-5 py-10 sm:py-16">
-        <div className="w-full max-w-md">
-          <div className="mb-8 space-y-2">
-            <p className="editorial-eyebrow">New password</p>
-            <h1 className="display-serif text-4xl sm:text-5xl leading-[1] tracking-tight">
-              Pick A New <span className="italic font-light text-primary">Passphrase</span>.
-            </h1>
-          </div>
-
-          {success ? (
+      {success ? (
             <div className="space-y-5">
               <div className="rounded-md border border-success/30 bg-success/5 p-5 flex flex-col items-center gap-3 text-center">
                 <CheckCircle2 className="size-10 text-success" />
@@ -184,8 +179,6 @@ export default function UpdatePasswordPage() {
               </Button>
             </form>
           )}
-        </div>
-      </div>
-    </div>
+    </AuthSplitLayout>
   )
 }

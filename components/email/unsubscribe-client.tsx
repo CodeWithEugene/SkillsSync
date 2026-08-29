@@ -119,11 +119,11 @@ export function UnsubscribeClient({ token, tokenValid, initial }: Props) {
         <h1 className="display-serif text-4xl sm:text-5xl leading-[0.95] tracking-tight">
           {optionalOff ? (
             <>
-              You&apos;re <span className="italic font-light text-primary">Unsubscribed</span>
+              You&apos;re Unsubscribed
             </>
           ) : (
             <>
-              Manage Your <span className="italic font-light text-primary">Mail</span>
+              Manage Your Mail
             </>
           )}
         </h1>

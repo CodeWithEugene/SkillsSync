@@ -85,7 +85,7 @@ export function AuthSplitLayout({
             >
               “
             </span>
-            <blockquote className="mt-2 font-sans text-lg leading-relaxed text-white/85">
+            <blockquote className="mt-2 font-sans text-lg not-italic leading-relaxed text-white/85">
               {quote}
             </blockquote>
             <figcaption className="mt-6 flex items-center gap-3">

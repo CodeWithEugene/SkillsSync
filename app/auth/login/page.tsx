@@ -131,7 +131,7 @@ export default function LoginPage() {
     <AuthSplitLayout
       headline={
         <>
-          Coursework, Measured Against The <em className="font-light italic">Job</em>.
+          Coursework, Measured Against The Job.
         </>
       }
       quote="I had three years of assignments and no idea how to put them on a CV. SkillSync showed me I was already 80% of the way to a data analyst role — and exactly which two skills to learn next."

@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
         <header className="space-y-3">
           <p className="editorial-eyebrow">Legal</p>
           <h1 className="display-serif text-4xl sm:text-5xl leading-[0.95] tracking-tight">
-            Privacy <span className="italic font-light text-primary">Policy</span>
+            Privacy Policy
           </h1>
           <p className="text-sm text-muted-foreground">
             This notice describes what SkillSync collects, who processes it, how long
