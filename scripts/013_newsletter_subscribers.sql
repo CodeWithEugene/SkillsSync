@@ -27,3 +27,5 @@ DROP POLICY IF EXISTS "Anyone can subscribe to the newsletter" ON public.newslet
 CREATE POLICY "Anyone can subscribe to the newsletter"
   ON public.newsletter_subscribers FOR INSERT TO anon, authenticated
   WITH CHECK (true);
+
+GRANT INSERT ON TABLE public.newsletter_subscribers TO anon, authenticated;

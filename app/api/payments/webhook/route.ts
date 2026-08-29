@@ -1,4 +1,5 @@
 import { markUploadPaymentCompletedByReference } from "@/lib/db"
+import { notifyPaymentIfNew } from "@/lib/email/events"
 import { paystackVerifyWebhookSignature } from "@/lib/paystack"
 import { NextResponse } from "next/server"
 import { HTTP, apiError } from "@/lib/api-errors"
@@ -30,7 +31,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ received: true })
     }
 
-    await markUploadPaymentCompletedByReference(reference)
+    const newlyCompleted = await markUploadPaymentCompletedByReference(reference)
+    await notifyPaymentIfNew(reference, newlyCompleted)
     return NextResponse.json({ received: true })
   } catch (err) {
     // Deliberately 500: our database write failed, so Paystack *should* retry.

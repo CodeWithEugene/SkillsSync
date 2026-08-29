@@ -3,6 +3,7 @@ import {
   getUploadPaymentByReference,
   markUploadPaymentCompletedByReference,
 } from "@/lib/db"
+import { notifyPaymentIfNew } from "@/lib/email/events"
 import { paystackVerifyTransaction } from "@/lib/paystack"
 import { NextResponse } from "next/server"
 import { HTTP, apiError } from "@/lib/api-errors"
@@ -48,7 +49,8 @@ export async function GET(
     try {
       const live = await paystackVerifyTransaction(reference)
       if (live.status === "success") {
-        await markUploadPaymentCompletedByReference(reference)
+        const newlyCompleted = await markUploadPaymentCompletedByReference(reference)
+        await notifyPaymentIfNew(reference, newlyCompleted)
         return NextResponse.json({ status: "completed" })
       }
       if (live.status === "failed") {

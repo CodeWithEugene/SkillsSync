@@ -60,6 +60,11 @@ export default function UpdatePasswordPage() {
     try {
       const { error } = await supabase.auth.updateUser({ password })
       if (error) throw error
+      fetch("/api/email/auth-notification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "password_changed" }),
+      }).catch(() => {})
       setSuccess(true)
       notify.success("Password updated", "Sign in with your new password.")
     } catch (err: unknown) {
@@ -174,7 +179,7 @@ export default function UpdatePasswordPage() {
                     Updating…
                   </>
                 ) : (
-                  "Update password"
+                  "Update Password"
                 )}
               </Button>
             </form>

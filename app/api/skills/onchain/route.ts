@@ -88,10 +88,13 @@ export async function POST(request: Request) {
 
     const baseUrl =
       chainId === 8453 ? "https://basescan.org" : "https://sepolia.basescan.org"
+    const txUrl = `${baseUrl}/tx/${attestation.txHash}`
+    const { notifyUser } = await import("@/lib/email/events")
+    notifyUser("onchain_recorded", user, { txUrl })
     return NextResponse.json({
       attestation: {
         ...attestation,
-        txUrl: `${baseUrl}/tx/${attestation.txHash}`,
+        txUrl,
       },
     })
   } catch (error) {

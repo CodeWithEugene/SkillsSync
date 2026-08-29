@@ -1,0 +1,43 @@
+export function ReadinessScore({ score, careerLabel }: { score: number; careerLabel: string }) {
+  const radius = 22
+  const circumference = 2 * Math.PI * radius
+  const offset = circumference - (score / 100) * circumference
+  const verdict = score >= 75 ? "Strong Fit" : score >= 50 ? "On the Way" : "Early"
+
+  return (
+    <div className="flex items-center gap-3">
+      <div className="relative size-14 shrink-0">
+        <svg className="size-full -rotate-90" viewBox="0 0 56 56" aria-hidden>
+          <circle
+            cx="28"
+            cy="28"
+            r={radius}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            className="text-muted"
+          />
+          <circle
+            cx="28"
+            cy="28"
+            r={radius}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeDasharray={circumference}
+            strokeDashoffset={offset}
+            strokeLinecap="round"
+            className="text-primary transition-[stroke-dashoffset] duration-700 ease-out"
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-base font-semibold leading-none tabular-nums">{score}</span>
+        </div>
+      </div>
+      <div className="min-w-0">
+        <p className="text-sm font-medium">{verdict}</p>
+        <p className="truncate text-xs text-muted-foreground">Vs {careerLabel || "Your Target"}</p>
+      </div>
+    </div>
+  )
+}

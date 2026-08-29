@@ -102,7 +102,7 @@ export function CareerGoalCard({
               className="rounded-xl gap-2"
             >
               <Edit2 className="size-3.5" />
-              {hasSoc ? "Change career" : "Pick a career"}
+              {hasSoc ? "Change Career" : "Pick a Career"}
             </Button>
           </>
         ) : (

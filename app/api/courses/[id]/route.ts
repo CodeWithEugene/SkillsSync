@@ -51,6 +51,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   try {
     const course = await updateCourse(id, user.id, body)
+    if (body.status === "completed") {
+      const { notifyUser } = await import("@/lib/email/events")
+      notifyUser("course_completed", user, { courseName: course.name })
+    }
     return NextResponse.json({ course })
   } catch (error) {
     // `updateCourse` uses `.single()`, so a course that doesn't exist (or isn't

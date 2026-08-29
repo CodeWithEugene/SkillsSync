@@ -5,13 +5,19 @@ import { Upload, Loader2 } from "lucide-react"
 import { useCallback, useState } from "react"
 import { useDropzone, type FileRejection } from "react-dropzone"
 import { notify } from "@/lib/notify"
+import { requestCareerGuidance } from "@/lib/request-career-guidance"
+import {
+  DOCUMENT_ACCEPT_LABEL,
+  MAX_DOCUMENT_BYTES,
+  dropzoneAccept,
+} from "@/lib/documents/types"
 
 interface DocumentUploadProps {
   onUploadComplete?: () => void
   onPaymentRequired?: () => void
 }
 
-const MAX_BYTES = 18 * 1024 * 1024
+const MAX_BYTES = MAX_DOCUMENT_BYTES
 
 export function DocumentUpload({ onUploadComplete, onPaymentRequired }: DocumentUploadProps) {
   const [isUploading, setIsUploading] = useState(false)
@@ -76,6 +82,7 @@ export function DocumentUpload({ onUploadComplete, onPaymentRequired }: Document
             : "Skills extracted successfully.",
         )
 
+        void requestCareerGuidance()
         onUploadComplete?.()
       } catch (err) {
         notify.dismiss(loadingId)
@@ -114,7 +121,7 @@ export function DocumentUpload({ onUploadComplete, onPaymentRequired }: Document
     } else if (code === "file-invalid-type") {
       notify.error(
         "Unsupported file type",
-        "Use PDF, DOCX, DOC, or TXT.",
+        `Use ${DOCUMENT_ACCEPT_LABEL}.`,
       )
     } else {
       notify.error(
@@ -127,12 +134,7 @@ export function DocumentUpload({ onUploadComplete, onPaymentRequired }: Document
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     onDropRejected,
-    accept: {
-      "text/plain": [".txt"],
-      "application/msword": [".doc"],
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
-      "application/pdf": [".pdf"],
-    },
+    accept: dropzoneAccept(),
     multiple: false,
     maxFiles: 1,
     maxSize: MAX_BYTES,
@@ -140,7 +142,7 @@ export function DocumentUpload({ onUploadComplete, onPaymentRequired }: Document
   })
 
   return (
-    <Card className="bento-card p-0 overflow-hidden">
+    <Card className="p-0 overflow-hidden">
       <CardContent className="p-4 sm:p-6">
         <div
           {...getRootProps()}
@@ -156,15 +158,15 @@ export function DocumentUpload({ onUploadComplete, onPaymentRequired }: Document
               <Upload className="size-9 sm:size-10 text-primary" />
             )}
             <div>
-              <p className="display-serif text-xl sm:text-2xl tracking-tight">
+              <p className="text-base font-semibold sm:text-lg">
                 {isUploading
                   ? "Uploading…"
                   : isDragActive
-                    ? "Drop To Upload."
-                    : "Drag A Document Here, Or Click To Choose."}
+                    ? "Drop to upload"
+                    : "Drag a file here, or click to choose"}
               </p>
-              <p className="mt-2 text-xs text-muted-foreground">
-                One document per 20 KES payment · PDF, DOCX, DOC, TXT · up to 18 MB
+              <p className="mt-2 text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+                One file per 20 KES · {DOCUMENT_ACCEPT_LABEL} · up to 18 MB
               </p>
             </div>
           </div>

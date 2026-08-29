@@ -121,9 +121,14 @@ export async function POST(request: Request) {
       goal = await createUserGoal(user.id, {})
     }
 
-    await updateUserGoal(user.id, { walletAddress: address.toLowerCase() })
+    const linked = address.toLowerCase()
+    await updateUserGoal(user.id, { walletAddress: linked })
+    if (goal.walletAddress?.toLowerCase() !== linked) {
+      const { notifyUser } = await import("@/lib/email/events")
+      notifyUser("wallet_linked", user, { walletAddress: linked })
+    }
 
-    return NextResponse.json({ success: true, address: address.toLowerCase() })
+    return NextResponse.json({ success: true, address: linked })
   } catch (error) {
     console.error("[profile/wallet] Error:", error)
     return apiError("Failed to link wallet", HTTP.INTERNAL_SERVER_ERROR)

@@ -242,11 +242,11 @@ export function CareerGuidanceWidget({
               >
                 {showAllGaps ? (
                   <>
-                    <ChevronUp className="size-3" /> Show less
+                    <ChevronUp className="size-3" /> Show Less
                   </>
                 ) : (
                   <>
-                    <ChevronDown className="size-3" /> Show {guidance.gaps.length - 3} more
+                    <ChevronDown className="size-3" /> Show {guidance.gaps.length - 3} More
                   </>
                 )}
               </Button>

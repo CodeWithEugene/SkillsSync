@@ -66,12 +66,17 @@ Analyse the match and respond with a JSON object exactly like this (no markdown,
 
   try {
     const result = JSON.parse(raw)
+    const matchScore = Math.min(100, Math.max(0, Number(result.matchScore) || 0))
+    const verdict = typeof result.verdict === "string" ? result.verdict : ""
+
+    const { notifyUser } = await import("@/lib/email/events")
+    notifyUser("job_match", user, { score: matchScore, verdict })
 
     return NextResponse.json({
-      matchScore: Math.min(100, Math.max(0, Number(result.matchScore) || 0)),
+      matchScore,
       matchedSkills: Array.isArray(result.matchedSkills) ? result.matchedSkills : [],
       missingSkills: Array.isArray(result.missingSkills) ? result.missingSkills : [],
-      verdict: result.verdict ?? "",
+      verdict,
     })
   } catch (error) {
     console.error("[compare] Unparseable AI response:", error)

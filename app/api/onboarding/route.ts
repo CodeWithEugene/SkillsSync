@@ -45,11 +45,16 @@ export async function POST(request: NextRequest) {
         })
       : await createUserGoal(user.id, goalPayload)
 
+    const { notifyUser } = await import("@/lib/email/events")
+    notifyUser("onboarding", user, {
+      career: userGoal.socTitle ?? userGoal.careerGoal ?? payload.careerGoal,
+    })
+
     return NextResponse.json(userGoal, { status: existingGoal ? 200 : 201 })
   } catch (error) {
     if (isUniqueViolation(error)) {
       return apiError(
-        "You've already completed onboarding. Edit your answers on the Goals page.",
+        "You've already completed onboarding. Edit your answers on You.",
         HTTP.CONFLICT,
       )
     }

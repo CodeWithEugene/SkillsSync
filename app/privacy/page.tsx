@@ -106,13 +106,14 @@ export default function PrivacyPolicyPage() {
               provides page-view analytics, which are collected without cookies.
             </li>
             <li>
-              <strong className="text-foreground">Our email provider</strong> — sends
-              account emails such as sign-in notifications.
+              <strong className="text-foreground">Our email provider (Brevo)</strong> — sends
+              account emails such as sign-in notifications, and stores newsletter
+              subscriber addresses so we can send the list you opted into.
             </li>
           </ul>
           <p className="text-sm text-muted-foreground">
-            We do not sell your data, and we do not use a third-party marketing platform
-            for the newsletter — subscriber addresses stay in our own database.
+            We do not sell your data. Newsletter addresses are stored in our database
+            and with Brevo so we can send the emails you subscribed to.
           </p>
         </section>
 
@@ -170,9 +171,14 @@ export default function PrivacyPolicyPage() {
             Removing Your Data
           </h2>
           <p className="text-sm text-muted-foreground">
-            You can delete any uploaded document from the Documents page, and turn off
-            profile sharing from the Profile page. To unsubscribe from the newsletter, or
-            to have your account and its data deleted, email{" "}
+            You can delete any uploaded document from Evidence, and turn off
+            profile sharing from You. To unsubscribe from optional emails, use
+            the unsubscribe link in any SkillsSync message, or open{" "}
+            <Link href="/unsubscribe" className="text-foreground underline decoration-border hover:decoration-foreground underline-offset-4">
+              Email Preferences
+            </Link>
+            . To have your account
+            and its data deleted, email{" "}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="text-foreground underline decoration-border hover:decoration-foreground underline-offset-4"

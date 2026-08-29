@@ -9,7 +9,6 @@ import Link from "next/link"
 import Image from "next/image"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Loader2, CheckCircle2 } from "lucide-react"
-import { createClient } from "@/lib/supabase/client"
 import { notify } from "@/lib/notify"
 
 export default function ResetPasswordPage() {
@@ -24,16 +23,22 @@ export default function ResetPasswordPage() {
 
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault()
-    const supabase = createClient()
     setIsLoading(true)
     setError(null)
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/auth/update-password`,
+      const res = await fetch("/api/auth/reset-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
       })
-      if (error) throw error
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        throw new Error(
+          (data as { error?: string }).error || "Couldn't send reset link. Please try again.",
+        )
+      }
       setEmailSent(true)
-      notify.success("Reset link sent", `Check ${email} — link expires in 60 minutes.`)
+      notify.success("Reset link sent", `Check ${email} — the link expires in 60 minutes.`)
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Unexpected reset error. Please check your email and try again."
       setError(msg)

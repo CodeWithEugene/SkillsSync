@@ -1,4 +1,5 @@
 import { markUploadPaymentCompletedByReference } from "@/lib/db"
+import { notifyPaymentIfNew } from "@/lib/email/events"
 import { paystackVerifyTransaction } from "@/lib/paystack"
 import { NextResponse } from "next/server"
 import { HTTP, apiError, upstreamStatus } from "@/lib/api-errors"
@@ -28,7 +29,8 @@ export async function GET(request: Request) {
   }
 
   try {
-    await markUploadPaymentCompletedByReference(reference)
+    const newlyCompleted = await markUploadPaymentCompletedByReference(reference)
+    await notifyPaymentIfNew(reference, newlyCompleted)
   } catch (err) {
     // Paystack confirmed the payment but we couldn't record it — that's our
     // problem to fix, so 500 is correct here.

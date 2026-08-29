@@ -41,6 +41,7 @@ const COLUMNS: Array<{
     links: [
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Cookie Policy", href: "/privacy#cookies" },
+      { label: "Email Preferences", href: "/unsubscribe" },
     ],
   },
 ]

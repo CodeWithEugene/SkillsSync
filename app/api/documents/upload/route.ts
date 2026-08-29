@@ -3,13 +3,12 @@ import { createDocument, consumeOneUploadCredit, enqueueStorageCleanup } from "@
 import { NextResponse } from "next/server"
 import { HTTP, apiError } from "@/lib/api-errors"
 import { COURSEWORK_BUCKET, buildCourseworkPath } from "@/lib/coursework-storage"
-
-// Matches the client-side dropzone limit and the Gemini inline-data cap used by
-// /api/documents/analyze. Enforced here too — the browser limit is a courtesy,
-// not a control.
-const MAX_BYTES = 18 * 1024 * 1024
-
-const ALLOWED_EXTENSIONS = ["pdf", "doc", "docx", "txt"] as const
+import {
+  DOCUMENT_ACCEPT_LABEL,
+  MAX_DOCUMENT_BYTES,
+  extensionOf,
+  isAllowedExtension,
+} from "@/lib/documents/types"
 
 export async function POST(request: Request) {
   try {
@@ -40,17 +39,17 @@ export async function POST(request: Request) {
       return apiError("No file provided", HTTP.BAD_REQUEST)
     }
 
-    if (file.size > MAX_BYTES) {
+    if (file.size > MAX_DOCUMENT_BYTES) {
       return apiError(
         `That file is ${(file.size / 1024 / 1024).toFixed(1)} MB. The limit is 18 MB.`,
         HTTP.PAYLOAD_TOO_LARGE,
       )
     }
 
-    const fileExt = file.name.split(".").pop()?.toLowerCase()
-    if (!fileExt || !ALLOWED_EXTENSIONS.includes(fileExt as (typeof ALLOWED_EXTENSIONS)[number])) {
+    const fileExt = extensionOf(file.name)
+    if (!fileExt || !isAllowedExtension(fileExt)) {
       return apiError(
-        "We can only read PDF, DOCX, DOC and TXT files.",
+        `We can read ${DOCUMENT_ACCEPT_LABEL}. That file type isn't supported.`,
         HTTP.UNSUPPORTED_MEDIA_TYPE,
       )
     }
@@ -98,6 +97,9 @@ export async function POST(request: Request) {
       }
       return apiError("Failed to upload document", HTTP.INTERNAL_SERVER_ERROR)
     }
+
+    const { notifyUser } = await import("@/lib/email/events")
+    notifyUser("upload", user, { filename: file.name })
 
     // Analysis is triggered by the client after upload (so the request has auth cookies and RLS allows reading the document)
     return NextResponse.json(document)

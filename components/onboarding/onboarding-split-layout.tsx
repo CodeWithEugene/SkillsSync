@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, type ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
@@ -23,11 +23,8 @@ export function OnboardingSplitLayout({
   overlayHeadline,
   overlayBody,
 }: OnboardingSplitLayoutProps) {
-  const [src, setSrc] = useState(imageSrc)
-
-  useEffect(() => {
-    setSrc(imageSrc)
-  }, [imageSrc])
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const src = failedSrc === imageSrc ? FALLBACK_IMAGE : imageSrc
 
   return (
     <div className="grid min-h-screen w-full bg-background lg:h-svh lg:grid-cols-2 lg:overflow-hidden">
@@ -39,7 +36,7 @@ export function OnboardingSplitLayout({
           priority
           sizes="50vw"
           className="object-cover object-center"
-          onError={() => setSrc(FALLBACK_IMAGE)}
+          onError={() => setFailedSrc(imageSrc)}
         />
         <div aria-hidden className="absolute inset-0 bg-black/82" />
         <div

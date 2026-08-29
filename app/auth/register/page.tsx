@@ -241,7 +241,7 @@ export default function RegisterPage() {
           onClick={handleGoogleSignUp}
           disabled={isGoogleLoading || isLoading}
           loading={isGoogleLoading}
-          label="Continue with Google"
+          label="Continue With Google"
         />
 
         <AuthFooter

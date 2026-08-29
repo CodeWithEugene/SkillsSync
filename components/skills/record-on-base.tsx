@@ -203,7 +203,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
             ) : (
               <Wallet className="size-4 mr-2" />
             )}
-            Connect wallet
+            Connect Wallet
           </Button>
         )}
 
@@ -214,7 +214,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
             </p>
             <Button onClick={handleLinkWallet} disabled={pending} variant="secondary">
               {linkLoading ? <Loader2 className="size-4 animate-spin mr-2" /> : null}
-              Link wallet to account
+              Link Wallet to Account
             </Button>
             {linkError && (
               <p className="text-sm text-destructive">{linkError}</p>
@@ -239,7 +239,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
                 {isWritePending ? (
                   <Loader2 className="size-4 animate-spin mr-2" />
                 ) : null}
-                Record skills on Base
+                Record Skills on Base
               </Button>
             ) : !REGISTRY_ADDRESS ? (
               <p className="text-sm text-muted-foreground">
@@ -251,7 +251,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
               </p>
             ) : null}
             <Button variant="ghost" size="sm" onClick={() => disconnect()}>
-              Disconnect wallet
+              Disconnect Wallet
             </Button>
           </div>
         )}

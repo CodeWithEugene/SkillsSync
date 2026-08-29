@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { sendAuthNotification } from "@/lib/email"
+import { displayFirstName } from "@/lib/email/brand"
 import { HTTP, apiError, readJsonBody } from "@/lib/api-errors"
-
-const EMAIL_USER = process.env.GMAIL_USER
-const EMAIL_PASS = process.env.GMAIL_APP_PASSWORD
+import { generateAuthEmailLink, magicLinkUrl, safeAppOrigin } from "@/lib/email/auth-links"
 
 export async function POST(request: NextRequest) {
   try {
@@ -21,8 +20,7 @@ export async function POST(request: NextRequest) {
     const supabase = await createClient()
 
     if (action === "send") {
-      // Check if user exists first
-      const { data: users, error } = await supabase.rpc('get_user_by_email', { user_email: email })
+      const { data: users, error } = await supabase.rpc("get_user_by_email", { user_email: email })
       if (error || !users || users.length === 0) {
         return apiError(
           "No account found with this email. Please sign up first.",
@@ -30,29 +28,39 @@ export async function POST(request: NextRequest) {
         )
       }
 
-      // Use Supabase's built-in OTP system
-      const { error: otpError } = await supabase.auth.signInWithOtp({
-        email,
-        options: {
-          shouldCreateUser: false,
-          emailRedirectTo: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/auth/callback`,
-        }
-      })
-
-      if (otpError) {
-        console.error("Failed to send OTP:", otpError)
-        const reason = otpError.message.toLowerCase()
-        // Supabase enforces a cooldown between OTP requests. That's a 429 with a
-        // retry hint, not a 500 — nothing is broken, the caller is just early.
+      const origin = safeAppOrigin(request)
+      let link
+      try {
+        link = await generateAuthEmailLink("magiclink", email, `${origin}/auth/callback`)
+      } catch (err) {
+        const reason = err instanceof Error ? err.message.toLowerCase() : ""
         if (
           reason.includes("rate limit") ||
           reason.includes("security purposes") ||
           reason.includes("too many")
         ) {
-          return apiError(otpError.message, HTTP.TOO_MANY_REQUESTS)
+          return apiError(
+            "Too many attempts. Please wait a moment and try again.",
+            HTTP.TOO_MANY_REQUESTS,
+          )
         }
-        // The email provider failed on us — an upstream problem, so 502.
-        return apiError(`Failed to send OTP: ${otpError.message}`, HTTP.BAD_GATEWAY)
+        console.error("[auth/otp] generateLink failed:", err)
+        return apiError("Failed to send sign-in code. Please try again.", HTTP.BAD_GATEWAY)
+      }
+      if (!link) {
+        return apiError("Failed to send sign-in code. Please try again.", HTTP.BAD_GATEWAY)
+      }
+
+      try {
+        const { sendSkillSyncEmail } = await import("@/lib/email")
+        await sendSkillSyncEmail("otp_code", email, {
+          firstName: link.firstName,
+          otpCode: link.emailOtp,
+          actionUrl: magicLinkUrl(origin, link.hashedToken),
+        })
+      } catch (err) {
+        console.error("[auth/otp] email failed:", err)
+        return apiError("Failed to send sign-in code. Please try again.", HTTP.BAD_GATEWAY)
       }
 
       return NextResponse.json({ success: true })
@@ -63,11 +71,24 @@ export async function POST(request: NextRequest) {
         return apiError("OTP code is required", HTTP.BAD_REQUEST)
       }
       // Verify OTP using Supabase's built-in verification
-      const { data: authData, error: verifyError } = await supabase.auth.verifyOtp({
+      let authData
+      let verifyError
+      const first = await supabase.auth.verifyOtp({
         email,
         token: code,
-        type: 'email'
+        type: "magiclink",
       })
+      authData = first.data
+      verifyError = first.error
+      if (verifyError || !authData.user) {
+        const second = await supabase.auth.verifyOtp({
+          email,
+          token: code,
+          type: "email",
+        })
+        authData = second.data
+        verifyError = second.error
+      }
 
       if (verifyError || !authData.user) {
         console.error("OTP verification failed:", verifyError)
@@ -97,7 +118,11 @@ export async function POST(request: NextRequest) {
       // Send sign-in notification email (fire-and-forget)
       const verifiedEmail = authData.user.email
       if (verifiedEmail) {
-        sendAuthNotification(verifiedEmail, "login").catch((err) => console.error("Auth notification email failed:", err))
+        sendAuthNotification(
+          verifiedEmail,
+          "login",
+          displayFirstName(authData.user.user_metadata, verifiedEmail),
+        ).catch((err) => console.error("Auth notification email failed:", err))
       }
 
       // OTP verified successfully - session is automatically created by Supabase

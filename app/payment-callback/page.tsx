@@ -30,7 +30,7 @@ export default function PaymentCallbackPage() {
             window.parent.postMessage({ type: "paystack_payment_success", reference }, window.location.origin)
           } else {
             // Full-page redirect: take user to Documents with upload area visible
-            window.location.replace("/documents?payment=success")
+            window.location.replace("/evidence?payment=success")
           }
         } else {
           setStatus("failed")
@@ -72,7 +72,7 @@ export default function PaymentCallbackPage() {
             Could Not Verify.
           </h1>
           <p className="text-sm text-muted-foreground max-w-sm">
-            Please try again from the Documents page.
+            Please try again from Evidence.
           </p>
         </>
       )}

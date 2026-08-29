@@ -42,19 +42,23 @@ export async function updateSession(request: NextRequest) {
     user = null
   }
 
-  // Redirect to login if accessing protected routes without authentication
-  if (
-    (request.nextUrl.pathname.startsWith("/dashboard") ||
-      request.nextUrl.pathname.startsWith("/documents") ||
-      request.nextUrl.pathname.startsWith("/skills") ||
-      request.nextUrl.pathname.startsWith("/profile") ||
-      request.nextUrl.pathname.startsWith("/onboarding") ||
-      request.nextUrl.pathname.startsWith("/roadmap") ||
-      request.nextUrl.pathname.startsWith("/insights") ||
-      request.nextUrl.pathname.startsWith("/courses") ||
-      request.nextUrl.pathname.startsWith("/compare")) &&
-    !user
-  ) {
+  const path = request.nextUrl.pathname
+  const isProtected =
+    path.startsWith("/dashboard") ||
+    path.startsWith("/evidence") ||
+    path.startsWith("/jobs") ||
+    path.startsWith("/you") ||
+    path.startsWith("/documents") ||
+    path.startsWith("/skills") ||
+    path.startsWith("/profile") ||
+    path.startsWith("/goals") ||
+    path.startsWith("/onboarding") ||
+    path.startsWith("/roadmap") ||
+    path.startsWith("/insights") ||
+    path.startsWith("/courses") ||
+    path.startsWith("/compare")
+
+  if (isProtected && !user) {
     const url = request.nextUrl.clone()
     url.pathname = "/auth/login"
     return NextResponse.redirect(url)

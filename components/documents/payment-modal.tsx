@@ -169,15 +169,15 @@ export function PaymentModal({ open, onClose, onSuccess }: PaymentModalProps) {
       <Card className="w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
         <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
           <div className="space-y-1">
-            <p className="editorial-eyebrow">Pay-per-upload</p>
-            <CardTitle id="payment-title" className="display-serif text-2xl font-normal tracking-tight">
+            <p className="text-xs font-medium text-muted-foreground">Pay per upload</p>
+            <CardTitle id="payment-title" className="text-xl font-semibold tracking-tight">
               {phase === "success"
-                ? "Received."
+                ? "Received"
                 : phase === "waiting"
-                    ? "Check Your Phone."
+                    ? "Check Your Phone"
                     : phase === "failed"
-                      ? "Try Again."
-                    : `Pay ${UPLOAD_FEE} KES`}
+                      ? "Try Again"
+                      : `Pay ${UPLOAD_FEE} KES`}
             </CardTitle>
           </div>
           <Button
@@ -232,10 +232,10 @@ export function PaymentModal({ open, onClose, onSuccess }: PaymentModalProps) {
                 {submitting ? (
                   <>
                     <Loader2 className="size-4 animate-spin" />
-                    Sending prompt…
+                    Sending Prompt…
                   </>
                 ) : (
-                  `Send M-PESA prompt — ${UPLOAD_FEE} KES`
+                  `Send M-PESA Prompt — ${UPLOAD_FEE} KES`
                 )}
               </Button>
             </>
@@ -282,7 +282,7 @@ export function PaymentModal({ open, onClose, onSuccess }: PaymentModalProps) {
                   Close
                 </Button>
                 <Button className="flex-1" onClick={handleRetry}>
-                  Try again
+                  Try Again
                 </Button>
               </div>
             </>

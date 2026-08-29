@@ -58,6 +58,8 @@ export async function POST(req: NextRequest) {
       skillTags,
       notes,
     })
+    const { notifyUser } = await import("@/lib/email/events")
+    notifyUser("course_added", user, { courseName: course.name })
     return NextResponse.json({ course }, { status: 201 })
   } catch (error) {
     if (isCheckViolation(error)) {

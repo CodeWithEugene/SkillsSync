@@ -24,6 +24,7 @@ const migrations = [
   "011_user_soc_code.sql",
   "012_private_coursework_storage.sql",
   "013_newsletter_subscribers.sql",
+  "014_email_unsubscribes.sql",
 ]
 
 const connectionString =

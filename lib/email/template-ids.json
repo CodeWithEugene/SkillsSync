@@ -1,0 +1,23 @@
+{
+  "signup": 1,
+  "login": 2,
+  "onboarding": 3,
+  "payment": 4,
+  "upload": 5,
+  "analysis_complete": 6,
+  "analysis_failed": 7,
+  "readiness": 8,
+  "newsletter": 9,
+  "career_updated": 10,
+  "profile_public": 11,
+  "profile_private": 12,
+  "job_match": 13,
+  "course_added": 14,
+  "course_completed": 15,
+  "onchain_recorded": 16,
+  "wallet_linked": 17,
+  "document_deleted": 18,
+  "password_changed": 19,
+  "password_reset": 20,
+  "otp_code": 21
+}

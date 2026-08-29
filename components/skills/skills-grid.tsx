@@ -29,7 +29,11 @@ export function SkillsGrid({ skills }: SkillsGridProps) {
         <CardContent className="p-12 text-center">
           <Lightbulb className="mx-auto size-12 text-muted-foreground" />
           <p className="mt-4 text-lg font-medium">No skills extracted yet</p>
-          <p className="text-sm text-muted-foreground">Upload documents to automatically extract your skills</p>
+          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
+            Upload coursework on Documents to extract skills from your files.
+          </p>
+          </p>
         </CardContent>
       </Card>
     )

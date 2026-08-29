@@ -188,7 +188,7 @@ export default function LoginPage() {
           {isLoading ? (
             <>
               <Loader2 className="size-4 animate-spin" />
-              Signing in…
+              Signing In…
             </>
           ) : (
             "Sign In"
@@ -201,7 +201,7 @@ export default function LoginPage() {
           onClick={handleGoogleSignIn}
           disabled={isGoogleLoading || isLoading}
           loading={isGoogleLoading}
-          label="Continue with Google"
+          label="Continue With Google"
         />
 
         <Button

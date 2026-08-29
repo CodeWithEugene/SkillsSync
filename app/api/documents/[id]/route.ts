@@ -37,7 +37,7 @@ export async function DELETE(
       .delete()
       .eq("id", id)
       .eq("user_id", user.id)
-      .select("id, storage_path, file_url")
+      .select("id, storage_path, file_url, filename")
 
     if (error) {
       if (isInvalidInputError(error)) {
@@ -62,7 +62,10 @@ export async function DELETE(
     const row = deleted[0] as {
       storage_path?: string | null
       file_url?: string | null
+      filename?: string | null
     }
+    const { notifyUser } = await import("@/lib/email/events")
+    notifyUser("document_deleted", user, { filename: row.filename || undefined })
     const storagePath = row.storage_path ?? storagePathFromLegacyUrl(row.file_url)
 
     if (storagePath) {

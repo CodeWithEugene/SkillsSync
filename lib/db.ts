@@ -613,14 +613,18 @@ export async function markUploadPaymentCompletedByTransactionId(
   if (error) throw error
 }
 
-export async function markUploadPaymentCompletedByReference(reference: string): Promise<void> {
+export async function markUploadPaymentCompletedByReference(reference: string): Promise<boolean> {
   const { createAdminClient } = await import("@/lib/supabase/admin")
   const admin = createAdminClient()
-  const { error } = await admin
+  const { data, error } = await admin
     .from("upload_payments")
     .update({ status: "completed" })
     .eq("reference", reference)
+    .neq("status", "completed")
+    .select("id")
+    .maybeSingle()
   if (error) throw error
+  return !!data
 }
 
 export async function hasUnconsumedUploadCredit(userId: string): Promise<boolean> {

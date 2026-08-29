@@ -5,7 +5,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
-  Briefcase,
   Sparkles,
   CheckCircle2,
   XCircle,
@@ -13,6 +12,7 @@ import {
   AlertCircle,
   RefreshCcw,
 } from "lucide-react"
+import { MatchRadialChart, MatchSplitChart } from "@/components/charts/plan-charts"
 import { notify } from "@/lib/notify"
 
 type MatchResult = {
@@ -20,44 +20,6 @@ type MatchResult = {
   matchedSkills: string[]
   missingSkills: string[]
   verdict: string
-}
-
-function ScoreRing({ score }: { score: number }) {
-  const r = 54
-  const cx = 64
-  const cy = 64
-  const circumference = 2 * Math.PI * r
-  const offset = circumference - (score / 100) * circumference
-  const color = score >= 75 ? "#22c55e" : score >= 50 ? "#f59e0b" : "#ef4444"
-  const label = score >= 75 ? "Great Match" : score >= 50 ? "Decent Fit" : "Weak Match"
-
-  return (
-    <div className="flex flex-col items-center gap-2">
-      <svg width="128" height="128" viewBox="0 0 128 128">
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="currentColor" strokeWidth="10" className="text-muted/30" />
-        <circle
-          cx={cx}
-          cy={cy}
-          r={r}
-          fill="none"
-          stroke={color}
-          strokeWidth="10"
-          strokeDasharray={circumference}
-          strokeDashoffset={offset}
-          strokeLinecap="round"
-          transform={`rotate(-90 ${cx} ${cy})`}
-          style={{ transition: "stroke-dashoffset 0.8s ease" }}
-        />
-        <text x={cx} y={cy + 2} textAnchor="middle" dominantBaseline="middle" fontSize="26" fontWeight="bold" fill={color}>
-          {score}
-        </text>
-        <text x={cx} y={cy + 22} textAnchor="middle" fontSize="11" fill="currentColor" className="fill-muted-foreground">
-          / 100
-        </text>
-      </svg>
-      <span className="text-sm font-semibold" style={{ color }}>{label}</span>
-    </div>
-  )
 }
 
 export default function CompareClient() {
@@ -105,49 +67,51 @@ export default function CompareClient() {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      {/* Input card */}
+    <div className="space-y-6">
       {!result && (
-        <Card className="bento-card">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base sm:text-lg">Paste a Job Description</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <textarea
-              className="w-full min-h-48 rounded-2xl border border-input bg-muted/20 px-4 py-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/40 placeholder:text-muted-foreground/50 transition-all"
-              placeholder="Paste the full job description here… (requirements, responsibilities, etc.)"
-              value={jobDescription}
-              onChange={(e) => {
-                setJobDescription(e.target.value)
-                setError(null)
-              }}
-              disabled={loading}
-            />
-            {error && (
-              <div className="flex items-center gap-2 text-destructive text-xs">
-                <AlertCircle className="size-3.5 shrink-0" />
-                <span>{error}</span>
-              </div>
+        <div className="border border-border bg-card p-5 sm:p-6 space-y-4">
+          <div className="space-y-1">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              The posting
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Paste requirements and responsibilities. A short title alone is not enough to score.
+            </p>
+          </div>
+          <textarea
+            className="w-full min-h-52 border border-border bg-background px-4 py-3 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-primary/40 placeholder:text-muted-foreground/50"
+            placeholder="Paste the full job description here…"
+            value={jobDescription}
+            onChange={(e) => {
+              setJobDescription(e.target.value)
+              setError(null)
+            }}
+            disabled={loading}
+          />
+          {error && (
+            <div className="flex items-center gap-2 text-destructive text-xs">
+              <AlertCircle className="size-3.5 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+          <Button
+            onClick={handleAnalyse}
+            disabled={loading || !jobDescription.trim()}
+            className="gap-2 w-full sm:w-auto"
+          >
+            {loading ? (
+              <>
+                <Loader2 className="size-4 animate-spin" />
+                Analysing…
+              </>
+            ) : (
+              <>
+                <Sparkles className="size-4" />
+                Analyse Match
+              </>
             )}
-            <Button
-              onClick={handleAnalyse}
-              disabled={loading || !jobDescription.trim()}
-              className="rounded-2xl gap-2 w-full sm:w-auto"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="size-4 animate-spin" />
-                  Analysing…
-                </>
-              ) : (
-                <>
-                  <Sparkles className="size-4" />
-                  Analyse Match
-                </>
-              )}
-            </Button>
-          </CardContent>
-        </Card>
+          </Button>
+        </div>
       )}
 
       {/* Results */}
@@ -155,24 +119,18 @@ export default function CompareClient() {
         <div className="space-y-4">
           {/* Score + verdict */}
           <div className="grid gap-4 sm:grid-cols-2">
-            <Card className="bento-card bento-card-primary flex flex-col items-center py-6">
-              <ScoreRing score={result.matchScore} />
-            </Card>
-
-            <Card className="bento-card">
-              <CardHeader className="pb-2">
-                <div className="flex items-center gap-2">
-                  <div className="rounded-2xl bg-primary/10 p-2.5">
-                    <Sparkles className="size-5 text-primary" />
-                  </div>
-                  <CardTitle className="text-base">AI Verdict</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground leading-relaxed">{result.verdict}</p>
-              </CardContent>
-            </Card>
+            <MatchRadialChart score={result.matchScore} />
+            <MatchSplitChart matched={result.matchedSkills.length} missing={result.missingSkills.length} />
           </div>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">AI Verdict</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground leading-relaxed">{result.verdict}</p>
+            </CardContent>
+          </Card>
 
           {/* Matched + Missing side by side */}
           <div className="grid gap-4 sm:grid-cols-2">

@@ -39,6 +39,9 @@ export async function PATCH(request: Request) {
       })
     }
 
+    const { notifyUser } = await import("@/lib/email/events")
+    notifyUser("career_updated", user, { career: occupation.title })
+
     return NextResponse.json({
       socCode: occupation.socCode,
       socTitle: occupation.title,

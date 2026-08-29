@@ -1,52 +1,36 @@
-"use client"
-
+import { requireAuth } from "@/lib/supabase-auth"
+import { getExtractedSkills } from "@/lib/db"
 import { SkillsGrid } from "@/components/skills/skills-grid"
-import { RecordOnBase } from "@/components/skills/record-on-base"
+import { CategoryBarChart, SkillMixChart } from "@/components/charts/skill-charts"
 import { PageHeader } from "@/components/ui/page-header"
-import type { ExtractedSkill } from "@/lib/db"
-import { useEffect, useState } from "react"
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
+import type { Metadata } from "next"
 
-export default function SkillsPage() {
-  const [skills, setSkills] = useState<ExtractedSkill[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+export const metadata: Metadata = { title: "Skills" }
 
-  useEffect(() => {
-    document.title = "Skills | SkillSync"
-  }, [])
-
-  useEffect(() => {
-    const fetchSkills = async () => {
-      try {
-        const res = await fetch("/api/skills")
-        if (res.ok) setSkills(await res.json())
-      } catch (e) {
-        console.error("Failed to fetch skills:", e)
-      } finally {
-        setIsLoading(false)
-      }
-    }
-    fetchSkills()
-  }, [])
+export default async function SkillsPage() {
+  const user = await requireAuth()
+  const skills = await getExtractedSkills(user.id)
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <PageHeader
-        eyebrow="05 — Skills"
-        title={
-          <>
-            Your <span className="italic font-light text-primary">Competency</span> Ledger.
-          </>
+        title="Skills You Have"
+        description="Quoted from your uploaded proof — not from a CV you typed. Add another file to grow this list."
+        actions={
+          <Button asChild>
+            <Link href="/evidence?upload=1">Add Proof</Link>
+          </Button>
         }
-        description="Every skill we extracted, with evidence quoted from your documents. Anchor it on Base for tamper-evident proof."
       />
-
-      <RecordOnBase skills={skills} />
-
-      {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading skills…</p>
-      ) : (
-        <SkillsGrid skills={skills} />
-      )}
+      {skills.length > 0 ? (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <SkillMixChart skills={skills} />
+          <CategoryBarChart skills={skills} />
+        </div>
+      ) : null}
+      <SkillsGrid skills={skills} />
     </div>
   )
 }

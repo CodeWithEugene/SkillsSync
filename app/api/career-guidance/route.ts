@@ -93,7 +93,7 @@ export async function POST() {
       if (!resolved) {
         return apiError(
           `Couldn't match "${userGoal.careerGoal}" to a known career. ` +
-            `Update your career goal on the Goals page to pick a specific occupation.`,
+            `Update your career goal on You to pick a specific occupation.`,
           HTTP.NOT_FOUND,
         )
       }
@@ -245,6 +245,12 @@ Use the EXACT required-skill names from the list above as keys in "matches" and 
       strengths,
       gaps,
       recommendations: parsed.recommendations ?? [],
+    })
+
+    const { notifyUser } = await import("@/lib/email/events")
+    notifyUser("readiness", user, {
+      career: guidance.careerGoal,
+      score: guidance.readinessScore,
     })
 
     return NextResponse.json(guidance)

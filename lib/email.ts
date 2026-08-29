@@ -1,73 +1,98 @@
-import nodemailer from "nodemailer"
+import templateIds from "./email/template-ids.json"
+import { EMAIL_FROM, EMAIL_FROM_NAME, EMAIL_REPLY_TO } from "./email/brand"
+import { emailSpec, resolvedHtml, type EmailKind, type EmailParams } from "./email/catalog"
+import { brevoFetch } from "./email/client"
+import { isUnsubscribed, unsubscribeApiUrlFor, unsubscribeUrlFor } from "./email/unsubscribe"
 
-const LOGO_URL = "https://www.skillssync.xyz/logo.png"
-const FROM_NAME = "SkillsSync"
-const FROM_EMAIL = "info@skillssync.xyz"
+type TemplateIds = Partial<Record<EmailKind, number>>
 
-function getTransporter() {
-  const host = process.env.SMTP_HOST
-  const port = process.env.SMTP_PORT
-  const user = process.env.SMTP_USER
-  const pass = process.env.SMTP_PASS
-  if (!host || !user || !pass) {
-    throw new Error("Missing SMTP config: SMTP_HOST, SMTP_USER, SMTP_PASS required")
-  }
-  return nodemailer.createTransport({
-    host,
-    port: port ? parseInt(port, 10) : 587,
-    secure: false,
-    auth: { user, pass },
-  })
-}
-
-function buildAuthNotificationHtml(type: "signup" | "login"): string {
-  const isSignup = type === "signup"
-  const title = isSignup ? "Welcome to SkillsSync!" : "You signed in to SkillsSync"
-  const message = isSignup
-    ? "You successfully created your SkillsSync account."
-    : "You successfully signed in to your SkillsSync account."
-  const subtext = isSignup
-    ? "We're glad to have you. Start building your skill profile and get verified on-chain."
-    : "If you did not sign in, please secure your account by changing your password."
-
-  return `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title}</title>
-</head>
-<body style="margin:0; padding:0; font-family: 'Segoe UI', Arial, sans-serif; background: #f4f8fb;">
-  <div style="font-family: 'Segoe UI', Arial, sans-serif; background: #f4f8fb; padding: 32px; border-radius: 12px; max-width: 420px; margin: 0 auto; border: 1px solid #e5e7eb;">
-    <div style="text-align: center; margin-bottom: 24px;">
-      <img src="${LOGO_URL}" alt="SkillsSync Logo" style="width: 240px; height: 120px; object-fit: contain; display: inline-block; margin-bottom: 8px;" />
-      <h1 style="color: #0190fe; font-size: 2rem; margin: 0;">${title}</h1>
-    </div>
-    <p style="color: #111827; font-size: 1.1rem; margin-bottom: 24px; text-align: center;">
-      ${message}
-    </p>
-    <p style="color: #374151; font-size: 1rem; text-align: center; margin-bottom: 0;">
-      <span style="font-size: 0.85rem;">${subtext}</span><br><br>
-      <span style="color: #6b7280; font-size: 0.95rem;">— The <a href="https://www.skillssync.xyz/" style="color: #0190fe; text-decoration: none;">SkillsSync</a> Team</span>
-    </p>
-  </div>
-</body>
-</html>
-`.trim()
-}
+/** Always delivered — account security and payment receipts. */
+const REQUIRED_KINDS = new Set<EmailKind>([
+  "login",
+  "password_reset",
+  "otp_code",
+  "password_changed",
+  "wallet_linked",
+  "payment",
+  "mail_preferences",
+])
 
 export type AuthNotificationType = "signup" | "login"
 
-export async function sendAuthNotification(toEmail: string, type: AuthNotificationType): Promise<void> {
-  const transporter = getTransporter()
-  const subject = type === "signup" ? "Welcome to SkillsSync" : "You signed in to SkillsSync"
-  const html = buildAuthNotificationHtml(type)
+export async function sendSkillSyncEmail(
+  kind: EmailKind,
+  toEmail: string,
+  params: EmailParams = {},
+): Promise<void> {
+  if (!toEmail) return
+  if (!REQUIRED_KINDS.has(kind) && (await isUnsubscribed(toEmail))) return
 
-  await transporter.sendMail({
-    from: `"${FROM_NAME}" <${FROM_EMAIL}>`,
-    to: toEmail,
-    subject,
-    html,
+  const unsubPage = unsubscribeUrlFor(toEmail)
+  const spec = emailSpec(kind, { ...params, unsubscribeUrl: unsubPage })
+  const templateId = (templateIds as TemplateIds)[kind]
+  const to = [{ email: toEmail, name: params.firstName || toEmail }]
+  const merge = {
+    firstName: params.firstName || "there",
+    filename: params.filename || "your document",
+    skillsCount: String(params.skillsCount ?? ""),
+    career: params.career || "your target career",
+    score: String(params.score ?? ""),
+    profileUrl: params.profileUrl || spec.content.ctaUrl,
+    title: spec.content.title,
+    body: spec.content.body,
+    detail: spec.content.detail || "",
+    code: spec.content.code || "",
+    ctaLabel: spec.content.ctaLabel,
+    ctaUrl: spec.content.ctaUrl,
+    unsubscribeUrl: unsubPage,
+  }
+
+  const headers = {
+    "List-Unsubscribe": `<${unsubscribeApiUrlFor(toEmail)}>`,
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  }
+
+  if (templateId) {
+    await brevoFetch("/smtp/email", {
+      method: "POST",
+      body: JSON.stringify({
+        templateId,
+        to,
+        sender: { name: EMAIL_FROM_NAME, email: EMAIL_FROM },
+        replyTo: { email: EMAIL_REPLY_TO, name: EMAIL_FROM_NAME },
+        subject: spec.subject,
+        params: merge,
+        headers,
+      }),
+    })
+    return
+  }
+
+  await brevoFetch("/smtp/email", {
+    method: "POST",
+    body: JSON.stringify({
+      sender: { name: EMAIL_FROM_NAME, email: EMAIL_FROM },
+      replyTo: { email: EMAIL_REPLY_TO, name: EMAIL_FROM_NAME },
+      to,
+      subject: spec.subject,
+      htmlContent: resolvedHtml(kind, { ...params, unsubscribeUrl: unsubPage }),
+      headers,
+    }),
+  })
+}
+
+export async function sendAuthNotification(
+  toEmail: string,
+  type: AuthNotificationType,
+  firstName?: string,
+) {
+  await sendSkillSyncEmail(type === "signup" ? "signup" : "login", toEmail, { firstName })
+}
+
+/** Fire-and-forget. Never throw into the request path. */
+export function notifyEmail(kind: EmailKind, toEmail: string | null | undefined, params: EmailParams = {}) {
+  if (!toEmail) return
+  void sendSkillSyncEmail(kind, toEmail, params).catch((err) => {
+    console.error(`[email] ${kind} failed:`, err)
   })
 }

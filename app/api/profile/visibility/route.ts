@@ -17,6 +17,12 @@ export async function POST(request: NextRequest) {
 
   try {
     await toggleProfilePublic(user.id, isPublic)
+    const { notifyUser, publicProfileUrl } = await import("@/lib/email/events")
+    if (isPublic) {
+      notifyUser("profile_public", user, { profileUrl: publicProfileUrl(user.id) })
+    } else {
+      notifyUser("profile_private", user)
+    }
     return NextResponse.json({ isPublic })
   } catch (error) {
     // Log the real cause, return a generic message. Passing `error.message`

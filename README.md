@@ -136,8 +136,10 @@ Database import fallback (O*NET)
 - The O*NET import script (`pnpm run onet:import`) accepts, in order of precedence: `DATABASE_URL` or `SUPABASE_DB_URL`, and as a fallback `POSTGRES_URL`. Prefer `DATABASE_URL` or `SUPABASE_DB_URL` for migrations and imports; set `POSTGRES_URL` only when required by local workflows.
 
 Email (optional — required if you send mail)
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` — SMTP server credentials used by `lib/email.ts`.
-- `GMAIL_USER`, `GMAIL_APP_PASSWORD` — Development convenience (used in a few routes); not required if SMTP is configured.
+- `BREVO_API_KEY` — Brevo transactional API key. Locally, `brevo login` is enough (the app reads `~/.brevo/credentials.json`).
+- Templates: `pnpm email:templates` upserts SkillsSync transactional templates (welcome, sign-in, onboarding, payment, upload, analysis, readiness, newsletter, career, profile visibility, job match, courses, Base attestation, wallet, document deleted, password changed, password reset, sign-in code). Sender is `noreply@skillssync.xyz`.
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` — legacy SMTP; unused when Brevo is configured.
+- `GMAIL_USER`, `GMAIL_APP_PASSWORD` — leftover in a few routes; not required if Brevo is configured.
 
 Payments (optional — enable only if using payments)
 - Paystack (implemented): `PAYSTACK_SECRET_KEY`, `PAYSTACK_PUBLIC_KEY`, `PAYSTACK_CALLBACK_BASE_URL`, `PAYSTACK_AMOUNT`, `PAYSTACK_CURRENCY`.
