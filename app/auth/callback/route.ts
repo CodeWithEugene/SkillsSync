@@ -19,15 +19,23 @@ async function finishSignIn(origin: string, request: Request) {
   }
 
   if (user.email) {
+    const email = user.email
     const createdMs = user.created_at ? Date.parse(user.created_at) : NaN
     const isNewAccount =
       Number.isFinite(createdMs) && Date.now() - createdMs < 2 * 60 * 1000
-    sendAuthNotification(
-      user.email,
-      isNewAccount ? "signup" : "login",
-      displayFirstName(user.user_metadata, user.email),
-      isNewAccount ? undefined : signInContextFromRequest(request),
-    ).catch((err) => console.error("Auth notification email failed:", err))
+    const firstName = displayFirstName(user.user_metadata, email)
+    void (async () => {
+      try {
+        await sendAuthNotification(
+          email,
+          isNewAccount ? "signup" : "login",
+          firstName,
+          isNewAccount ? undefined : await signInContextFromRequest(request),
+        )
+      } catch (err) {
+        console.error("Auth notification email failed:", err)
+      }
+    })()
   }
 
   const userGoal = await getUserGoal(user.id)

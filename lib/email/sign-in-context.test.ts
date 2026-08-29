@@ -1,8 +1,11 @@
-import { describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import {
+  clientIpFromHeaders,
+  formatLocation,
+  isPrivateIp,
   parseBrowser,
   parseDevice,
-  parseLocation,
+  resolveLocation,
   signInContextFromHeaders,
 } from "./sign-in-context"
 
@@ -43,26 +46,95 @@ describe("parseDevice", () => {
   })
 })
 
-describe("parseLocation", () => {
-  it("joins Vercel city and country", () => {
+describe("client IP", () => {
+  it("prefers Cloudflare's visitor IP over Vercel", () => {
+    const headers = new Headers({
+      "cf-connecting-ip": "41.90.10.20",
+      "x-forwarded-for": "172.64.0.1, 41.90.10.20",
+      "x-real-ip": "172.64.0.1",
+    })
+    expect(clientIpFromHeaders(headers)).toBe("41.90.10.20")
+  })
+
+  it("skips private addresses in x-forwarded-for", () => {
+    const headers = new Headers({
+      "x-forwarded-for": "127.0.0.1, 10.0.0.4, 102.0.12.8",
+    })
+    expect(clientIpFromHeaders(headers)).toBe("102.0.12.8")
+  })
+
+  it("treats loopback and RFC1918 as private", () => {
+    expect(isPrivateIp("127.0.0.1")).toBe(true)
+    expect(isPrivateIp("10.1.1.1")).toBe(true)
+    expect(isPrivateIp("192.168.0.9")).toBe(true)
+    expect(isPrivateIp("41.90.10.20")).toBe(false)
+  })
+})
+
+describe("resolveLocation", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it("looks up the visitor IP instead of the Vercel edge city", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string | URL) => {
+        expect(String(url)).toContain("41.90.10.20")
+        return new Response(
+          JSON.stringify({
+            success: true,
+            city: "Nairobi",
+            country: "Kenya",
+            country_code: "KE",
+          }),
+        )
+      }),
+    )
+    const headers = new Headers({
+      "cf-connecting-ip": "41.90.10.20",
+      "cf-ipcountry": "KE",
+      "x-vercel-ip-city": "Washington",
+      "x-vercel-ip-country": "US",
+    })
+    expect(await resolveLocation(headers)).toBe("Nairobi, Kenya")
+  })
+
+  it("does not mix a Cloudflare country with a Vercel edge city", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("nope", { status: 500 })))
+    const headers = new Headers({
+      "cf-connecting-ip": "41.90.10.20",
+      "cf-ray": "abc-NBO",
+      "cf-ipcountry": "KE",
+      "x-vercel-ip-city": "Washington",
+      "x-vercel-ip-country": "US",
+    })
+    expect(await resolveLocation(headers)).toBe("Kenya")
+  })
+
+  it("uses Vercel geo when the request did not come through Cloudflare", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("nope", { status: 500 })))
     const headers = new Headers({
       "x-vercel-ip-city": "Nairobi",
       "x-vercel-ip-country": "KE",
     })
-    expect(parseLocation(headers)).toBe("Nairobi, Kenya")
+    expect(await resolveLocation(headers)).toBe("Nairobi, Kenya")
   })
+})
 
-  it("decodes a city and skips a bogus country", () => {
-    const headers = new Headers({
-      "x-vercel-ip-city": "New%20York",
-      "x-vercel-ip-country": "XX",
-    })
-    expect(parseLocation(headers)).toBe("New York")
+describe("formatLocation", () => {
+  it("joins city and country", () => {
+    expect(formatLocation("Nairobi", "Kenya")).toBe("Nairobi, Kenya")
   })
 })
 
 describe("signInContextFromHeaders", () => {
-  it("omits empty fields", () => {
-    expect(signInContextFromHeaders(new Headers())).toEqual({})
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it("omits empty fields", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("nope", { status: 500 })))
+    expect(await signInContextFromHeaders(new Headers())).toEqual({})
   })
 })

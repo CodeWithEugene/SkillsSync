@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
       user.email,
       kind,
       displayFirstName(user.user_metadata, user.email),
-      kind === "login" ? signInContextFromRequest(request) : undefined,
+      kind === "login" ? await signInContextFromRequest(request) : undefined,
     )
     return NextResponse.json({ ok: true })
   } catch (err) {

@@ -25,15 +25,98 @@ function countryName(code: string) {
   }
 }
 
-export function parseLocation(headers: Headers) {
-  const city = decodeValue(
-    header(headers, "x-vercel-ip-city") || header(headers, "cf-ipcity"),
+export function isPrivateIp(ip: string) {
+  const value = ip.replace(/^\[|\]$/g, "").trim()
+  if (!value) return true
+  if (value === "::1" || value.startsWith("fe80:") || /^f[cd]/i.test(value)) return true
+  if (value.includes(":")) return false
+  const parts = value.split(".").map(Number)
+  if (parts.length !== 4 || parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return true
+  const [a, b] = parts
+  if (a === 10 || a === 127) return true
+  if (a === 192 && b === 168) return true
+  if (a === 172 && b >= 16 && b <= 31) return true
+  if (a === 169 && b === 254) return true
+  return a === 0 || a >= 224
+}
+
+export function clientIpFromHeaders(headers: Headers) {
+  const preferred =
+    header(headers, "cf-connecting-ip") ||
+    header(headers, "true-client-ip")
+  if (preferred) {
+    const ip = preferred.split(",")[0]!.trim()
+    if (ip && !isPrivateIp(ip)) return ip
+  }
+  const forwarded = header(headers, "x-forwarded-for")
+  for (const part of forwarded.split(",")) {
+    const ip = part.trim()
+    if (ip && !isPrivateIp(ip)) return ip
+  }
+  const real = header(headers, "x-real-ip")
+  if (real && !isPrivateIp(real)) return real
+  return ""
+}
+
+export function formatLocation(city: string, country: string) {
+  const place = city.trim()
+  const nation = country.trim()
+  if (place && nation) return `${place}, ${nation}`
+  return place || nation
+}
+
+function edgeLocation(headers: Headers) {
+  return formatLocation(
+    decodeValue(header(headers, "x-vercel-ip-city") || header(headers, "cf-ipcity")),
+    countryName(header(headers, "x-vercel-ip-country") || header(headers, "cf-ipcountry")),
   )
-  const country = countryName(
-    header(headers, "x-vercel-ip-country") || header(headers, "cf-ipcountry"),
-  )
-  if (city && country) return `${city}, ${country}`
-  return city || country || ""
+}
+
+function behindCloudflare(headers: Headers) {
+  return Boolean(header(headers, "cf-connecting-ip") || header(headers, "cf-ray"))
+}
+
+type GeoPlace = { city: string; country: string }
+
+async function lookupIpPlace(ip: string): Promise<GeoPlace | null> {
+  if (!ip || isPrivateIp(ip)) return null
+  try {
+    const res = await fetch(
+      `https://ipwho.is/${encodeURIComponent(ip)}?fields=success,city,country,country_code`,
+      {
+        signal: AbortSignal.timeout(2500),
+        headers: { accept: "application/json" },
+      },
+    )
+    if (!res.ok) return null
+    const data = (await res.json()) as {
+      success?: boolean
+      city?: string
+      country?: string
+      country_code?: string
+    }
+    if (data.success === false) return null
+    const city = typeof data.city === "string" ? data.city.trim() : ""
+    const country =
+      (typeof data.country === "string" && data.country.trim()) ||
+      countryName(typeof data.country_code === "string" ? data.country_code : "")
+    if (!city && !country) return null
+    return { city, country }
+  } catch {
+    return null
+  }
+}
+
+/** City/country of the visitor, not the CDN edge that forwarded the request. */
+export async function resolveLocation(headers: Headers) {
+  const ip = clientIpFromHeaders(headers)
+  const lookedUp = await lookupIpPlace(ip)
+  if (lookedUp) return formatLocation(lookedUp.city, lookedUp.country)
+
+  const country = countryName(header(headers, "cf-ipcountry"))
+  if (behindCloudflare(headers)) return country
+
+  return edgeLocation(headers)
 }
 
 function stripQuotes(value: string) {
@@ -82,9 +165,9 @@ export function parseDevice(ua: string, headers: Headers) {
   return platform
 }
 
-export function signInContextFromHeaders(headers: Headers): SignInContext {
+export async function signInContextFromHeaders(headers: Headers): Promise<SignInContext> {
   const ua = header(headers, "user-agent")
-  const location = parseLocation(headers)
+  const location = await resolveLocation(headers)
   const device = parseDevice(ua, headers)
   const browser = parseBrowser(ua, header(headers, "sec-ch-ua"))
   return {
@@ -94,6 +177,6 @@ export function signInContextFromHeaders(headers: Headers): SignInContext {
   }
 }
 
-export function signInContextFromRequest(request: Request): SignInContext {
+export function signInContextFromRequest(request: Request): Promise<SignInContext> {
   return signInContextFromHeaders(request.headers)
 }

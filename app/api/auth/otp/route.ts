@@ -118,13 +118,20 @@ export async function POST(request: NextRequest) {
 
       // Send sign-in notification email (fire-and-forget)
       const verifiedEmail = authData.user.email
+      const verifiedUser = authData.user
       if (verifiedEmail) {
-        sendAuthNotification(
-          verifiedEmail,
-          "login",
-          displayFirstName(authData.user.user_metadata, verifiedEmail),
-          signInContextFromRequest(request),
-        ).catch((err) => console.error("Auth notification email failed:", err))
+        void (async () => {
+          try {
+            await sendAuthNotification(
+              verifiedEmail,
+              "login",
+              displayFirstName(verifiedUser.user_metadata, verifiedEmail),
+              await signInContextFromRequest(request),
+            )
+          } catch (err) {
+            console.error("Auth notification email failed:", err)
+          }
+        })()
       }
 
       // OTP verified successfully - session is automatically created by Supabase
