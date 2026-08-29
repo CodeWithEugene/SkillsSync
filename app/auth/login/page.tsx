@@ -10,6 +10,7 @@ import { Loader2, Mail } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { notify } from "@/lib/notify"
 import { AuthSplitLayout } from "@/components/auth/auth-split-layout"
+import { preloadGoogleIdentity, startGoogleSignIn } from "@/lib/auth/google-sign-in"
 import {
   AuthDivider,
   AuthField,
@@ -35,6 +36,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     document.title = "Sign In | SkillSync"
+    void preloadGoogleIdentity()
   }, [])
 
   const handleSendOtp = async () => {
@@ -112,17 +114,18 @@ export default function LoginPage() {
   }
 
   const handleGoogleSignIn = async () => {
-    const supabase = createClient()
     setIsGoogleLoading(true)
     setError(null)
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: `${window.location.origin}/auth/callback` },
-      })
-      if (error) throw error
+      await startGoogleSignIn()
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Unexpected sign-in error. Please refresh and try again.")
+      const msg = err instanceof Error ? err.message : "Unexpected sign-in error. Please refresh and try again."
+      if (msg.toLowerCase().includes("popup_closed") || msg.toLowerCase().includes("cancelled")) {
+        setIsGoogleLoading(false)
+        return
+      }
+      setError(msg)
+      notify.error("Sign-in failed", msg)
       setIsGoogleLoading(false)
     }
   }

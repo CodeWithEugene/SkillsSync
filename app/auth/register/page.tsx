@@ -12,6 +12,7 @@ import {
 } from "@/lib/password-validation"
 import { notify } from "@/lib/notify"
 import { AuthSplitLayout } from "@/components/auth/auth-split-layout"
+import { preloadGoogleIdentity, startGoogleSignIn } from "@/lib/auth/google-sign-in"
 import {
   AuthDivider,
   AuthField,
@@ -33,6 +34,7 @@ export default function RegisterPage() {
 
   useEffect(() => {
     document.title = "Create Account | SkillSync"
+    void preloadGoogleIdentity()
   }, [])
 
   const handleRegister = async (e: React.FormEvent) => {
@@ -85,17 +87,18 @@ export default function RegisterPage() {
   }
 
   const handleGoogleSignUp = async () => {
-    const supabase = createClient()
     setIsGoogleLoading(true)
     setError(null)
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: `${window.location.origin}/auth/callback` },
-      })
-      if (error) throw error
+      await startGoogleSignIn()
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Unexpected sign-up error. Please try again.")
+      const msg = err instanceof Error ? err.message : "Unexpected sign-up error. Please try again."
+      if (msg.toLowerCase().includes("popup_closed") || msg.toLowerCase().includes("cancelled")) {
+        setIsGoogleLoading(false)
+        return
+      }
+      setError(msg)
+      notify.error("Sign-up failed", msg)
       setIsGoogleLoading(false)
     }
   }
