@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { CareerPicker, type PickedCareer } from "@/components/career/career-picker"
+import { OnboardingSplitLayout } from "@/components/onboarding/onboarding-split-layout"
 import { notify } from "@/lib/notify"
 
 export default function OnboardingPage() {
@@ -83,20 +84,96 @@ export default function OnboardingPage() {
   }
 
   const stepConfig = [
-    { eyebrow: "Step 01 — Career", title: "What Career Are You Aiming For?", help: "We benchmark every analysis against this O*NET occupation." },
-    { eyebrow: "Step 02 — Education", title: "Where Are You In Your Studies?", help: null },
-    { eyebrow: "Step 03 — Field", title: "What Are You Studying Right Now?", help: null },
-    { eyebrow: "Step 04 — Year", title: "How Far Along Are You?", help: "This helps us judge your skill depth." },
-    { eyebrow: "Step 05 — Courses", title: "What Courses Are You Taking?", help: "Comma-separated; helps us tailor recommendations." },
-    { eyebrow: "Step 06 — Priority", title: "What Matters Most Right Now?", help: null },
+    {
+      eyebrow: "Step 01 — Career",
+      title: "What Career Are You Aiming For?",
+      help: "We benchmark every analysis against this O*NET occupation.",
+      image: "/images/onboarding/01-career.png",
+      overlayKicker: "01 — Career",
+      overlayHeadline: (
+        <>
+          Name The Job. We&rsquo;ll Map The <em className="font-light italic">Proof</em>.
+        </>
+      ),
+      overlayBody: "Every skill we extract is measured against a real occupation — not a guess.",
+    },
+    {
+      eyebrow: "Step 02 — Education",
+      title: "Where Are You In Your Studies?",
+      help: null,
+      image: "/images/onboarding/02-education.png",
+      overlayKicker: "02 — Education",
+      overlayHeadline: (
+        <>
+          Where You Stand Shapes What We <em className="font-light italic">See</em>.
+        </>
+      ),
+      overlayBody: "Campus, bootcamp, or self-taught — the path still counts as evidence.",
+    },
+    {
+      eyebrow: "Step 03 — Field",
+      title: "What Are You Studying Right Now?",
+      help: null,
+      image: "/images/onboarding/03-field.png",
+      overlayKicker: "03 — Field",
+      overlayHeadline: (
+        <>
+          Your Degree Has A Map. We&rsquo;ll <em className="font-light italic">Draw</em> It.
+        </>
+      ),
+      overlayBody: "Computer science, statistics, engineering — we read the work inside the programme.",
+    },
+    {
+      eyebrow: "Step 04 — Year",
+      title: "How Far Along Are You?",
+      help: "This helps us judge your skill depth.",
+      image: "/images/onboarding/04-year.png",
+      overlayKicker: "04 — Year",
+      overlayHeadline: (
+        <>
+          Progress Isn&rsquo;t A Feeling. It&rsquo;s <em className="font-light italic">Evidence</em>.
+        </>
+      ),
+      overlayBody: "Year one and final year leave different traces. We weight the work accordingly.",
+    },
+    {
+      eyebrow: "Step 05 — Courses",
+      title: "What Courses Are You Taking?",
+      help: "Comma-separated; helps us tailor recommendations.",
+      image: "/images/onboarding/05-courses.png",
+      overlayKicker: "05 — Courses",
+      overlayHeadline: (
+        <>
+          The Work You&rsquo;re Already Doing <em className="font-light italic">Counts</em>.
+        </>
+      ),
+      overlayBody: "Assignments, labs, and notes are the raw material. Name the courses and we look closer.",
+    },
+    {
+      eyebrow: "Step 06 — Priority",
+      title: "What Matters Most Right Now?",
+      help: null,
+      image: "/images/onboarding/06-priority.png",
+      overlayKicker: "06 — Priority",
+      overlayHeadline: (
+        <>
+          Tell Us What Matters. We&rsquo;ll <em className="font-light italic">Aim</em> There.
+        </>
+      ),
+      overlayBody: "Internship, skill gaps, or a degree check — the next screen follows this.",
+    },
   ]
   const cur = stepConfig[step - 1]
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto max-w-3xl px-5 sm:px-8 py-10 sm:py-16">
-        {/* Editorial progress dashes */}
-        <div className="flex items-center gap-2 mb-10">
+    <OnboardingSplitLayout
+      imageSrc={cur.image}
+      overlayKicker={cur.overlayKicker}
+      overlayHeadline={cur.overlayHeadline}
+      overlayBody={cur.overlayBody}
+    >
+      <div>
+        <div className="mb-8 flex items-center gap-2">
           {Array.from({ length: totalSteps }).map((_, i) => (
             <span
               key={i}
@@ -238,6 +315,6 @@ export default function OnboardingPage() {
           </div>
         </div>
       </div>
-    </div>
+    </OnboardingSplitLayout>
   )
 }

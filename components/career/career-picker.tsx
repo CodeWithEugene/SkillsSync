@@ -100,7 +100,7 @@ export function CareerPicker({
           <Check className="size-4 text-primary" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold leading-tight">{value.socTitle}</p>
+          <p className="text-sm font-semibold leading-tight text-foreground">{value.socTitle}</p>
           <p className="text-[11px] text-muted-foreground mt-0.5 font-mono">{value.socCode}</p>
           {value.description && (
             <p className="text-xs text-muted-foreground mt-1.5 line-clamp-2">{value.description}</p>
@@ -132,7 +132,7 @@ export function CareerPicker({
           onFocus={() => setOpen(true)}
           placeholder={placeholder}
           autoFocus={autoFocus}
-          className="pl-9"
+          className="pl-9 text-foreground"
         />
         {loading && (
           <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground animate-spin" />
@@ -140,9 +140,9 @@ export function CareerPicker({
       </div>
 
       {open && query.trim().length >= 2 && (
-        <div className="absolute z-20 mt-1 w-full rounded-xl border bg-popover shadow-lg overflow-hidden">
+        <div className="absolute z-50 mt-1 w-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-lg">
           {suggestions.length === 0 && !loading ? (
-            <div className="px-3 py-4 text-xs text-muted-foreground text-center">
+            <div className="px-3 py-4 text-center text-xs text-muted-foreground">
               No careers match. Try a different keyword.
             </div>
           ) : (
@@ -152,16 +152,18 @@ export function CareerPicker({
                   <button
                     type="button"
                     onClick={() => selectSuggestion(s)}
-                    className="w-full text-left px-3 py-2 hover:bg-accent transition-colors"
+                    className="w-full px-3 py-2.5 text-left text-card-foreground transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium truncate">{s.title}</span>
-                      <span className="text-[10px] text-muted-foreground font-mono shrink-0">
+                      <span className="truncate text-sm font-semibold text-foreground">
+                        {s.title}
+                      </span>
+                      <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
                         {s.socCode}
                       </span>
                     </div>
                     {s.description && (
-                      <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
+                      <p className="mt-0.5 line-clamp-1 text-xs text-foreground/70">
                         {s.description}
                       </p>
                     )}

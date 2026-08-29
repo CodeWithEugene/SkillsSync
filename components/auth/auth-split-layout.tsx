@@ -42,7 +42,7 @@ export function AuthSplitLayout({
           sizes="50vw"
           className="object-cover object-[35%_center]"
         />
-        <div aria-hidden className="absolute inset-0 bg-black/70" />
+        <div aria-hidden className="absolute inset-0 bg-black/82" />
         <div
           aria-hidden
           className="pointer-events-none absolute -bottom-32 -left-20 size-[22rem] rounded-full border border-white/10"
