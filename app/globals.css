@@ -295,6 +295,20 @@
     border-radius: calc(var(--radius) - 2px);
   }
 
+  /* Shared landing column. Fluid gutters (not a 1440px cap) so sections sit
+     closer to the viewport edges on laptops and large monitors alike. */
+  .landing-shell {
+    --landing-gutter: clamp(1.25rem, 3vw, 3rem);
+    width: 100%;
+    max-width: 240rem; /* 3840px — fills QHD/4K CSS pixels; ultrawide still has a cap */
+    margin-inline: auto;
+    padding-inline: var(--landing-gutter);
+  }
+  /* Pull a child out to the shell's right edge (marquees, card tracks). */
+  .landing-bleed-end {
+    margin-right: calc(var(--landing-gutter) * -1);
+  }
+
   /* ── Landing (marketing) primitives ──────────────────────────────────── */
   /* Pill button — fully-rounded, used across the landing CTAs */
   .pill {

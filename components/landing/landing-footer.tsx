@@ -71,7 +71,7 @@ export function LandingFooter({ year }: { year: number }) {
       {/* scrim — keeps text legible over the glow */}
       <div className="absolute inset-0 bg-black/55" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-14 sm:py-20">
+      <div className="relative z-10 landing-shell py-14 sm:py-20">
         <div className="grid gap-12 lg:gap-10 lg:grid-cols-12">
           {/* Brand + newsletter */}
           <div className="lg:col-span-4 space-y-6 text-center lg:text-left">

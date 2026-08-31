@@ -40,10 +40,10 @@ export function Testimonial() {
 
   return (
     <section className="border-b border-border/60">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-16 sm:py-24">
+      <div className="landing-shell py-16 sm:py-24">
         <div className="text-center">
           <Quote className="mx-auto size-9 sm:size-11 text-lime fill-lime" />
-          <blockquote className="mt-6 flex min-h-[260px] items-center justify-center font-sans text-2xl font-medium not-italic leading-[1.25] tracking-[-0.01em] sm:min-h-[230px] sm:text-3xl xl:min-h-[210px] xl:text-[2.5rem]">
+          <blockquote className="mt-6 mx-auto flex min-h-[260px] max-w-5xl items-center justify-center font-sans text-2xl font-medium not-italic leading-[1.25] tracking-[-0.01em] sm:min-h-[230px] sm:text-3xl xl:min-h-[210px] xl:text-[2.5rem]">
             <span>&ldquo;{t.quote}&rdquo;</span>
           </blockquote>
         </div>

@@ -32,14 +32,14 @@ function Logo({ p }: { p: (typeof PARTNERS)[number] }) {
 export function TrustedBy() {
   return (
     <div className="relative z-10">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center gap-6">
+      <div className="landing-shell flex flex-col sm:flex-row sm:items-center gap-6">
         <p className="shrink-0 max-w-[150px] text-sm font-semibold text-foreground leading-relaxed">
           Trusted By Graduates From Leading Universities
         </p>
 
         {/* Marquee — bleeds past the right padding to the margin, fades at the far right */}
         <div
-          className="marquee-pause relative flex-1 overflow-hidden -mr-4 sm:-mr-8 lg:-mr-12"
+          className="marquee-pause relative flex-1 overflow-hidden landing-bleed-end"
           style={{
             maskImage:
               "linear-gradient(to right, transparent 0, #000 4%, #000 92%, transparent 100%)",

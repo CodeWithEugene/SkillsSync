@@ -95,16 +95,16 @@ export function CaseStudies() {
 
   return (
     <section ref={sectionRef} id="outcomes" className="bg-black text-ink-foreground">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-16 sm:py-24">
+      <div className="landing-shell py-16 sm:py-24">
         <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.08] text-center text-3xl sm:text-4xl xl:text-5xl max-w-4xl mx-auto">
           <span className="text-[#0190fe]">Real Coursework</span>, Turned Into <span className="text-[#0190fe]">Career Evidence</span>.
         </h2>
 
         {/* Horizontal row: circle CTA + project cards (bleeds to the right) */}
-        <div className="mt-10 sm:mt-12 -mr-4 sm:-mr-8 lg:-mr-12">
+        <div className="mt-10 sm:mt-12 landing-bleed-end">
           <div
             ref={trackRef}
-            className="flex gap-5 sm:gap-6 overflow-x-auto pb-2 pr-4 sm:pr-8 lg:pr-12 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            className="flex gap-5 sm:gap-6 overflow-x-auto pb-2 pr-[var(--landing-gutter)] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
             {/* Skill meter circle */}
             <div className="relative shrink-0 size-[300px] sm:size-[380px] lg:size-[420px] overflow-hidden rounded-full bg-[#c3c4c6]">

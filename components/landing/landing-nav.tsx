@@ -114,7 +114,7 @@ export function LandingNav() {
 
   return (
     <header className="sticky top-0 z-50 bg-background">
-      <nav className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-16 sm:h-[76px] flex items-center justify-between gap-6">
+      <nav className="landing-shell h-16 sm:h-[76px] flex items-center justify-between gap-6">
         {/* Left: logo + nav */}
         <div className="flex items-center gap-10 xl:gap-14 min-w-0">
           <Link href="/" className="flex items-center shrink-0">

@@ -47,7 +47,7 @@ export function Faq() {
         className="absolute inset-0 object-cover"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div className="relative z-10 landing-shell">
         <div className="rounded-[24px] sm:rounded-[32px] bg-card border border-border/60 px-5 sm:px-10 lg:px-14 py-12 sm:py-16">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
             {/* Left */}

@@ -6,7 +6,7 @@ import { TrustedBy } from "@/components/landing/trusted-by"
 export function Hero() {
   return (
     <section className="border-b border-border/60 flex flex-col justify-center lg:min-h-[calc(100svh-76px)] py-10 sm:py-12">
-      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div className="landing-shell">
         <div className="w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* ── Copy ─────────────────────────────────────────────── */}
           <div className="lg:col-span-6 xl:col-span-7 space-y-7 min-w-0 text-center lg:text-left">
