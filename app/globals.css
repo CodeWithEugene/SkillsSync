@@ -298,7 +298,7 @@
   /* Shared landing column. Wider than the old 1440px cap, with a little
      breathing room at the edges — not flush, not a huge empty column. */
   .landing-shell {
-    --landing-gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+    --landing-gutter: clamp(1.5rem, 6.5vw, 7rem);
     width: 100%;
     max-width: 240rem; /* 3840px — fills QHD/4K CSS pixels; ultrawide still has a cap */
     margin-inline: auto;
