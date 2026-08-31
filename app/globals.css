@@ -295,10 +295,10 @@
     border-radius: calc(var(--radius) - 2px);
   }
 
-  /* Shared landing column. Fluid gutters (not a 1440px cap) so sections sit
-     closer to the viewport edges on laptops and large monitors alike. */
+  /* Shared landing column. Wider than the old 1440px cap, with a little
+     breathing room at the edges — not flush, not a huge empty column. */
   .landing-shell {
-    --landing-gutter: clamp(1.25rem, 3vw, 3rem);
+    --landing-gutter: clamp(1.25rem, 4.5vw, 4.5rem);
     width: 100%;
     max-width: 240rem; /* 3840px — fills QHD/4K CSS pixels; ultrawide still has a cap */
     margin-inline: auto;
