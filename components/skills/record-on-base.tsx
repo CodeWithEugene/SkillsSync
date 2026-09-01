@@ -17,9 +17,11 @@ const REGISTRY_ADDRESS = process.env.NEXT_PUBLIC_SKILLS_REGISTRY_ADDRESS as `0x$
 
 interface RecordOnBaseProps {
   skills: ExtractedSkill[]
+  onRecorded?: () => void
+  embedded?: boolean
 }
 
-export function RecordOnBase({ skills }: RecordOnBaseProps) {
+export function RecordOnBase({ skills, onRecorded, embedded }: RecordOnBaseProps) {
   const [linkedAddress, setLinkedAddress] = useState<string | null>(null)
   const [onchainAttestation, setOnchainAttestation] = useState<{
     txUrl: string
@@ -149,7 +151,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
         args: [profileHash],
       })
       if (hash) {
-        await fetch("/api/skills/onchain", {
+        const saveRes = await fetch("/api/skills/onchain", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -158,6 +160,10 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
             chainId,
           }),
         })
+        if (!saveRes.ok) {
+          const err = await saveRes.json().catch(() => ({}))
+          throw new Error(err.error || "Transaction sent but verification failed.")
+        }
         const baseUrl =
           chainId === 8453 ? "https://basescan.org" : "https://sepolia.basescan.org"
         setOnchainAttestation({ txUrl: `${baseUrl}/tx/${hash}`, txHash: hash })
@@ -165,10 +171,14 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
           "Recorded on Base",
           `Tx ${hash.slice(0, 10)}…${hash.slice(-6)}. Verifying on-chain status…`,
         )
+        onRecorded?.()
         setTimeout(() => {
           fetch("/api/skills/onchain-status")
             .then((r) => r.ok && r.json())
-            .then((data) => data?.recorded === true && setVerifiedOnChain(true))
+            .then((data) => {
+              if (data?.recorded === true) setVerifiedOnChain(true)
+              onRecorded?.()
+            })
             .catch(() => {})
         }, 4000)
       }
@@ -185,34 +195,54 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
   const canRecord = REGISTRY_ADDRESS && skills.length > 0 && isLinked
   const pending = isConnectPending || linkLoading || isSwitchPending || isWritePending
 
-  return (
-    <Card>
-      <CardContent className="p-4 sm:p-6">
+  const body = (
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+      <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-muted-foreground mb-2">
           <ShieldCheck className="size-4" />
           Record on Base
         </div>
-        <p className="text-sm text-muted-foreground mb-4">
+        <p className="text-sm text-muted-foreground">
           Attest your skill profile on Base so it can be verified on-chain.
         </p>
+      </div>
 
+      <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end sm:text-right">
         {!isConnected && (
-          <Button onClick={handleConnect} disabled={pending} variant="default">
-            {isConnectPending ? (
-              <Loader2 className="size-4 animate-spin mr-2" />
-            ) : (
-              <Wallet className="size-4 mr-2" />
+          <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
+            <Button onClick={handleConnect} disabled={pending} variant="default" className="sm:min-w-[160px]">
+              {isConnectPending ? (
+                <Loader2 className="size-4 animate-spin mr-2" />
+              ) : (
+                <Wallet className="size-4 mr-2" />
+              )}
+              Connect Wallet
+            </Button>
+            {onchainAttestation && (
+              <a
+                href={onchainAttestation.txUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1 text-sm text-primary hover:underline sm:justify-end"
+              >
+                Recorded on Base <ExternalLink className="size-3" />
+              </a>
             )}
-            Connect Wallet
-          </Button>
+            {verifiedOnChain && (
+              <Badge variant="secondary" className="gap-1 font-normal text-success border-success/30 bg-success/10">
+                <CheckCircle2 className="size-3.5" />
+                Verified on-chain
+              </Badge>
+            )}
+          </div>
         )}
 
         {isConnected && !isLinked && (
-          <div className="space-y-2">
+          <div className="flex flex-col items-stretch gap-2 sm:items-end">
             <p className="text-sm">
               Wallet: <code className="text-xs bg-muted px-1 rounded">{address}</code>
             </p>
-            <Button onClick={handleLinkWallet} disabled={pending} variant="secondary">
+            <Button onClick={handleLinkWallet} disabled={pending} variant="secondary" className="sm:min-w-[160px]">
               {linkLoading ? <Loader2 className="size-4 animate-spin mr-2" /> : null}
               Link Wallet to Account
             </Button>
@@ -226,7 +256,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
         )}
 
         {isConnected && isLinked && (
-          <div className="space-y-2">
+          <div className="flex flex-col items-stretch gap-2 sm:items-end">
             <p className="text-sm text-muted-foreground">
               Linked: <code className="text-xs bg-muted px-1 rounded">{address?.slice(0, 6)}...{address?.slice(-4)}</code>
             </p>
@@ -235,6 +265,7 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
                 onClick={handleRecordOnBase}
                 disabled={pending}
                 variant="default"
+                className="sm:min-w-[160px]"
               >
                 {isWritePending ? (
                   <Loader2 className="size-4 animate-spin mr-2" />
@@ -242,11 +273,11 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
                 Record Skills on Base
               </Button>
             ) : !REGISTRY_ADDRESS ? (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground max-w-xs">
                 Recording not configured (missing contract address).
               </p>
             ) : skills.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground max-w-xs">
                 Upload documents and extract skills first.
               </p>
             ) : null}
@@ -256,8 +287,8 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
           </div>
         )}
 
-        {(onchainAttestation || verifiedOnChain) && (
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+        {(isConnected && (onchainAttestation || verifiedOnChain)) && (
+          <div className="flex flex-wrap items-center gap-2 sm:justify-end">
             {onchainAttestation && (
               <a
                 href={onchainAttestation.txUrl}
@@ -276,7 +307,15 @@ export function RecordOnBase({ skills }: RecordOnBaseProps) {
             )}
           </div>
         )}
-      </CardContent>
+      </div>
+    </div>
+  )
+
+  if (embedded) return body
+
+  return (
+    <Card>
+      <CardContent className="p-4 sm:p-6">{body}</CardContent>
     </Card>
   )
 }

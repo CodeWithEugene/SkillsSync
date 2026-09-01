@@ -1,8 +1,19 @@
 import { createClient } from "@/lib/supabase/server"
-import { getOnchainAttestation, upsertOnchainAttestation } from "@/lib/db"
+import {
+  getExtractedSkills,
+  getOnchainAttestation,
+  getUserGoal,
+  upsertOnchainAttestation,
+} from "@/lib/db"
 import { NextResponse } from "next/server"
 import { HASH_32_RE, HTTP, apiError, readJsonBody } from "@/lib/api-errors"
-import { BASE_MAINNET_CHAIN_ID, BASE_SEPOLIA_CHAIN_ID } from "@/lib/base-contract"
+import {
+  BASE_MAINNET_CHAIN_ID,
+  BASE_SEPOLIA_CHAIN_ID,
+  getBaseExplorerUrl,
+} from "@/lib/base-contract"
+import { computeSkillsProfileHash } from "@/lib/skills-hash"
+import { verifyAttestationTransaction } from "@/lib/onchain-verify"
 
 export async function GET() {
   try {
@@ -15,17 +26,12 @@ export async function GET() {
       return apiError("Unauthorized", HTTP.UNAUTHORIZED)
     }
 
-    // `null` with a 200 is deliberate: "you haven't recorded one yet" is a
-    // valid answer to this question, not a missing resource.
     const attestation = await getOnchainAttestation(user.id)
     if (!attestation) {
       return NextResponse.json({ attestation: null })
     }
 
-    const baseUrl =
-      attestation.chainId === 8453
-        ? "https://basescan.org"
-        : "https://sepolia.basescan.org"
+    const baseUrl = getBaseExplorerUrl(attestation.chainId)
     return NextResponse.json({
       attestation: {
         ...attestation,
@@ -65,8 +71,6 @@ export async function POST(request: Request) {
       )
     }
 
-    // This row is what we later show as proof, so reject anything that isn't a
-    // real hash rather than storing junk and failing at display time.
     if (!HASH_32_RE.test(txHash)) {
       return apiError("That transaction hash isn't valid.", HTTP.BAD_REQUEST)
     }
@@ -80,15 +84,48 @@ export async function POST(request: Request) {
       )
     }
 
+    const [goal, skills] = await Promise.all([
+      getUserGoal(user.id),
+      getExtractedSkills(user.id),
+    ])
+
+    if (!goal?.walletAddress) {
+      return apiError(
+        "Link a wallet to your account before recording on Base.",
+        HTTP.BAD_REQUEST,
+      )
+    }
+
+    const expectedProfileHash = computeSkillsProfileHash(skills)
+    if (expectedProfileHash.toLowerCase() !== profileHash.toLowerCase()) {
+      return apiError(
+        "Your skill inventory changed. Refresh and record again.",
+        HTTP.BAD_REQUEST,
+      )
+    }
+
+    try {
+      await verifyAttestationTransaction({
+        txHash: txHash as `0x${string}`,
+        chainId,
+        expectedWallet: goal.walletAddress as `0x${string}`,
+        expectedProfileHash: profileHash as `0x${string}`,
+      })
+    } catch (verifyError) {
+      const message =
+        verifyError instanceof Error
+          ? verifyError.message
+          : "Could not verify that transaction on Base."
+      return apiError(message, HTTP.BAD_REQUEST)
+    }
+
     const attestation = await upsertOnchainAttestation(user.id, {
       txHash,
       profileHash,
       chainId,
     })
 
-    const baseUrl =
-      chainId === 8453 ? "https://basescan.org" : "https://sepolia.basescan.org"
-    const txUrl = `${baseUrl}/tx/${attestation.txHash}`
+    const txUrl = `${getBaseExplorerUrl(chainId)}/tx/${attestation.txHash}`
     const { notifyUser } = await import("@/lib/email/events")
     notifyUser("onchain_recorded", user, { txUrl })
     return NextResponse.json({

@@ -1,6 +1,7 @@
 import { requireAuth } from "@/lib/supabase-auth"
 import { getExtractedSkills } from "@/lib/db"
 import { SkillsGrid } from "@/components/skills/skills-grid"
+import { SkillBlockchainPanel } from "@/components/skills/skill-blockchain-panel"
 import { CategoryBarChart, SkillMixChart } from "@/components/charts/skill-charts"
 import { PageHeader } from "@/components/ui/page-header"
 import { Button } from "@/components/ui/button"
@@ -25,10 +26,13 @@ export default async function SkillsPage() {
         }
       />
       {skills.length > 0 ? (
-        <div className="grid gap-4 lg:grid-cols-2">
-          <SkillMixChart skills={skills} />
-          <CategoryBarChart skills={skills} />
-        </div>
+        <>
+          <SkillBlockchainPanel skills={skills} />
+          <div className="grid gap-4 lg:grid-cols-2">
+            <SkillMixChart skills={skills} />
+            <CategoryBarChart skills={skills} />
+          </div>
+        </>
       ) : null}
       <SkillsGrid skills={skills} />
     </div>

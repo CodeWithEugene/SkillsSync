@@ -12,17 +12,23 @@ import { execSync } from "child_process"
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = join(__dirname, "..", "..")
 const envPath = join(root, ".env")
+const envLocalPath = join(root, ".env.local")
 
-if (existsSync(envPath)) {
-  const env = readFileSync(envPath, "utf8")
+function loadEnvFile(path, override = false) {
+  if (!existsSync(path)) return
+  const env = readFileSync(path, "utf8")
   for (const line of env.split("\n")) {
     const m = line.match(/^([^#=]+)=(.*)$/)
     if (m) {
+      const key = m[1].trim()
       const val = m[2].trim().replace(/\r$/, "").replace(/^["']|["']$/g, "")
-      if (!process.env[m[1].trim()]) process.env[m[1].trim()] = val
+      if (override || !process.env[key]) process.env[key] = val
     }
   }
 }
+
+loadEnvFile(envPath)
+loadEnvFile(envLocalPath, true)
 
 const chain = process.env.DEPLOY_CHAIN === "base" ? "base" : "base-sepolia"
 const rpcUrl = chain === "base" ? "https://mainnet.base.org" : "https://sepolia.base.org"
@@ -43,7 +49,7 @@ try {
   console.log(`Deploying SkillsRegistry to ${chain} (${rpcUrl})...`)
   // Pass key directly; Foundry sometimes fails to decode env:PRIVATE_KEY from Node-spawned env
   const out = execSync(
-    `forge create src/SkillsRegistry.sol:SkillsRegistry --rpc-url ${rpcUrl} --private-key "${privateKey}" ${verifyFlag}`.trim(),
+    `forge create src/SkillsRegistry.sol:SkillsRegistry --rpc-url ${rpcUrl} --private-key "${privateKey}" --broadcast ${verifyFlag}`.trim(),
     {
       cwd: join(__dirname, ".."),
       encoding: "utf8",
@@ -52,7 +58,9 @@ try {
     }
   )
   console.log(out)
-  const match = out.match(/Deployed to:\s*(0x[a-fA-F0-9]{40})/)
+  const match =
+    out.match(/Deployed to:\s*(0x[a-fA-F0-9]{40})/) ||
+    out.match(/deployedTo["']?\s*:\s*"(0x[a-fA-F0-9]{40})"/i)
   if (match) {
     console.log("\n---\nSet in your .env:\nNEXT_PUBLIC_SKILLS_REGISTRY_ADDRESS=" + match[1])
     console.log("NEXT_PUBLIC_BASE_CHAIN_ID=" + (chain === "base" ? "8453" : "84532"))

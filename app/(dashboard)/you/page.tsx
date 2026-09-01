@@ -8,7 +8,7 @@ import {
 } from "@/lib/db"
 import { CareerGoalCard } from "@/components/profile/career-goal-card"
 import { ShareProfileToggle } from "@/components/profile/share-profile-toggle"
-import { RecordOnBase } from "@/components/skills/record-on-base"
+import { SkillBlockchainPanel } from "@/components/skills/skill-blockchain-panel"
 import { LogoutButton } from "@/components/auth/logout-button"
 import { NewsletterForm } from "@/components/landing/newsletter-form"
 import { ChipRow, StatGrid, uniqueSkillNames } from "@/components/dashboard/page-fill"
@@ -179,7 +179,11 @@ export default async function YouPage() {
         </CardHeader>
         <CardContent>
           {skills.length > 0 ? (
-            <RecordOnBase skills={skills} />
+            <SkillBlockchainPanel
+              skills={skills}
+              showTitle={false}
+              withCard={false}
+            />
           ) : (
             <p className="text-sm text-muted-foreground">
               Optional. After skills are extracted you can hash the inventory to Base.
