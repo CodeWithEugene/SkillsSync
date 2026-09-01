@@ -24,7 +24,7 @@ export const NAV_GROUPS: AppNavGroup[] = [
     label: "Roadmap",
     items: [
       { href: "/dashboard", label: "Overview", icon: Map },
-      { href: "/roadmap", label: "Plan", icon: ListChecks },
+      { href: "/roadmap", label: "Roadmap", icon: ListChecks },
     ],
   },
   {
