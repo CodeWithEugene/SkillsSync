@@ -3,51 +3,24 @@
 import { useEffect, useRef } from "react"
 import Image from "next/image"
 
-type Field = "Software Dev" | "Data Science" | "Engineering"
-
-type CaseStudy = {
-  field: Field
-  program: string
-  student: string
-  target: string
-  match: number
-  image?: string
-}
-
-const CASES: CaseStudy[] = [
+const CAREERS = [
   {
-    field: "Software Dev",
-    program: "BSc Computer Science · 2024",
-    student: "Brian K.",
-    target: "Software Developer",
-    match: 82,
-    image: "/images/case-studies/software-development.jpg",
+    title: "Software Engineering",
+    image: "/images/case-studies/software-engineering.jpeg",
   },
   {
-    field: "Data Science",
-    program: "BSc Statistics · 2023",
-    student: "Aisha M.",
-    target: "Data Scientist",
-    match: 76,
-    image: "/images/case-studies/data-science.jpg",
+    title: "Biomedical Engineering",
+    image: "/images/case-studies/biomedical-engineering.jpeg",
   },
   {
-    field: "Engineering",
-    program: "BEng Civil · 2024",
-    student: "Wanjiru N.",
-    target: "Civil Engineer",
-    match: 88,
-    image: "/images/case-studies/civil-engineering.jpg",
+    title: "Agricultural Science",
+    image: "/images/case-studies/agricultural-science.jpeg",
   },
   {
-    field: "Software Dev",
-    program: "Diploma in IT · 2024",
-    student: "Kofi A.",
-    target: "Web Developer",
-    match: 71,
-    image: "/images/case-studies/web-development.jpg",
+    title: "Renewable Energy Engineering",
+    image: "/images/case-studies/renewable-energy-engineering.jpeg",
   },
-]
+] as const
 
 export function CaseStudies() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -96,60 +69,47 @@ export function CaseStudies() {
   return (
     <section ref={sectionRef} id="outcomes" className="bg-black text-ink-foreground">
       <div className="landing-shell py-16 sm:py-24">
-        <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.08] text-center text-3xl sm:text-4xl xl:text-5xl max-w-4xl mx-auto">
-          <span className="text-[#0190fe]">Real Coursework</span>, Turned Into <span className="text-[#0190fe]">Career Evidence</span>.
-        </h2>
+        <div className="text-center max-w-4xl mx-auto">
+          <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-5xl xl:text-[3.5rem]">
+            <span className="text-[#0190fe]">Real Coursework</span>, Turned Into{" "}
+            <span className="text-[#0190fe]">Industry Verified Skills</span>.
+          </h2>
+          <p className="mt-5 sm:mt-6 text-base sm:text-lg text-ink-foreground/70 leading-relaxed max-w-2xl mx-auto">
+            See how real degrees map to target careers — with match scores drawn
+            from the skills already demonstrated in students&rsquo; coursework.
+          </p>
+        </div>
 
-        {/* Horizontal row: circle CTA + project cards (bleeds to the right) */}
+        {/* Horizontal row: skill meter + career cards (bleeds to the right) */}
         <div className="mt-10 sm:mt-12 landing-bleed-end">
           <div
             ref={trackRef}
             className="flex gap-5 sm:gap-6 overflow-x-auto pb-2 pr-[var(--landing-gutter)] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
             {/* Skill meter circle */}
-            <div className="relative shrink-0 size-[300px] sm:size-[380px] lg:size-[420px] overflow-hidden rounded-full bg-[#c3c4c6]">
+            <div className="relative shrink-0 size-[300px] sm:size-[380px] lg:size-[420px] overflow-hidden rounded-full">
               <Image
-                src="/images/case-studies/circle.jpg"
+                src="/images/case-studies/skill-meter.jpeg"
                 alt="Skill readiness meter"
                 fill
                 sizes="(min-width: 1024px) 420px, (min-width: 640px) 380px, 300px"
-                className="absolute inset-0 object-cover"
+                className="object-cover"
               />
             </div>
 
-            {/* Project cards */}
-            {CASES.map((c) => (
+            {/* Career cards */}
+            {CAREERS.map((career) => (
               <article
-                key={c.student + c.target}
-                className="group relative shrink-0 overflow-hidden rounded-[30px] w-[280px] sm:w-[360px] lg:w-[420px] h-[300px] sm:h-[380px] lg:h-[420px] bg-gradient-to-br from-[#e4e5e7] to-[#c3c4c6]"
+                key={career.title}
+                className="relative shrink-0 overflow-hidden rounded-[30px] w-[280px] sm:w-[360px] lg:w-[420px] h-[300px] sm:h-[380px] lg:h-[420px]"
               >
-                {/* background image */}
-                {c.image && (
-                  <Image
-                    src={c.image}
-                    alt={`${c.student} — ${c.target}`}
-                    fill
-                    sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px"
-                    className="absolute inset-0 object-cover"
-                  />
-                )}
-
-                {/* match chip */}
-                <span className="absolute top-5 left-5 z-10 inline-flex items-center rounded-full bg-lime px-3 py-1 text-xs font-bold text-lime-foreground tabular-nums">
-                  {c.match}% match
-                </span>
-                {/* program label */}
-                <span className="absolute top-6 right-6 z-10 text-sm font-medium text-[#020609]/55 text-right max-w-[55%]">
-                  {c.program}
-                </span>
-
-                {/* bottom scrim + title */}
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 pt-24 bg-gradient-to-t from-[#007AFF]/85 via-[#007AFF]/25 to-transparent">
-                  <h3 className="font-sans font-semibold text-2xl sm:text-[1.7rem] text-black tracking-[-0.02em] leading-tight">
-                    {c.student}
-                  </h3>
-                  <p className="mt-1 text-sm text-black/80">→ {c.target}</p>
-                </div>
+                <Image
+                  src={career.image}
+                  alt={career.title}
+                  fill
+                  sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px"
+                  className="object-cover"
+                />
               </article>
             ))}
           </div>

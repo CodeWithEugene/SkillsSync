@@ -35,7 +35,7 @@ export function AuthSplitLayout({
     <div className="grid min-h-screen w-full bg-background lg:h-svh lg:grid-cols-2 lg:overflow-hidden">
       <aside className="relative hidden overflow-hidden border-r border-black text-white lg:flex lg:h-full">
         <Image
-          src="/images/auth/campus.png"
+          src="/images/auth/campus.jpeg"
           alt=""
           fill
           priority

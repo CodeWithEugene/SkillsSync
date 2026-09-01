@@ -6,7 +6,7 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 
-const FALLBACK_IMAGE = "/images/auth/campus.png"
+const FALLBACK_IMAGE = "/images/auth/campus.jpeg"
 
 type OnboardingSplitLayoutProps = {
   children: ReactNode
