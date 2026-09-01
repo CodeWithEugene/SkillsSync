@@ -1,14 +1,13 @@
 "use client"
 
-import Image from "next/image"
-import { forwardRef } from "react"
+import { forwardRef, useEffect } from "react"
 import {
   formatCertificateDate,
   shortHash,
   type SkillCertificateData,
 } from "@/lib/skill-certificate"
-import { Badge } from "@/components/ui/badge"
-import { ShieldCheck, Link2 } from "lucide-react"
+import { loadCertificateFonts } from "@/lib/certificate-export"
+import { CERTIFICATE_HEIGHT, CERTIFICATE_WIDTH } from "@/lib/certificate-dimensions"
 import { cn } from "@/lib/utils"
 
 type SkillCertificateDocumentProps = {
@@ -17,190 +16,417 @@ type SkillCertificateDocumentProps = {
   compact?: boolean
 }
 
+const W = CERTIFICATE_WIDTH
+const H = CERTIFICATE_HEIGHT
+
+const C = {
+  paper: "#fbf8f1",
+  ink: "#1c1917",
+  muted: "#57534e",
+  cobalt: "#0190fe",
+  gold: "#b08d3a",
+  goldSoft: "#d4bc7a",
+  line: "#e7e0d4",
+} as const
+
+const DISPLAY = 'var(--font-cert-display, "Playfair Display"), Georgia, "Times New Roman", serif'
+const SANS = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
+
+const MAX_SKILLS = 8
+
+function LogoMark({ size }: { size: number }) {
+  return (
+    <span
+      style={{
+        display: "block",
+        width: size,
+        height: size,
+        overflow: "hidden",
+        flexShrink: 0,
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logo.png"
+        alt=""
+        width={size * 5}
+        height={size}
+        crossOrigin="anonymous"
+        style={{ height: size, width: "auto", maxWidth: "none", display: "block" }}
+      />
+    </span>
+  )
+}
+
+function Wordmark({ height = 36 }: { height?: number }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/logo.png"
+      alt="SkillSync"
+      width={Math.round(height * 5.03)}
+      height={height}
+      crossOrigin="anonymous"
+      style={{ height, width: "auto", display: "block", margin: "0 auto" }}
+    />
+  )
+}
+
+function Seal({ verified, stale }: { verified: boolean; stale: boolean }) {
+  const ring = stale ? "#c27803" : verified ? C.cobalt : C.gold
+  const label = stale ? "Update" : verified ? "Verified" : "Draft"
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+      <div
+        style={{
+          width: 86,
+          height: 86,
+          borderRadius: "50%",
+          border: `2.5px solid ${ring}`,
+          boxShadow: `inset 0 0 0 4px ${C.paper}, inset 0 0 0 5px ${C.goldSoft}`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: C.paper,
+        }}
+      >
+        <LogoMark size={42} />
+      </div>
+      <span
+        style={{
+          fontFamily: SANS,
+          fontSize: 8,
+          fontWeight: 700,
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          color: ring,
+        }}
+      >
+        {label}
+      </span>
+    </div>
+  )
+}
+
 export const SkillCertificateDocument = forwardRef<
   HTMLDivElement,
   SkillCertificateDocumentProps
 >(function SkillCertificateDocument({ certificate, className, compact }, ref) {
-  const statusLabel = certificate.isStale
-    ? "Update available — skills changed since last record"
-    : certificate.recordedOnChain
-      ? "Verified on Base"
-      : "Draft — not yet recorded on-chain"
+  const verified = certificate.recordedOnChain && !certificate.isStale
+  const stale = certificate.isStale
+  const skills = certificate.topSkills.slice(0, MAX_SKILLS)
+  const extra = Math.max(0, certificate.uniqueSkillCount - skills.length)
+  const scale = compact ? 0.7 : 1
+
+  const issued = certificate.recordedOnChain
+    ? formatCertificateDate(certificate.recordedAt)
+    : "Pending attestation"
+
+  useEffect(() => {
+    loadCertificateFonts().catch(() => {})
+  }, [])
 
   return (
     <div
-      ref={ref}
-      className={cn(
-        "relative overflow-hidden rounded-2xl border-2 border-[#0190fe]/25 bg-white text-[#020609] shadow-sm",
-        compact ? "p-5 sm:p-6" : "p-6 sm:p-8",
-        className,
-      )}
-      style={{ background: "#ffffff", color: "#020609" }}
+      className={cn("certificate-export-wrap mx-auto", className)}
+      style={{
+        width: W * scale,
+        height: H * scale,
+        position: "relative",
+      }}
     >
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-3 rounded-xl border border-[#0190fe]/15"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[#0190fe]/5"
-      />
+        style={
+          compact
+            ? {
+                position: "absolute",
+                top: 0,
+                left: 0,
+                width: W,
+                height: H,
+                transform: `scale(${scale})`,
+                transformOrigin: "top left",
+              }
+            : { width: W, height: H }
+        }
+      >
+        <div
+          ref={ref}
+          className="certificate-canvas"
+          style={{
+            width: W,
+            height: H,
+            background: C.paper,
+            color: C.ink,
+            fontFamily: SANS,
+            position: "relative",
+            boxSizing: "border-box",
+            overflow: "hidden",
+          }}
+        >
+          {/* Outer + inner frames, inset so PNG/print never clips the edge */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 18,
+              border: `3px solid ${C.cobalt}`,
+              pointerEvents: "none",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 28,
+              border: `1px solid ${C.goldSoft}`,
+              pointerEvents: "none",
+            }}
+          />
 
-      <div className="relative space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-3">
-            <Image
-              src="/logo.png"
-              alt="SkillSync"
-              width={160}
-              height={40}
-              className="h-8 w-auto object-contain object-left"
-            />
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0190fe]">
+          {/* Three-zone page: header / body / footer */}
+          <div
+            style={{
+              position: "relative",
+              height: "100%",
+              boxSizing: "border-box",
+              padding: "48px 64px 40px",
+              display: "grid",
+              gridTemplateRows: "auto 1fr auto",
+              textAlign: "center",
+            }}
+          >
+            <header>
+              <Wordmark height={34} />
+              <p
+                style={{
+                  margin: "14px 0 0",
+                  fontSize: 10,
+                  fontWeight: 700,
+                  letterSpacing: "0.34em",
+                  textTransform: "uppercase",
+                  color: C.cobalt,
+                }}
+              >
                 Industry Verified Skills
               </p>
-              <h3
-                className={cn(
-                  "font-bold tracking-[-0.03em] text-[#020609]",
-                  compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl",
-                )}
+              <h1
+                style={{
+                  margin: "6px 0 0",
+                  fontFamily: DISPLAY,
+                  fontSize: 32,
+                  fontWeight: 600,
+                  letterSpacing: "0.02em",
+                  color: C.ink,
+                  lineHeight: 1.15,
+                }}
               >
-                Skill Certificate
-              </h3>
-            </div>
-          </div>
+                Certificate of Competency
+              </h1>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 10,
+                  marginTop: 10,
+                }}
+                aria-hidden
+              >
+                <span style={{ height: 1, width: 72, background: C.goldSoft }} />
+                <span
+                  style={{
+                    width: 7,
+                    height: 7,
+                    background: C.cobalt,
+                    transform: "rotate(45deg)",
+                  }}
+                />
+                <span style={{ height: 1, width: 72, background: C.goldSoft }} />
+              </div>
+            </header>
 
-          <div className="text-right space-y-2">
-            <Badge
-              variant="secondary"
-              className={cn(
-                "gap-1 border font-medium",
-                certificate.recordedOnChain && !certificate.isStale
-                  ? "border-[#0190fe]/30 bg-[#0190fe]/10 text-[#0190fe]"
-                  : certificate.isStale
-                    ? "border-amber-500/30 bg-amber-500/10 text-amber-700"
-                    : "border-slate-300 bg-slate-100 text-slate-600",
-              )}
+            <section
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                minHeight: 0,
+                padding: "8px 0",
+              }}
             >
-              <ShieldCheck className="size-3.5" />
-              {statusLabel}
-            </Badge>
-            <p className="text-xs text-slate-500">Certificate ID</p>
-            <p className="font-mono text-sm font-semibold text-[#020609]">
-              {certificate.certificateId}
-            </p>
-          </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-              Issued To
-            </p>
-            <p className="mt-1 text-lg font-semibold text-[#020609]">
-              {certificate.holderLabel}
-            </p>
-            {certificate.careerTarget ? (
-              <p className="mt-1 text-sm text-slate-600">
-                Target career · {certificate.careerTarget}
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: 12,
+                  letterSpacing: "0.22em",
+                  textTransform: "uppercase",
+                  color: C.muted,
+                }}
+              >
+                This is to certify that
               </p>
-            ) : null}
-          </div>
+              <p
+                style={{
+                  margin: "10px 0 0",
+                  fontFamily: DISPLAY,
+                  fontSize: 44,
+                  fontWeight: 600,
+                  lineHeight: 1.05,
+                  color: C.ink,
+                }}
+              >
+                {certificate.holderLabel}
+              </p>
+              {certificate.careerTarget ? (
+                <p style={{ margin: "10px 0 0", fontSize: 14, color: C.muted }}>
+                  preparing for a career in{" "}
+                  <strong style={{ color: C.ink, fontWeight: 600 }}>
+                    {certificate.careerTarget}
+                  </strong>
+                </p>
+              ) : null}
+              <p
+                style={{
+                  margin: "14px auto 0",
+                  maxWidth: 640,
+                  fontSize: 13,
+                  lineHeight: 1.55,
+                  color: C.muted,
+                }}
+              >
+                has successfully demonstrated{" "}
+                <strong style={{ color: C.ink }}>
+                  {certificate.uniqueSkillCount} verified skills
+                </strong>{" "}
+                extracted from documented coursework
+                {certificate.recordedOnChain
+                  ? `, cryptographically attested on ${certificate.chainName}.`
+                  : ". Pending on-chain attestation on Base."}
+              </p>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-              Attestation
-            </p>
-            <p className="mt-1 text-sm text-slate-700">
-              {certificate.recordedOnChain
-                ? formatCertificateDate(certificate.recordedAt)
-                : "Pending on-chain record"}
-            </p>
-            <p className="mt-1 text-sm text-slate-600">{certificate.chainName}</p>
+              <p
+                style={{
+                  margin: "20px 0 8px",
+                  fontSize: 9,
+                  fontWeight: 700,
+                  letterSpacing: "0.22em",
+                  textTransform: "uppercase",
+                  color: C.cobalt,
+                }}
+              >
+                Verified Competencies
+              </p>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  columnGap: 24,
+                  rowGap: 6,
+                  maxWidth: 680,
+                  margin: "0 auto",
+                  padding: "10px 8px",
+                  borderTop: `1px solid ${C.line}`,
+                  borderBottom: `1px solid ${C.line}`,
+                  textAlign: "left",
+                }}
+              >
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    style={{
+                      fontSize: 12,
+                      color: C.ink,
+                      lineHeight: 1.35,
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                    title={skill}
+                  >
+                    {skill}
+                  </span>
+                ))}
+                {extra > 0 ? (
+                  <span style={{ fontSize: 12, color: C.muted, fontStyle: "italic" }}>
+                    +{extra} more
+                  </span>
+                ) : null}
+              </div>
+              <p style={{ margin: "8px 0 0", fontSize: 11, color: C.muted }}>
+                {certificate.technicalCount} technical · {certificate.softCount} soft ·{" "}
+                {certificate.transferableCount} transferable
+              </p>
+            </section>
+
+            <footer>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr auto 1fr",
+                  alignItems: "end",
+                  gap: 24,
+                  maxWidth: 760,
+                  margin: "0 auto",
+                }}
+              >
+                <div style={{ textAlign: "left" }}>
+                  <div style={{ height: 1, background: C.ink, marginBottom: 8 }} />
+                  <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: C.ink }}>
+                    SkillSync Platform
+                  </p>
+                  <p style={{ margin: "2px 0 0", fontSize: 10, color: C.muted }}>
+                    Digital Credential Issuer
+                  </p>
+                </div>
+
+                <Seal verified={verified} stale={stale} />
+
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ height: 1, background: C.ink, marginBottom: 8 }} />
+                  <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: C.ink }}>
+                    {issued}
+                  </p>
+                  <p style={{ margin: "2px 0 0", fontSize: 10, color: C.muted }}>
+                    Date of Issue
+                  </p>
+                </div>
+              </div>
+
+              <p
+                style={{
+                  margin: "16px 0 0",
+                  fontSize: 9,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  color: C.muted,
+                }}
+              >
+                ID {certificate.certificateId}
+                {" · "}
+                {certificate.chainName}
+                {certificate.walletAddress
+                  ? ` · ${shortHash(certificate.walletAddress, 8, 6)}`
+                  : ""}
+                {certificate.recordedOnChain
+                  ? ` · ${shortHash(certificate.profileHash, 10, 8)}`
+                  : ""}
+                {certificate.txUrl ? (
+                  <span data-export-exclude="true">
+                    {" · "}
+                    <a
+                      href={certificate.txUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: C.cobalt, textTransform: "none", letterSpacing: 0 }}
+                    >
+                      Verify on BaseScan
+                    </a>
+                  </span>
+                ) : null}
+              </p>
+            </footer>
           </div>
         </div>
-
-        <div className="rounded-xl border border-slate-200 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-              Verified Skills
-            </p>
-            <p className="text-sm text-slate-600">
-              {certificate.uniqueSkillCount} unique · {certificate.skillCount} total
-            </p>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {certificate.topSkills.map((skill) => (
-              <span
-                key={skill}
-                className="rounded-full border border-[#0190fe]/20 bg-[#0190fe]/5 px-3 py-1 text-xs font-medium text-[#020609]"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-          <div className="mt-4 grid gap-2 text-xs text-slate-600 sm:grid-cols-3">
-            <p>Technical · {certificate.technicalCount}</p>
-            <p>Soft · {certificate.softCount}</p>
-            <p>Transferable · {certificate.transferableCount}</p>
-          </div>
-        </div>
-
-        <div className="grid gap-3 rounded-xl border border-dashed border-[#0190fe]/25 bg-[#0190fe]/[0.03] p-4 text-xs sm:grid-cols-2">
-          <div>
-            <p className="font-medium uppercase tracking-wide text-slate-500">
-              Profile Hash
-            </p>
-            <p className="mt-1 break-all font-mono text-[11px] leading-relaxed text-slate-700">
-              {shortHash(certificate.profileHash, 14, 10)}
-            </p>
-          </div>
-          <div>
-            <p className="font-medium uppercase tracking-wide text-slate-500">
-              Wallet
-            </p>
-            <p className="mt-1 break-all font-mono text-[11px] leading-relaxed text-slate-700">
-              {certificate.walletAddress
-                ? shortHash(certificate.walletAddress, 8, 6)
-                : "Not linked"}
-            </p>
-          </div>
-        </div>
-
-        {certificate.recordedOnChain ? (
-          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-            <span className="inline-flex items-center gap-1">
-              <Link2 className="size-3.5 text-[#0190fe]" />
-              Permanently recorded on {certificate.chainName}
-            </span>
-            {certificate.txUrl ? (
-              <a
-                href={certificate.txUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-[#0190fe] hover:underline"
-              >
-                View transaction
-              </a>
-            ) : null}
-            {certificate.contractUrl ? (
-              <a
-                href={certificate.contractUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-[#0190fe] hover:underline"
-              >
-                View contract
-              </a>
-            ) : null}
-          </div>
-        ) : (
-          <p className="text-xs text-slate-500">
-            Record this certificate on Base to make the profile hash permanently verifiable
-            on-chain. Your documents stay private — only the hash is public.
-          </p>
-        )}
       </div>
     </div>
   )

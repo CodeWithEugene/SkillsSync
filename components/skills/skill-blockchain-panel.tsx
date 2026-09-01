@@ -1,9 +1,12 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { toPng } from "html-to-image"
 import type { ExtractedSkill } from "@/lib/db"
 import type { SkillCertificateData } from "@/lib/skill-certificate"
+import {
+  exportCertificatePng,
+  openCertificatePrintView,
+} from "@/lib/certificate-export"
 import { RecordOnBase } from "@/components/skills/record-on-base"
 import { SkillCertificateDocument } from "@/components/skills/skill-certificate-document"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -52,22 +55,33 @@ export function SkillBlockchainPanel({
   }, [])
 
   useEffect(() => {
-    refreshCertificate()
-  }, [refreshCertificate, skills.length])
+    let cancelled = false
+    ;(async () => {
+      try {
+        const res = await fetch("/api/skills/certificate")
+        if (cancelled) return
+        if (res.ok) {
+          const data = await res.json()
+          if (!cancelled) setCertificate(data.certificate)
+        } else if (!cancelled) {
+          setCertificate(null)
+        }
+      } catch {
+        if (!cancelled) setCertificate(null)
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [skills.length])
 
   const handleDownloadPng = async () => {
     if (!certificateRef.current || !certificate) return
     setDownloading(true)
     try {
-      const dataUrl = await toPng(certificateRef.current, {
-        cacheBust: true,
-        pixelRatio: 2,
-        backgroundColor: "#ffffff",
-      })
-      const link = document.createElement("a")
-      link.download = `${certificate.certificateId}.png`
-      link.href = dataUrl
-      link.click()
+      await exportCertificatePng(certificateRef.current, `${certificate.certificateId}.png`)
       notify.success("Certificate downloaded", "Saved as PNG.")
     } catch (error) {
       console.error("Certificate PNG export failed:", error)
@@ -78,7 +92,7 @@ export function SkillBlockchainPanel({
   }
 
   const handlePrintPdf = () => {
-    window.open("/skills/certificate", "_blank", "noopener,noreferrer")
+    openCertificatePrintView()
   }
 
   const inner = (
@@ -107,6 +121,7 @@ export function SkillBlockchainPanel({
           <SkillCertificateDocument
             ref={certificateRef}
             certificate={certificate}
+            compact
           />
 
           <div className="flex flex-wrap gap-2">

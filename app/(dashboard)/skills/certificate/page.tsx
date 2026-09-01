@@ -2,14 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { toPng } from "html-to-image"
+import { useSearchParams } from "next/navigation"
 import type { SkillCertificateData } from "@/lib/skill-certificate"
+import {
+  exportCertificatePng,
+  triggerCertificatePrint,
+} from "@/lib/certificate-export"
 import { SkillCertificateDocument } from "@/components/skills/skill-certificate-document"
 import { Button } from "@/components/ui/button"
 import { Download, ExternalLink, Loader2, Printer } from "lucide-react"
 import { notify } from "@/lib/notify"
 
 export default function SkillCertificatePage() {
+  const searchParams = useSearchParams()
   const certificateRef = useRef<HTMLDivElement>(null)
   const [certificate, setCertificate] = useState<SkillCertificateData | null>(null)
   const [loading, setLoading] = useState(true)
@@ -30,25 +35,29 @@ export default function SkillCertificatePage() {
     load()
   }, [])
 
+  useEffect(() => {
+    if (!certificate || searchParams.get("print") !== "1") return
+    const timer = window.setTimeout(() => triggerCertificatePrint(), 600)
+    return () => window.clearTimeout(timer)
+  }, [certificate, searchParams])
+
   const handleDownloadPng = useCallback(async () => {
     if (!certificateRef.current || !certificate) return
     setDownloading(true)
     try {
-      const dataUrl = await toPng(certificateRef.current, {
-        cacheBust: true,
-        pixelRatio: 2,
-        backgroundColor: "#ffffff",
-      })
-      const link = document.createElement("a")
-      link.download = `${certificate.certificateId}.png`
-      link.href = dataUrl
-      link.click()
-    } catch {
+      await exportCertificatePng(certificateRef.current, `${certificate.certificateId}.png`)
+      notify.success("Certificate downloaded", "Saved as PNG.")
+    } catch (error) {
+      console.error("Certificate PNG export failed:", error)
       notify.error("Download failed", "Could not export the certificate image.")
     } finally {
       setDownloading(false)
     }
   }, [certificate])
+
+  const handlePrintPdf = useCallback(() => {
+    triggerCertificatePrint()
+  }, [])
 
   if (loading) {
     return (
@@ -73,8 +82,8 @@ export default function SkillCertificatePage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+    <div className="certificate-print-page space-y-6">
+      <div className="certificate-toolbar flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-[-0.03em]">Skill Certificate</h1>
           <p className="text-sm text-muted-foreground">
@@ -85,7 +94,7 @@ export default function SkillCertificatePage() {
           <Button variant="outline" asChild>
             <Link href="/skills">Back to Skills</Link>
           </Button>
-          <Button variant="outline" onClick={() => window.print()}>
+          <Button variant="outline" onClick={handlePrintPdf}>
             <Printer className="size-4 mr-2" />
             Print / Save PDF
           </Button>
@@ -108,7 +117,7 @@ export default function SkillCertificatePage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-3xl print:max-w-none print:mx-0">
+      <div className="mx-auto print:max-w-none print:mx-0">
         <SkillCertificateDocument ref={certificateRef} certificate={certificate} />
       </div>
     </div>

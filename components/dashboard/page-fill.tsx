@@ -65,9 +65,11 @@ export function clipLabel(label: string, max = 22) {
   return `${trimmed.slice(0, max - 1)}…`
 }
 
-export const LOGO_FILL = "min-w-0 overflow-hidden border-[#0190fe] bg-[#0190fe] text-white shadow-sm"
+export const LOGO_FILL =
+  "min-w-0 overflow-hidden border-[#0190fe] bg-[#0190fe] text-white shadow-sm dark:border-[#2aa3ff] dark:bg-[#2aa3ff] dark:text-white"
 export const LOGO_FILL_CARD = `gap-0 min-h-[10.5rem] py-0 ${LOGO_FILL}`
-export const CHIP_ON_LOGO = "border-white/25 bg-white/15 text-white"
+export const CHIP_ON_LOGO =
+  "border-white/25 bg-white/15 text-white dark:border-white/30 dark:bg-white/20 dark:text-white"
 
 export type StatItem = {
   label: string
@@ -96,18 +98,25 @@ export function StatGrid({
             <p
               className={
                 filled
-                  ? "truncate text-xs font-medium text-white/80"
+                  ? "truncate text-xs font-medium text-white/85 dark:text-white/90"
                   : "text-xs font-medium text-muted-foreground"
               }
             >
               {item.label}
             </p>
-            <p className="truncate text-2xl font-semibold tabular-nums tracking-tight">{item.value}</p>
+            <p
+              className={cn(
+                "truncate text-2xl font-semibold tabular-nums tracking-tight",
+                filled && "text-white",
+              )}
+            >
+              {item.value}
+            </p>
             {item.hint ? (
               <p
                 className={
                   filled
-                    ? "line-clamp-2 text-xs leading-snug text-white/75"
+                    ? "line-clamp-2 text-xs leading-snug text-white/80 dark:text-white/85"
                     : "text-xs leading-snug text-muted-foreground"
                 }
               >
@@ -118,7 +127,7 @@ export function StatGrid({
               <p
                 className={
                   filled
-                    ? "line-clamp-2 text-xs leading-snug text-white/70"
+                    ? "line-clamp-2 text-xs leading-snug text-white/75 dark:text-white/80"
                     : "text-xs leading-snug text-muted-foreground"
                 }
               >

@@ -48,6 +48,7 @@ export default async function YouPage() {
       />
 
       <StatGrid
+        filled
         items={[
           { label: "Skills", value: String(skills.length), hint: skills.length ? `${total} unique` : "From Documents" },
           { label: "Files", value: String(documents.length), hint: "Private to you" },
