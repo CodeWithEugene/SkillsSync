@@ -15,7 +15,7 @@ export function Hero() {
               <span className="relative whitespace-nowrap text-lime">
                 Career-Ready
               </span>{" "}
-              Proof.
+              Industry Verified Skills.
             </h1>
 
             <p className="text-base sm:text-lg text-landing-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
