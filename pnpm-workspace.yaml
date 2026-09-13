@@ -9,6 +9,7 @@ allowBuilds:
 
 overrides:
   axios: ^1.16.0
+  browserslist: ^4.28.9
   defu: ^6.1.5
   h3: ^1.15.6
   hono: ^4.12.25
