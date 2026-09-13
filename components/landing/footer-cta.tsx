@@ -9,7 +9,7 @@ export function FooterCta() {
         {/* background image */}
         <Image
           src="/images/cta/cta.jpeg"
-          alt=""
+          alt="SkillsSync career skills extraction and readiness platform call to action"
           fill
           sizes="(min-width: 2560px) 2560px, 100vw"
           className="absolute inset-0 object-cover"

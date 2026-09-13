@@ -63,7 +63,7 @@ export function LandingFooter({ year }: { year: number }) {
       {/* background image */}
       <Image
         src="/images/footer/footer.jpeg"
-        alt=""
+        alt="SkillsSync footer pattern"
         fill
         sizes="100vw"
         className="absolute inset-0 object-cover"
@@ -77,13 +77,13 @@ export function LandingFooter({ year }: { year: number }) {
           <div className="lg:col-span-4 space-y-6 text-center lg:text-left">
             <Image
               src="/logo.png"
-              alt="SkillSync"
+              alt="SkillsSync - AI Skill Tracking"
               width={595}
               height={118}
               className="h-8 w-auto max-w-[180px] object-contain object-center lg:object-left mx-auto lg:mx-0 brightness-0 invert"
             />
             <p className="text-sm text-white/60 max-w-xs mx-auto lg:mx-0 leading-relaxed">
-              Turn coursework into verifiable career evidence. Built at JKUAT,
+              SkillsSync (SkillSync) turns coursework into verifiable career evidence. Built at JKUAT,
               made for the African graduate.
             </p>
 
@@ -127,7 +127,7 @@ export function LandingFooter({ year }: { year: number }) {
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 text-xs text-white/60 text-center sm:text-left">
           <p className="font-mono tracking-wider">
-            © {year} SkillSync &nbsp;·&nbsp; All Rights Reserved
+            © {year} SkillsSync &nbsp;·&nbsp; All Rights Reserved
           </p>
 
           {/* Socials */}

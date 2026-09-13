@@ -1,7 +1,7 @@
 {
-  "name": "SkillSync",
-  "short_name": "SkillSync",
-  "description": "AI-Powered Skill Tracking Platform",
+  "name": "SkillsSync — AI Skill Tracking",
+  "short_name": "SkillsSync",
+  "description": "SkillsSync (SkillSync) turns coursework into verifiable industry skills benchmarked against O*NET.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
@@ -9,6 +9,11 @@
   "icons": [
     {
       "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

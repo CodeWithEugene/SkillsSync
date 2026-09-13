@@ -90,7 +90,7 @@ export function CaseStudies() {
             <div className="relative shrink-0 size-[300px] sm:size-[380px] lg:size-[420px] overflow-hidden rounded-full">
               <Image
                 src="/images/case-studies/skill-meter.jpeg"
-                alt="Skill readiness meter"
+                alt="SkillsSync career readiness meter score benchmarked against industry O*NET standards"
                 fill
                 sizes="(min-width: 1024px) 420px, (min-width: 640px) 380px, 300px"
                 className="object-cover"
@@ -105,7 +105,7 @@ export function CaseStudies() {
               >
                 <Image
                   src={career.image}
-                  alt={career.title}
+                  alt={`${career.title} career path skill benchmark and readiness on SkillsSync`}
                   fill
                   sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px"
                   className="object-cover"

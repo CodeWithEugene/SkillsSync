@@ -117,10 +117,10 @@ export function LandingNav() {
       <nav className="landing-shell h-16 sm:h-[76px] flex items-center justify-between gap-6">
         {/* Left: logo + nav */}
         <div className="flex items-center gap-10 xl:gap-14 min-w-0">
-          <Link href="/" className="flex items-center shrink-0">
+          <Link href="/" className="flex items-center shrink-0" title="SkillsSync — Home">
             <Image
               src="/logo.png"
-              alt="SkillSync"
+              alt="SkillsSync (SkillSync) — AI Skill Tracking"
               width={595}
               height={118}
               priority

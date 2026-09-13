@@ -31,7 +31,7 @@ export default function RegisterPage() {
   const [showPasswordRequirements, setShowPasswordRequirements] = useState(false)
 
   useEffect(() => {
-    document.title = "Create Account | SkillSync"
+    document.title = "Create Account | SkillsSync"
     void preloadGoogleIdentity()
   }, [])
 

@@ -33,7 +33,7 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
-    document.title = "Sign In | SkillSync"
+    document.title = "Sign In | SkillsSync"
     void preloadGoogleIdentity()
   }, [])
 

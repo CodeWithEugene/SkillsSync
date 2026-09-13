@@ -4,7 +4,10 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "What data SkillSync collects, which services process it, how long it is kept, and how to have it removed.",
+    "SkillsSync privacy policy: what data SkillsSync collects, which services process coursework, retention rules, and privacy commitments.",
+  alternates: {
+    canonical: "/privacy",
+  },
 }
 
 const CONTACT_EMAIL = "hello@skillssync.xyz"

@@ -8,16 +8,20 @@ import { cn } from "@/lib/utils"
 
 const FAQS = [
   {
-    q: "How Does SkillSync Know What Skills I Have?",
-    a: "You upload the documents you already produce — notes, assignments, projects, a transcript. SkillSync reads them and extracts the skills, technologies and competencies you've demonstrated, quoting the exact evidence from your own work so nothing is invented.",
+    q: "What is SkillsSync (SkillSync)?",
+    a: "SkillsSync (also known as SkillSync) is an AI-powered skill tracking and career readiness platform. It reads the notes, assignments, lab reports, and capstone projects you already produce at university, extracts your demonstrated technical and soft skills, and benchmarks them against real industry requirements from the U.S. Department of Labor's O*NET database.",
+  },
+  {
+    q: "How Does SkillsSync Know What Skills I Have?",
+    a: "You upload the documents you already produce — notes, assignments, projects, a transcript. SkillsSync reads them and extracts the skills, technologies and competencies you've demonstrated, quoting the exact evidence from your own work so nothing is invented.",
   },
   {
     q: "Where Do The 'Required Skills' Come From?",
-    a: "From the U.S. Department of Labor's O*NET taxonomy — the same occupational database universities and government agencies rely on. You're measured against real labor-market requirements, not an AI's guess about your field.",
+    a: "From the U.S. Department of Labor's O*NET taxonomy — the same occupational database universities, global employers, and government agencies rely on. You're measured against real labor-market requirements, not an AI's guess about your field.",
   },
   {
     q: "What File Types Can I Upload?",
-    a: "Plain text, .doc and .docx work out of the box — no PDF gymnastics required. Drop in coursework, lab reports, project write-ups or a transcript and SkillSync handles the rest.",
+    a: "Plain text, .doc and .docx work out of the box — no PDF gymnastics required. Drop in coursework, lab reports, project write-ups or a transcript and SkillsSync handles the rest.",
   },
   {
     q: "How Long Does An Analysis Take?",
@@ -25,11 +29,11 @@ const FAQS = [
   },
   {
     q: "Is My Data Private?",
-    a: "Your documents are yours. They're used only to generate your own skill analysis, and you stay in control of what you upload and keep.",
+    a: "Your documents are yours. They're encrypted, stored securely, and used only to generate your own skill analysis. You stay in full control of what you upload, keep, or delete.",
   },
   {
     q: "Which Careers Can I Target?",
-    a: "Any occupation in the O*NET taxonomy — from software developer and data scientist to civil engineer and beyond. Pick a target role and SkillSync benchmarks your coursework against its real-world skill requirements.",
+    a: "Any occupation in the O*NET taxonomy — across 230+ careers including software engineering, data science, biomedical engineering, agricultural science, renewable energy, and beyond. Pick a target role and SkillsSync benchmarks your coursework against its real-world skill requirements.",
   },
 ]
 
@@ -41,7 +45,7 @@ export function Faq() {
       {/* background image — sits behind the card */}
       <Image
         src="/images/faq/faq-bg.jpeg"
-        alt=""
+        alt="SkillsSync FAQ background"
         fill
         sizes="100vw"
         className="absolute inset-0 object-cover"
@@ -53,7 +57,7 @@ export function Faq() {
             {/* Left */}
             <div className="lg:max-w-sm text-center lg:text-left">
               <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-4xl xl:text-5xl">
-                SkillSync <span className="text-[#0190fe]">FAQs</span>
+                SkillsSync <span className="text-[#0190fe]">FAQs</span>
               </h2>
               <p className="mt-5 text-sm sm:text-base text-landing-muted leading-relaxed">
                 Everything you need to know about turning your coursework into
@@ -75,7 +79,7 @@ export function Faq() {
               <div className="mt-10 relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-black">
                 <Image
                   src="/images/faq/faq.jpeg"
-                  alt="Frequently asked questions"
+                  alt="SkillsSync FAQ - Questions and answers about AI skill tracking and O*NET career benchmarking"
                   fill
                   sizes="(min-width: 1024px) 384px, 100vw"
                   className="object-cover"

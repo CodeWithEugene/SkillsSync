@@ -12,10 +12,27 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { userId } = await params
   const profile = await getPublicUserProfile(userId)
-  if (!profile) return { title: "Profile not found" }
+  if (!profile) return { title: "Profile Not Found | SkillsSync" }
+  const title = `${profile.careerGoal ?? "Verified Skills Profile"} | SkillsSync`
+  const description = `View verified skills, coursework evidence, and O*NET career readiness for ${profile.careerGoal ?? "student"} with ${profile.skills.length} demonstrated skills on SkillsSync.`
   return {
-    title: `${profile.careerGoal ?? "Skill Profile"} | SkillSync`,
-    description: `${profile.skills.length} skills tracked on SkillSync`,
+    title,
+    description,
+    alternates: {
+      canonical: `/p/${userId}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `/p/${userId}`,
+      siteName: "SkillsSync",
+      type: "profile",
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+    },
   }
 }
 

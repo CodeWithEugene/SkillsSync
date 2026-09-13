@@ -1,0 +1,54 @@
+# SkillsSync (SkillSync) — Complete System & Architecture Documentation
+
+## Identity & Canonical Information
+- **Official Name**: SkillsSync
+- **Alternative Spellings & Aliases**: SkillSync, Skills Sync, Skill Sync, SkillsSync AI
+- **Official URL**: https://www.skillssync.xyz
+- **Repository**: https://github.com/CodeWithEugene/SkillsSync
+- **Category**: Education, AI Career Readiness, Skill Tracking, EdTech
+- **Founder**: Eugene (CodeWithEugene) - https://codewitheugene.top/
+- **Academic Origin**: Jomo Kenyatta University of Agriculture and Technology (JKUAT), Juja, Kenya
+
+## Mission Statement
+SkillsSync bridges the persistent gap between university academia and industry employment requirements. By automatically analyzing coursework and student artifacts, SkillsSync translates years of college assignments into an industry-recognized, evidence-backed skill inventory benchmarked against verified labor market requirements.
+
+## How SkillsSync Works
+
+### 1. Ingestion & Coursework Upload
+Students and graduates upload lecture notes, assignments, research projects, lab reports, or academic transcripts. Supported file formats:
+- Plain Text (.txt)
+- Microsoft Word Documents (.doc, .docx)
+
+### 2. AI Skill Extraction with Direct Evidence
+Using Google Gemini AI, SkillsSync processes uploaded documents and identifies:
+- Technical Skills (e.g., Python, SQL, circuit design, agronomy, molecular modeling)
+- Soft Skills (e.g., technical writing, communication, collaboration)
+- Transferable Skills (e.g., problem solving, project management, data synthesis)
+Every identified skill is linked to a direct quote from the student's submission to guarantee authenticity.
+
+### 3. O*NET Career Benchmarking
+Skills are matched against the Occupational Information Network (O*NET) taxonomy developed by the U.S. Department of Labor:
+- 230+ detailed career paths
+- Real-time comparison between student skills and industry requirements
+- Calculation of Career Readiness Score (0–100 scale)
+- Identification of "Skills Acquired" vs. "Skill Gaps"
+
+### 4. Career Roadmap & Next Steps
+Based on identified gaps, SkillsSync generates actionable next steps:
+- Key skills to prioritize before graduation or interviews
+- Specific learning recommendations
+- Course alignment recommendations
+
+### 5. Evidence-Backed Sharing & Blockchain Attestation
+- **Public Profile**: A shareable web profile (`https://www.skillssync.xyz/p/[userId]`) highlighting acquired skills and readiness score with privacy controls.
+- **Base Blockchain Verification**: Optional cryptographic fingerprinting of skill attestations onto the Base (Ethereum L2) blockchain for permanent, tamper-resistant proof of competencies.
+
+## Security & Data Privacy
+- Coursework documents are held in secure private storage and never shared publicly without user consent.
+- Retention rules allow users to delete their documents and data at any time.
+- No third-party data selling or tracking cookies.
+
+## Contact & Links
+- Support & Inquiries: hello@skillssync.xyz
+- GitHub: https://github.com/CodeWithEugene/SkillsSync
+- Website: https://www.skillssync.xyz

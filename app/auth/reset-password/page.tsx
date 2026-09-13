@@ -17,7 +17,7 @@ export default function ResetPasswordPage() {
   const [emailSent, setEmailSent] = useState(false)
 
   useEffect(() => {
-    document.title = "Reset Password | SkillSync"
+    document.title = "Reset Password | SkillsSync"
   }, [])
 
   const handleResetPassword = async (e: React.FormEvent) => {

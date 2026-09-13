@@ -10,6 +10,11 @@ export function Hero() {
         <div className="w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* ── Copy ─────────────────────────────────────────────── */}
           <div className="lg:col-span-6 xl:col-span-7 space-y-7 min-w-0 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-muted/40 px-3.5 py-1 text-xs font-mono text-muted-foreground mx-auto lg:mx-0">
+              <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>SkillsSync (SkillSync) · AI Skill Tracking &amp; Career Readiness</span>
+            </div>
+
             <h1 className="font-sans font-bold tracking-[-0.03em] leading-[1.02] text-[2.6rem] sm:text-6xl xl:text-[4.5rem]">
               Turn Your Coursework Into{" "}
               <span className="relative whitespace-nowrap text-lime">
@@ -19,7 +24,7 @@ export function Hero() {
             </h1>
 
             <p className="text-base sm:text-lg text-landing-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              SkillSync reads the notes, assignments and projects you already
+              SkillsSync (SkillSync) reads the notes, assignments and projects you already
               produce — then benchmarks the skills inside them against the
               real-world requirements of the career you&rsquo;re aiming for.
               Built at JKUAT, made for the African graduate.
@@ -59,7 +64,7 @@ export function Hero() {
               <div className="col-span-2 relative rounded-[20px] text-white p-5 flex items-start justify-between min-h-[200px] overflow-hidden">
                 <Image
                   src="/images/hero/skill-growth.jpeg"
-                  alt=""
+                  alt="SkillsSync skill growth tracking and career development visualization"
                   fill
                   className="absolute inset-0 object-cover"
                 />
@@ -75,7 +80,7 @@ export function Hero() {
             <div className="flex-1 relative rounded-[20px] bg-ink text-ink-foreground p-6 sm:p-7 flex items-end justify-between gap-6 min-h-[150px]">
               <Image
                 src="/images/hero/skill-readiness-climb.jpeg"
-                alt=""
+                alt="SkillsSync skill readiness climb chart benchmarked against O*NET"
                 fill
                 className="absolute inset-0 object-cover rounded-[20px]"
               />

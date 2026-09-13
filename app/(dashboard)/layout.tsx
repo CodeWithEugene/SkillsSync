@@ -1,8 +1,16 @@
 import type React from "react"
+import type { Metadata } from "next"
 import { DashboardShell } from "@/components/dashboard/dashboard-shell"
 import { requireAuth } from "@/lib/supabase-auth"
 import { getCareerGuidance, getDocuments, getExtractedSkills, getUserGoal } from "@/lib/db"
 import type { SidebarSnapshot } from "@/lib/dashboard/next-step"
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+}
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const user = await requireAuth()

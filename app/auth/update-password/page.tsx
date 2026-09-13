@@ -27,7 +27,7 @@ export default function UpdatePasswordPage() {
   const router = useRouter()
 
   useEffect(() => {
-    document.title = "Update Password | SkillSync"
+    document.title = "Update Password | SkillsSync"
   }, [])
 
   useEffect(() => {

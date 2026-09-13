@@ -42,7 +42,7 @@ export function ServicesIntro() {
             <div className="lg:col-span-4 relative overflow-hidden rounded-[30px] bg-ink text-ink-foreground p-8 sm:p-9 flex flex-col min-h-[340px] sm:min-h-[382px]">
               <Image
                 src="/images/service-intro/students-skills-bg.jpeg"
-                alt=""
+                alt="Students using SkillsSync to extract career skills from university coursework"
                 fill
                 className="absolute inset-0 object-cover"
               />
@@ -61,7 +61,7 @@ export function ServicesIntro() {
                       <Image
                         key={i}
                         src={`/images/avatars/student-${i}.jpeg`}
-                        alt=""
+                        alt={`SkillsSync student user avatar ${i + 1}`}
                         width={40}
                         height={40}
                         className="size-8 sm:size-10 rounded-full ring-2 ring-black/30 object-cover -ml-2 first:ml-0"
@@ -93,7 +93,7 @@ export function ServicesIntro() {
               <div className="absolute inset-0 overflow-hidden rounded-[30px]">
                 <Image
                   src={YT_THUMB}
-                  alt=""
+                  alt="SkillsSync video demonstration — How SkillsSync turns coursework into industry skills"
                   fill
                   className="absolute inset-0 object-cover"
                 />
