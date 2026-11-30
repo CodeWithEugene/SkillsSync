@@ -18,24 +18,7 @@ It's people like you that make SkillSync such a great tool for tracking and deve
 
 ## 📜 Code of Conduct
 
-This project and everyone participating in it is governed by our commitment to providing a welcoming and inclusive environment. By participating, you are expected to uphold this commitment.
-
-### Our Standards
-
-**Positive behavior includes:**
-
-- Using welcoming and inclusive language
-- Being respectful of differing viewpoints and experiences
-- Gracefully accepting constructive criticism
-- Focusing on what is best for the community
-- Showing empathy towards other community members
-
-**Unacceptable behavior includes:**
-
-- Trolling, insulting/derogatory comments, and personal attacks
-- Public or private harassment
-- Publishing others' private information without permission
-- Other conduct which could reasonably be considered inappropriate
+Everyone who takes part in this project is expected to follow our [Code of Conduct](CODE_OF_CONDUCT.md). It explains the behaviour we expect and how to report a problem.
 
 ---
 
@@ -188,9 +171,11 @@ pnpm install
 ### 3. Set Up Environment Variables
 
 ```bash
-cp .env.example .env
+cp client/env.example client/.env.local
 # Fill in your environment variables
 ```
+
+Next.js and the server scripts both read `client/.env.local`. If you have access to the Vercel project, `vercel env pull client/.env.local` fills it for you.
 
 ### 4. Set Up the Database
 
@@ -338,8 +323,13 @@ Fullscreen is the default for new and revised SkillsSync pages and major section
 
 ### File Organization
 
+- `client/` is the Next.js frontend. UI goes in `client/components/feature-name/` and pages in `client/app/`.
+- `server/` is the backend. API handlers go in `server/src/api/` with the same folders as the URL, and server code goes in `server/src/lib/`. Add a one-line re-export for each new handler in `client/app/api/`, because Next.js only serves routes from there.
+- SQL migrations go in `server/database/` and ops scripts in `server/scripts/`.
+- Docs go in `docs/`. Only `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `LICENSE` stay at the root.
+
 ```
-components/
+client/components/
 ├── feature-name/
 │   ├── feature-component.tsx
 │   ├── feature-utils.ts
@@ -348,10 +338,18 @@ components/
 
 ### Linting
 
-Before committing, run:
+Before committing, run these from the repo root. Each one runs in both `client/` and `server/`.
 
 ```bash
 pnpm lint
+```
+
+```bash
+pnpm typecheck
+```
+
+```bash
+pnpm test
 ```
 
 ---

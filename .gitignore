@@ -1,17 +1,17 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 
 # next.js
-/.next/
-/out/
+.next/
+out/
 
 # production
-/build
+build/
 
 # local checks and caches
-/coverage/
+coverage/
 .eslintcache
 __pycache__/
 *.pyc
@@ -28,21 +28,18 @@ yarn-error.log*
 # vercel
 .vercel
 
-# O*NET database (downloaded by scripts/onet-import.mjs)
-/data/onet/
+# O*NET database (downloaded by server/scripts/onet-import.mjs)
+/server/data/onet/
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 
 # Foundry generated artifacts
-/contracts/out/
-/contracts/cache/
+/server/contracts/out/
+/server/contracts/cache/
 
-# Android build output
-/android/**/build/
-
-# Local agent installs and session data. Shared skills live in docs/skills/.
+# Local agent installs and session data
 .gstack/
 .claude-flow/
 .claude/
@@ -55,3 +52,5 @@ next-env.d.ts
 # Desktop metadata and local exports
 .DS_Store
 SkillsSync_PrototypesForHumanity_Application.pdf
+
+.claude

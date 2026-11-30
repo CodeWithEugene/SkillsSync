@@ -78,7 +78,7 @@
 | Technology                                                                        | Description                          |
 | --------------------------------------------------------------------------------- | ------------------------------------ |
 | ![Supabase](https://img.shields.io/badge/Supabase-Auth_&_DB-3ECF8E?logo=supabase) | PostgreSQL database & authentication |
-| Gemini (Google Generative AI)                                                     | AI-powered skill extraction (server-side via `lib/openai.ts`) |
+| Gemini (Google Generative AI)                                                     | AI-powered skill extraction (server-side via `server/src/lib/openai.ts`) |
 
 ### Deployment & Analytics
 
@@ -115,13 +115,13 @@
 
 3. **Set up environment / runtime variables**
 
-Overview: Create a local `.env` or `.env.local`. Do NOT commit secrets. The README and `env.example` list the exact env names the runtime and scripts read.
+Overview: Create `client/.env.local`, where Next.js and the server scripts read env vars. Copy `client/env.example`, or run `vercel env pull client/.env.local` if you have access to the Vercel project. Do NOT commit secrets.
 
 Required (runtime & scripts)
 - `NEXT_PUBLIC_SUPABASE_URL` — Supabase client URL (browser).
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase anon key (browser).
-- `DATABASE_URL` or `SUPABASE_DB_URL` — Postgres connection string used by migration scripts (`scripts/run-migrations.mjs`) and preferred for imports. Provide at least one.
-- `GEMINI_API_KEY` — Google Gemini API key (used by `lib/openai.ts`).
+- `DATABASE_URL` or `SUPABASE_DB_URL` — Postgres connection string used by migration scripts (`server/scripts/run-migrations.mjs`) and preferred for imports. Provide at least one.
+- `GEMINI_API_KEY` — Google Gemini API key (used by `server/src/lib/openai.ts`).
 
 Required for server/admin tasks
 - `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key (server/admin functions, seeds). Required for admin scripts and some server flows.
@@ -155,7 +155,7 @@ Deployment / signing (optional)
 - `PRIVATE_KEY`, `DEPLOYER_PRIVATE_KEY` — Used by contract deployment scripts (optional; keep secret).
 
 Notes & tips
-- The application currently hardcodes the Supabase storage bucket name `coursework` (see `app/api/documents/upload/route.ts` and `scripts/002_create_storage_bucket.sql`). Ensure that `coursework` exists in your Supabase project — do NOT rely on a `STORAGE_BUCKET_NAME` env var (none is used at runtime).
+- The application currently hardcodes the Supabase storage bucket name `coursework` (see `server/src/api/documents/upload/route.ts` and `server/database/002_create_storage_bucket.sql`). Ensure that `coursework` exists in your Supabase project — do NOT rely on a `STORAGE_BUCKET_NAME` env var (none is used at runtime).
 - `pnpm` is the required package manager for this repo. `pnpm-lock.yaml` is authoritative — use `pnpm install`.
 - The O*NET import and migrations accept `DATABASE_URL` or `SUPABASE_DB_URL`. The O*NET script additionally recognizes `POSTGRES_URL` as a fallback.
 
@@ -178,8 +178,8 @@ pnpm dev
 ```
 
 References
-- See `env.example` for a copyable template of the above variable names.
-- Runtime locations: `lib/openai.ts`, `lib/email.ts`, `lib/paystack.ts`, `lib/lipana.ts`, `lib/base-contract.ts`, `app/api/documents/upload/route.ts`, `scripts/run-migrations.mjs`, `scripts/onet-import.mjs`.
+- See `client/env.example` for a copyable template of the above variable names.
+- Runtime locations: `server/src/lib/openai.ts`, `server/src/lib/email.ts`, `server/src/lib/paystack.ts`, `server/src/lib/lipana.ts`, `server/src/lib/base-contract.ts`, `server/src/api/documents/upload/route.ts`, `server/scripts/run-migrations.mjs`, `server/scripts/onet-import.mjs`.
 
 
 4. **Set up the database**
@@ -193,13 +193,13 @@ References
     pnpm run db:migrate
     ```
 
-    The runner is `scripts/run-migrations.mjs` and applies the following files by default:
-    - `scripts/007_wallet_address.sql`
-    - `scripts/008_onchain_attestations.sql`
-    - `scripts/009_upload_payments.sql`
-    - `scripts/011_user_soc_code.sql`
+    The runner is `server/scripts/run-migrations.mjs` and applies the following files by default:
+    - `server/database/007_wallet_address.sql`
+    - `server/database/008_onchain_attestations.sql`
+    - `server/database/009_upload_payments.sql`
+    - `server/database/011_user_soc_code.sql`
 
-  - Manual: paste the SQL from `scripts/*.sql` into the Supabase SQL Editor. Use `scripts/010_onet_tables.sql` + `pnpm onet:import` to import the O*NET dataset (see below).
+  - Manual: paste the SQL from `server/database/*.sql` into the Supabase SQL Editor. Use `server/database/010_onet_tables.sql` + `pnpm onet:import` to import the O*NET dataset (see below).
 
    ```sql
    -- Documents table
@@ -239,19 +239,19 @@ References
    );
    ```
 
-  **Optional – Pay-per-upload (Paystack / Lipana):** The repository contains support for Paystack and Lipana payment flows (see `lib/paystack.ts` and `lib/lipana.ts`) and schema in `scripts/009_upload_payments.sql`.
+  **Optional – Pay-per-upload (Paystack / Lipana):** The repository contains support for Paystack and Lipana payment flows (see `server/src/lib/paystack.ts` and `server/src/lib/lipana.ts`) and schema in `server/database/009_upload_payments.sql`.
 
-  If you prefer to apply only the payments migration after configuring keys in your `.env`, run:
+  If you prefer to apply only the payments migration after configuring keys in `client/.env.local`, run:
 
   ```bash
   pnpm run db:migrate
   ```
 
-  Note: a migration runner exists (`scripts/run-migrations.mjs`).
+  Note: a migration runner exists (`server/scripts/run-migrations.mjs`).
 
   **Payments status:**
 
-  - **Current (implemented):** Pay-per-upload flows using Paystack and Lipana are implemented and wired into the codebase (`lib/paystack.ts`, `lib/lipana.ts`) and the payments schema (`scripts/009_upload_payments.sql`).
+  - **Current (implemented):** Pay-per-upload flows using Paystack and Lipana are implemented and wired into the codebase (`server/src/lib/paystack.ts`, `server/src/lib/lipana.ts`) and the payments schema (`server/database/009_upload_payments.sql`).
   - **Planned:** Daraja (Kenya M-PESA) support is planned but not yet implemented; there are no Daraja-specific env vars or code in the repo. Do not remove or replace Paystack/Lipana guidance until Daraja migration code lands.
 
 
@@ -270,35 +270,29 @@ References
 ## 📁 Project Structure
 
 ```
-skillsync/
-├── app/                      # Next.js App Router
-│   ├── (dashboard)/          # Protected dashboard routes
-│   │   ├── dashboard/        # Main dashboard
-│   │   ├── documents/        # Document management
-│   │   ├── skills/           # Skills overview
-│   │   ├── goals/            # User goals
-│   │   └── profile/          # User profile
-│   ├── api/                  # API routes
-│   │   ├── auth/             # Authentication callbacks
-│   │   ├── documents/        # Document CRUD & analysis
-│   │   ├── skills/           # Skills API
-│   │   └── onboarding/       # Onboarding API
-│   ├── auth/                 # Auth pages (login/register)
-│   ├── onboarding/           # User onboarding flow
-│   └── page.tsx              # Landing page
-├── components/               # Reusable components
-│   ├── auth/                 # Auth components
-│   ├── dashboard/            # Dashboard components
-│   ├── documents/            # Document components
-│   ├── skills/               # Skills components
-│   └── ui/                   # UI primitives (shadcn/ui)
-├── lib/                      # Utility functions
-│   ├── db.ts                 # Database operations
-│   ├── openai.ts             # OpenAI client
-│   ├── supabase/             # Supabase clients
-│   └── utils.ts              # Helper functions
-└── public/                   # Static assets
+SkillsSync/
+├── client/                   # Frontend, the Next.js app deployed to Vercel
+│   ├── app/                  # App Router pages and layouts
+│   │   └── api/              # One-line route files that re-export handlers from server/
+│   ├── components/           # React components (ui/ holds shadcn/ui primitives)
+│   ├── lib/                  # Browser-side helpers (Supabase browser client, charts, utils)
+│   ├── public/               # Static assets
+│   ├── scripts/              # Frontend asset scripts (OG image)
+│   └── env.example           # Template for client/.env.local
+├── server/                   # Backend
+│   ├── src/api/              # API route handlers, laid out like the URLs
+│   ├── src/lib/              # Server code for the database, auth, email, payments, AI, O*NET and Base
+│   ├── database/             # SQL migrations for Supabase Postgres
+│   ├── scripts/              # Ops scripts (migrations, O*NET import, storage, email templates)
+│   └── contracts/            # Foundry project for the SkillsRegistry contract on Base
+├── docs/                     # Product, policy, security and research docs
+├── README.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+└── LICENSE
 ```
+
+`client/` imports backend code through the `@server/*` alias. Next.js only serves API routes from its own `app/` folder, so each `client/app/api/**/route.ts` re-exports the matching handler in `server/src/api/`. Add new handlers in `server/src/api/` and a one-line re-export in `client/app/api/`.
 
 ---
 

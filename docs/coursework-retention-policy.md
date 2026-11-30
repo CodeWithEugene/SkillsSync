@@ -38,11 +38,11 @@ break the skill timeline.
 
 Not on the retention schedule — immediately, in the same request. If the storage
 removal fails, a row is written to `storage_cleanup_tasks` and retried. See
-[app/api/documents/[id]/route.ts](../app/api/documents/%5Bid%5D/route.ts).
+[server/src/api/documents/[id]/route.ts](../server/src/api/documents/%5Bid%5D/route.ts).
 
 Note that deleting a document does **not** retract the skills already extracted
 from it: `extracted_skills.document_id` is `ON DELETE CASCADE` in
-[scripts/001_create_tables.sql](../scripts/001_create_tables.sql), so those rows
+[server/database/001_create_tables.sql](../server/database/001_create_tables.sql), so those rows
 do go with it. Users who want to keep the skills should not delete the document.
 
 **4. Account deletion removes everything.**
