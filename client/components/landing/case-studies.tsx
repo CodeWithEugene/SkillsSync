@@ -8,6 +8,18 @@ const CAREERS = [
     title: "Software Engineering",
     image: "/images/case-studies/software-engineering.webp",
   },
+  {
+    title: "Data and Analytics",
+    image: "/images/case-studies/data-analytics.webp",
+  },
+  {
+    title: "Digital Marketing",
+    image: "/images/case-studies/digital-marketing.webp",
+  },
+  {
+    title: "Finance and Accounting",
+    image: "/images/case-studies/finance-accounting.webp",
+  },
 ] as const
 
 export function CaseStudies() {
