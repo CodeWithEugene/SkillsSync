@@ -85,7 +85,7 @@ export function NewsletterForm({
 
   const inputClass = isAccount
     ? "flex-1 min-w-0 rounded-full border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
-    : "flex-1 min-w-0 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#007AFF] transition-colors disabled:opacity-60"
+    : "flex-1 min-w-0 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-brand-blue transition-colors disabled:opacity-60"
 
   const buttonClass = "pill pill-ink px-4 py-2.5 text-sm font-semibold disabled:pointer-events-none disabled:opacity-60"
 

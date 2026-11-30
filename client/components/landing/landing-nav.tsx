@@ -14,9 +14,8 @@ const NAV: NavItem[] = [
   {
     label: "Product",
     children: [
-      { label: "How It Works", href: "#how-it-works", desc: "Upload, extract, benchmark" },
+      { label: "How It Works", href: "#roadmap-preview", desc: "Upload, extract, benchmark" },
       { label: "Outcomes", href: "#outcomes", desc: "Real coursework → careers" },
-      { label: "Services", href: "#services", desc: "Your degree, mapped to roles" },
     ],
   },
   {
@@ -30,7 +29,6 @@ const NAV: NavItem[] = [
     label: "Resources",
     children: [
       { label: "FAQ", href: "#faq", desc: "Common questions" },
-      { label: "Built On O*NET", href: "#how-it-works", desc: "U.S. Dept. of Labor taxonomy" },
     ],
   },
   { label: "Contact", href: "mailto:hello@skillssync.xyz" },
@@ -111,18 +109,10 @@ function Dropdown({ item }: { item: NavItem }) {
 
 export function LandingNav() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
 
   return (
-    <header className={cn("sticky top-0 z-50 -mb-16 text-foreground transition-colors motion-reduce:transition-none sm:-mb-[76px]", scrolled ? "bg-background/95" : "bg-transparent")}>
-      <nav className="flex h-16 w-full items-center justify-between gap-6 px-[clamp(0.75rem,1.8vw,2.25rem)] sm:h-[76px]">
+    <header className="sticky top-0 z-50 -mb-14 rounded-b-[clamp(1rem,2vw,2rem)] bg-background text-foreground sm:-mb-16">
+      <nav className="flex h-14 w-full items-center justify-between gap-6 px-[clamp(0.75rem,1.8vw,2.25rem)] sm:h-16">
         {/* Left: logo + nav */}
         <div className="flex items-center gap-10 xl:gap-14 min-w-0">
           <Link href="/" className="flex items-center shrink-0" title="SkillsSync — Home">

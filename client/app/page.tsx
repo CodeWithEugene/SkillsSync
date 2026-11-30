@@ -5,12 +5,9 @@ import { Hero } from "@/components/landing/hero"
 import { RoadmapPreview } from "@/components/landing/roadmap-preview"
 import { CareerCapabilities } from "@/components/landing/career-capabilities"
 import { CareerBenefits } from "@/components/landing/career-benefits"
-import { ServicesIntro } from "@/components/landing/services-intro"
 import { CaseStudies } from "@/components/landing/case-studies"
 import { Testimonial } from "@/components/landing/testimonial"
 import { Faq } from "@/components/landing/faq"
-import { ServicesGrid } from "@/components/landing/services-grid"
-import { FooterCta } from "@/components/landing/footer-cta"
 import { LandingFooter } from "@/components/landing/landing-footer"
 import { Reveal } from "@/components/landing/reveal"
 
@@ -30,12 +27,9 @@ export default async function HomePage() {
         <RoadmapPreview />
         <CareerCapabilities />
         <CareerBenefits />
-        <Reveal><ServicesIntro /></Reveal>
         <Reveal><CaseStudies /></Reveal>
         <Reveal><Testimonial /></Reveal>
         <Reveal><Faq /></Reveal>
-        <Reveal><ServicesGrid /></Reveal>
-        <Reveal><FooterCta /></Reveal>
       </main>
       <Reveal><LandingFooter year={currentYear} /></Reveal>
     </div>

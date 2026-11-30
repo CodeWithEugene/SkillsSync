@@ -6,19 +6,7 @@ import Image from "next/image"
 const CAREERS = [
   {
     title: "Software Engineering",
-    image: "/images/case-studies/software-engineering.jpeg",
-  },
-  {
-    title: "Biomedical Engineering",
-    image: "/images/case-studies/biomedical-engineering.jpeg",
-  },
-  {
-    title: "Agricultural Science",
-    image: "/images/case-studies/agricultural-science.jpeg",
-  },
-  {
-    title: "Renewable Energy Engineering",
-    image: "/images/case-studies/renewable-energy-engineering.jpeg",
+    image: "/images/case-studies/software-engineering.webp",
   },
 ] as const
 
@@ -67,16 +55,16 @@ export function CaseStudies() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="outcomes" className="bg-black text-ink-foreground">
+    <section ref={sectionRef} id="outcomes" className="bg-background text-foreground">
       <div className="landing-shell py-16 sm:py-24">
         <div className="text-center max-w-4xl mx-auto">
           <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-5xl xl:text-[3.5rem]">
-            <span className="text-[#0190fe]">Real Coursework</span>, Turned Into{" "}
-            <span className="text-[#0190fe]">Industry Verified Skills</span>.
+            <span className="text-brand-blue">Real Careers</span>, Mapped to the{" "}
+            <span className="text-brand-blue">Skills Employers Want</span>.
           </h2>
-          <p className="mt-5 sm:mt-6 text-base sm:text-lg text-ink-foreground/70 leading-relaxed max-w-2xl mx-auto">
-            See how real degrees map to target careers — with match scores drawn
-            from the skills already demonstrated in students&rsquo; coursework.
+          <p className="mt-5 sm:mt-6 text-base sm:text-lg text-landing-muted leading-relaxed max-w-2xl mx-auto">
+            Pick a career and see the skills employers ask for, how close you
+            already are and which skill to learn first.
           </p>
         </div>
 
@@ -89,8 +77,8 @@ export function CaseStudies() {
             {/* Skill meter circle */}
             <div className="relative shrink-0 size-[300px] sm:size-[380px] lg:size-[420px] overflow-hidden rounded-full">
               <Image
-                src="/images/case-studies/skill-meter.jpeg"
-                alt="SkillsSync career readiness meter score benchmarked against industry O*NET standards"
+                src="/images/case-studies/skill-meter.webp"
+                alt="SkillsSync readiness meter showing how close you are to a target role"
                 fill
                 sizes="(min-width: 1024px) 420px, (min-width: 640px) 380px, 300px"
                 className="object-cover"
@@ -105,7 +93,7 @@ export function CaseStudies() {
               >
                 <Image
                   src={career.image}
-                  alt={`${career.title} career path skill benchmark and readiness on SkillsSync`}
+                  alt={`${career.title} skills employers ask for, on SkillsSync`}
                   fill
                   sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px"
                   className="object-cover"

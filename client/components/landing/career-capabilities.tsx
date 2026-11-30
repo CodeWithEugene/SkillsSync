@@ -29,7 +29,7 @@ export function CareerCapabilities() {
 
   return (
     <section id="career-capabilities" aria-labelledby="capabilities-heading" className="landing-shell scroll-mt-20 py-12 text-center sm:py-20">
-      <p className="font-mono text-xs font-semibold tracking-[0.16em] text-action-blue uppercase dark:text-brand-blue">Our capabilities</p>
+      <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase dark:text-brand-blue">Our capabilities</p>
       <h2 id="capabilities-heading" className="mt-4 text-balance text-4xl leading-[1.04] font-bold tracking-[-0.045em] normal-case sm:text-5xl lg:text-6xl">What Do You Want to Work On?</h2>
       <div id="capability-options" role="group" aria-labelledby="capabilities-heading" className="mx-auto mt-7 grid max-w-6xl grid-cols-2 gap-2 sm:mt-10 sm:flex sm:flex-wrap sm:justify-center sm:gap-2.5">
         {capabilities.slice(0, expanded ? capabilities.length : initialCount).map(([label], index) => (
@@ -58,7 +58,7 @@ export function CareerCapabilities() {
         }}
         className="pill mt-5 px-4 py-3 text-sm text-foreground hover:underline sm:mt-7"
       >
-        {expanded ? <Minus aria-hidden="true" className="size-4 text-action-blue dark:text-brand-blue" /> : <Plus aria-hidden="true" className="size-4 text-action-blue dark:text-brand-blue" />}
+        {expanded ? <Minus aria-hidden="true" className="size-4 text-brand-blue dark:text-brand-blue" /> : <Plus aria-hidden="true" className="size-4 text-brand-blue dark:text-brand-blue" />}
         {expanded ? "Show Fewer Capabilities" : "Show More Capabilities"}
       </button>
     </section>

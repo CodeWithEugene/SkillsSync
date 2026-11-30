@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+import { HeroWave } from "./hero-wave"
 import styles from "./hero.module.css"
 
 const steps = [
@@ -9,33 +11,36 @@ const steps = [
 
 export function Hero() {
   return (
-    <section
-      aria-labelledby="hero-title"
-      className={`${styles.hero} relative isolate bg-background text-center text-foreground`}
-    >
-      <div className={`${styles.lead} relative isolate w-full`}>
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-4 -z-10 mx-auto h-32 max-w-lg bg-radial-[ellipse_at_center] from-brand-blue/[0.05] to-transparent to-75% sm:h-52 dark:from-brand-blue/10" />
+    <section aria-labelledby="hero-title" className={`${styles.hero} flex bg-background`}>
+      <div className={`${styles.panel} relative isolate flex w-full flex-col items-center overflow-hidden rounded-[clamp(1rem,2vw,2rem)] text-center text-white`}>
+        <HeroWave className={styles.wave} />
+        <div className={`${styles.lead} flex flex-col items-center justify-center`}>
+          <h1 id="hero-title" className={`${styles.title} text-balance leading-[1.05] font-semibold tracking-[-0.04em] normal-case`}>
+            Find the Right Skills <span>for Your Next Role.</span>
+          </h1>
+          <p className={`${styles.intro} mx-auto text-balance text-white/75`}>
+            Tell us the role you want and what you already know. See what employers ask for,{" "}
+            <span className="md:block">which skill to learn first, where to learn it and how to show you can do it.</span>
+          </p>
 
-        <h1 id="hero-title" className={`${styles.title} text-balance leading-[1.03] font-bold tracking-[-0.055em] normal-case`}>
-          Find the Right Skills <span>for Your <span className="text-brand-blue">Next Role.</span></span>
-        </h1>
-        <p className={`${styles.intro} mx-auto text-balance text-landing-muted`}>
-          Tell us the role you want and what you already know. See what employers ask for,{" "}
-          <span className="md:block">which skill to learn first, where to learn it and how to show you can do it.</span>
-        </p>
-        <div className={`${styles.actions} flex flex-wrap justify-center gap-2 sm:gap-3`}>
-          <Link href="/auth/register" className="pill pill-ink px-4 py-2.5 text-sm leading-5 font-bold sm:px-5">Find My Next Skill</Link>
-          <a href="#roadmap-preview" className="pill pill-outline px-4 py-2.5 text-sm leading-5 font-bold sm:px-5">Preview Roadmap</a>
+          <div className={`${styles.actions} flex items-center gap-1 rounded-full border border-white/15 bg-white/10 p-1.5 backdrop-blur-md`}>
+            <a href="#roadmap-preview" className="rounded-full px-3 py-2 text-sm whitespace-nowrap sm:px-4 font-medium text-white/85 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Preview Roadmap</a>
+            <Link href="/auth/register" className="pill pill-ink px-4 py-2.5 text-sm leading-5 font-bold sm:px-5">Find My Next Skill <ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+          </div>
         </div>
+
+        <ol aria-label="How SkillsSync guides your next move" className={`${styles.steps} grid w-full list-none text-left sm:grid-cols-3`}>
+          {steps.map(({ title, detail }, index) => (
+            <li key={title} className="flex gap-3">
+              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-sm font-semibold">{index + 1}</span>
+              <div>
+                <h2 className="text-base leading-tight font-semibold tracking-tight normal-case sm:text-lg">{title}</h2>
+                <p className="mt-1 text-sm leading-snug text-white/65">{detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ul aria-label="How SkillsSync guides your next move" className={`${styles.cards} grid w-full list-none gap-2 text-left sm:grid-cols-3 sm:gap-4`}>
-        {steps.map(({ title, detail }) => (
-          <li key={title} className={`${styles.card} rounded-2xl bg-action-blue text-white`}>
-            <h2 className="leading-tight font-semibold tracking-tight normal-case">{title}</h2>
-            <p>{detail}</p>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }

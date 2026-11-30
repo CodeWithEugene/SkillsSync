@@ -17,9 +17,8 @@ const COLUMNS: Array<{
   {
     title: "Product",
     links: [
-      { label: "How It Works", href: "#how-it-works" },
+      { label: "How It Works", href: "#roadmap-preview" },
       { label: "Outcomes", href: "#outcomes" },
-      { label: "Services", href: "#services" },
       { label: "FAQ", href: "#faq" },
       { label: "Get Started", href: "/auth/register" },
     ],
@@ -126,7 +125,7 @@ export function LandingFooter({ year }: { year: number }) {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 text-xs text-white/60 text-center sm:text-left">
-          <p className="font-mono tracking-wider">
+          <p className="tracking-wider">
             © {year} SkillsSync &nbsp;·&nbsp; All Rights Reserved
           </p>
 

@@ -8,7 +8,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-Database-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-skillsyncglobal.vercel.app-blue?style=for-the-badge)](https://skillsyncglobal.vercel.app)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-www.skillssync.xyz-blue?style=for-the-badge)](https://www.skillssync.xyz/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
   <p align="center">
