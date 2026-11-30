@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/logo.png" alt="SkillSync Logo"  />
+  <img src="client/public/logo.png" alt="SkillSync Logo"  />
   
   **AI-Powered Skill Extraction & Tracking Platform**
 
