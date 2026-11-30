@@ -1,7 +1,3 @@
-packages:
-  - client
-  - server
-
 allowBuilds:
   '@tailwindcss/oxide': true
   bufferutil: true

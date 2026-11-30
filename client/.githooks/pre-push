@@ -1,0 +1,7 @@
+#!/bin/sh
+# Heavy checks run here instead of on GitHub Actions. Skip once with `git push --no-verify`.
+root="$(git rev-parse --show-toplevel)"
+echo "pre-push: client checks (lint, typecheck, tests, build)"
+(cd "$root/client" && pnpm check) || exit 1
+echo "pre-push: server checks (lint, typecheck, tests)"
+(cd "$root/server" && pnpm check) || exit 1

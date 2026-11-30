@@ -109,7 +109,10 @@
 
 2. **Install dependencies**
 
+   `client/` and `server/` are separate pnpm projects. Client commands run in `client/` and server commands run in `server/`. Installing in `client/` also installs `server/`, and the server links to the client's Next.js and React so the app has one copy of each.
+
    ```bash
+   cd client
    pnpm install
    ```
 
@@ -156,26 +159,27 @@ Deployment / signing (optional)
 
 Notes & tips
 - The application currently hardcodes the Supabase storage bucket name `coursework` (see `server/src/api/documents/upload/route.ts` and `server/database/002_create_storage_bucket.sql`). Ensure that `coursework` exists in your Supabase project — do NOT rely on a `STORAGE_BUCKET_NAME` env var (none is used at runtime).
-- `pnpm` is the required package manager for this repo. `pnpm-lock.yaml` is authoritative — use `pnpm install`.
+- `pnpm` is the required package manager in both `client/` and `server/`. Each has its own `pnpm-lock.yaml`.
 - The O*NET import and migrations accept `DATABASE_URL` or `SUPABASE_DB_URL`. The O*NET script additionally recognizes `POSTGRES_URL` as a fallback.
 
 Commands
-- Install dependencies:
+- Install dependencies for both projects, from `client/`:
 ```bash
 pnpm install
 ```
-- Apply migrations (requires `DATABASE_URL` or `SUPABASE_DB_URL`):
-```bash
-pnpm run db:migrate
-```
-- Import O*NET tables (accepts `DATABASE_URL`/`SUPABASE_DB_URL`, fallback `POSTGRES_URL`):
-```bash
-pnpm run onet:import
-```
-- Start dev server:
+- Start the dev server, from `client/`:
 ```bash
 pnpm dev
 ```
+- Apply migrations, from `server/` (requires `DATABASE_URL` or `SUPABASE_DB_URL`):
+```bash
+pnpm db:migrate
+```
+- Import O*NET tables, from `server/` (accepts `DATABASE_URL`/`SUPABASE_DB_URL`, fallback `POSTGRES_URL`):
+```bash
+pnpm onet:import
+```
+- Email templates and storage tasks (`pnpm email:templates`, `pnpm storage:reconcile`) also run from `server/`.
 
 References
 - See `client/env.example` for a copyable template of the above variable names.
@@ -189,8 +193,9 @@ References
   - Fast (recommended for automated/local runs): use the included migration runner which applies a curated set of SQL files against your Postgres connection string:
 
     ```bash
-    # Ensure DATABASE_URL or SUPABASE_DB_URL is set in your environment (see step 3)
-    pnpm run db:migrate
+    # Ensure DATABASE_URL or SUPABASE_DB_URL is set in client/.env.local (see step 3)
+    cd server
+    pnpm db:migrate
     ```
 
     The runner is `server/scripts/run-migrations.mjs` and applies the following files by default:
@@ -241,10 +246,10 @@ References
 
   **Optional – Pay-per-upload (Paystack / Lipana):** The repository contains support for Paystack and Lipana payment flows (see `server/src/lib/paystack.ts` and `server/src/lib/lipana.ts`) and schema in `server/database/009_upload_payments.sql`.
 
-  If you prefer to apply only the payments migration after configuring keys in `client/.env.local`, run:
+  If you prefer to apply only the payments migration after configuring keys in `client/.env.local`, run this from `server/`:
 
   ```bash
-  pnpm run db:migrate
+  pnpm db:migrate
   ```
 
   Note: a migration runner exists (`server/scripts/run-migrations.mjs`).
@@ -255,7 +260,7 @@ References
   - **Planned:** Daraja (Kenya M-PESA) support is planned but not yet implemented; there are no Daraja-specific env vars or code in the repo. Do not remove or replace Paystack/Lipana guidance until Daraja migration code lands.
 
 
-5. **Run the development server**
+5. **Run the development server** from `client/`
 
    ```bash
    pnpm dev
@@ -278,17 +283,19 @@ SkillsSync/
 │   ├── lib/                  # Browser-side helpers (Supabase browser client, charts, utils)
 │   ├── public/               # Static assets
 │   ├── scripts/              # Frontend asset scripts (OG image)
+│   ├── package.json          # Client scripts and dependencies (pnpm, own lockfile)
 │   └── env.example           # Template for client/.env.local
 ├── server/                   # Backend
 │   ├── src/api/              # API route handlers, laid out like the URLs
 │   ├── src/lib/              # Server code for the database, auth, email, payments, AI, O*NET and Base
 │   ├── database/             # SQL migrations for Supabase Postgres
 │   ├── scripts/              # Ops scripts (migrations, O*NET import, storage, email templates)
+│   ├── package.json          # Server scripts and dependencies (pnpm, own lockfile)
 │   └── contracts/            # Foundry project for the SkillsRegistry contract on Base
-├── docs/                     # Product, policy, security and research docs
+├── docs/                     # Product, policy, security, conduct and research docs
+├── .github/                  # CI workflow and Copilot instructions
 ├── README.md
 ├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
 └── LICENSE
 ```
 

@@ -4,8 +4,10 @@ Solidity contract for on-chain skill attestations. One attestation (profile hash
 
 ## Setup
 
+`forge-std` is not committed. Install the version pinned in `foundry.lock` from `server/contracts/`.
+
 ```bash
-forge install foundry-rs/forge-std
+forge install foundry-rs/forge-std@v1.16.2 --no-git
 ```
 
 ## Build & Test

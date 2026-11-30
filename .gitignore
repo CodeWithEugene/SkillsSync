@@ -38,6 +38,7 @@ next-env.d.ts
 # Foundry generated artifacts
 /server/contracts/out/
 /server/contracts/cache/
+/server/contracts/lib/
 
 # Local agent installs and session data
 .gstack/
@@ -54,3 +55,6 @@ next-env.d.ts
 SkillsSync_PrototypesForHumanity_Application.pdf
 
 .claude
+.opencode
+.openwork
+.open-work

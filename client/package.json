@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check": "eslint . && tsc --noEmit && vitest run && next build",
+    "prepare": "git config core.hooksPath client/.githooks || true",
+    "postinstall": "pnpm --dir ../server install"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.4",

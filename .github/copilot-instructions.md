@@ -62,14 +62,20 @@ Never call `supabase.auth.getUser()` directly in page components – use `requir
 ## Developer Workflow
 
 ```bash
-pnpm dev        # local dev server
-pnpm build      # production build (TS errors do NOT block)
-pnpm lint       # eslint in client and server
-pnpm typecheck  # tsc in client and server
-pnpm test       # vitest in client and server
+# client/ (installing here installs server/ too)
+pnpm install
+pnpm dev           # local dev server
+pnpm build         # production build (TS errors do NOT block)
+pnpm check         # lint, typecheck, tests and build for the client
+
+# server/
+pnpm check         # lint, typecheck and tests for the server
+pnpm db:migrate    # apply SQL migrations
 ```
 
-**Package manager: pnpm** (see `pnpm-lock.yaml`). Use `pnpm add` not `npm install`.
+**CI minutes are limited (GitHub free plan).** Heavy checks run locally through `pnpm check` and the pre-push hook. GitHub Actions only runs the dependency audit and secret scan. Never add lint, typecheck, tests, builds or installs to the workflow.
+
+**Package manager: pnpm** (`client/` and `server/` each have their own `pnpm-lock.yaml`). Use `pnpm add` not `npm install`.
 
 ## Environment Variables
 Set these in `client/.env.local`. Next.js and the server scripts both read it.
@@ -88,7 +94,8 @@ SQL migrations are in `server/database/` and a simple runner is provided at `ser
 Run locally with a Postgres connection string set in `DATABASE_URL` or `SUPABASE_DB_URL`:
 
 ```bash
-pnpm run db:migrate
+cd server
+pnpm db:migrate
 ```
 
 RLS is enabled on all tables; policies enforce `auth.uid() = user_id`. New tables must follow the same RLS pattern.

@@ -18,7 +18,7 @@ It's people like you that make SkillSync such a great tool for tracking and deve
 
 ## 📜 Code of Conduct
 
-Everyone who takes part in this project is expected to follow our [Code of Conduct](CODE_OF_CONDUCT.md). It explains the behaviour we expect and how to report a problem.
+Everyone who takes part in this project is expected to follow our [Code of Conduct](docs/CODE_OF_CONDUCT.md). It explains the behaviour we expect and how to report a problem.
 
 ---
 
@@ -164,7 +164,10 @@ cd skillsync
 
 ### 2. Install Dependencies
 
+`client/` and `server/` are separate pnpm projects. Client commands run in `client/` and server commands run in `server/`. Installing in `client/` also installs `server/`, and the server links to the client's Next.js and React so the app has one copy of each.
+
 ```bash
+cd client
 pnpm install
 ```
 
@@ -326,7 +329,7 @@ Fullscreen is the default for new and revised SkillsSync pages and major section
 - `client/` is the Next.js frontend. UI goes in `client/components/feature-name/` and pages in `client/app/`.
 - `server/` is the backend. API handlers go in `server/src/api/` with the same folders as the URL, and server code goes in `server/src/lib/`. Add a one-line re-export for each new handler in `client/app/api/`, because Next.js only serves routes from there.
 - SQL migrations go in `server/database/` and ops scripts in `server/scripts/`.
-- Docs go in `docs/`. Only `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `LICENSE` stay at the root.
+- Docs go in `docs/`. The root only holds `.github/`, `client/`, `server/`, `docs/`, `README.md`, `CONTRIBUTING.md`, `LICENSE` and `.gitignore`.
 
 ```
 client/components/
@@ -338,19 +341,28 @@ client/components/
 
 ### Linting
 
-Before committing, run these from the repo root. Each one runs in both `client/` and `server/`.
+Run the checks for each side in its own folder. In `client/` this runs lint, typecheck, tests and the production build.
 
 ```bash
-pnpm lint
+pnpm check
 ```
 
-```bash
-pnpm typecheck
-```
+In `server/` this runs lint, typecheck and tests.
 
 ```bash
-pnpm test
+pnpm check
 ```
+
+<a id="checks"></a>
+### Checks run locally, not on GitHub
+
+We are on the GitHub free plan, so Actions minutes are limited. Heavy work runs on your machine and GitHub only runs light checks.
+
+- **Local.** A pre-push hook runs `pnpm check` in `client/` and then in `server/`. `pnpm install` in `client/` turns the hook on. Push with `git push --no-verify` only when you have just run the checks yourself.
+- **GitHub Actions.** Only the dependency audit and the secret scan run there. Neither needs `pnpm install`, so a run takes well under a minute.
+- **Vercel.** Vercel builds every push, so CI does not build the app again.
+
+Do not add lint, typecheck, tests, builds or `pnpm install` to `.github/workflows`. Add them to `pnpm check` instead.
 
 ---
 

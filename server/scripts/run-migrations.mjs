@@ -2,7 +2,7 @@
 /**
  * Run SQL migrations against Supabase Postgres.
  * Requires DATABASE_URL or SUPABASE_DB_URL (Supabase Dashboard > Project Settings > Database > Connection string URI).
- * Usage: pnpm run db:migrate
+ * Usage (from server/): pnpm db:migrate
  */
 import pg from "pg"
 import dotenv from "dotenv"

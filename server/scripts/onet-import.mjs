@@ -10,7 +10,7 @@
  *   5. Bulk insert Occupation Data, Content Model Reference, Skills
  *
  * Requires: DATABASE_URL or SUPABASE_DB_URL env var (Supabase Postgres connection string).
- * Run:      pnpm onet:import
+ * Run:      pnpm onet:import   (from server/)
  *
  * Re-run any time O*NET ships a new release — bump ONET_VERSION below.
  */
