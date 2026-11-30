@@ -33,8 +33,8 @@ export function CareerBenefits() {
       </div>
 
       <ol className="relative isolate mt-[clamp(1rem,2.5svh,2rem)] grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:gap-4">
-        <span aria-hidden="true" className="pointer-events-none absolute top-0 left-[8%] -z-10 size-[24rem] rounded-full bg-brand-blue/20 blur-3xl" />
-        <span aria-hidden="true" className="pointer-events-none absolute right-[6%] bottom-0 -z-10 size-[20rem] rounded-full bg-brand-blue/15 blur-3xl" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-0 left-[8%] -z-10 size-[min(24rem,80vw)] rounded-full bg-brand-blue/20 blur-3xl" />
+        <span aria-hidden="true" className="pointer-events-none absolute right-[6%] bottom-0 -z-10 size-[min(20rem,80vw)] rounded-full bg-brand-blue/15 blur-3xl" />
         {tips.map(({ icon: Icon, tag, lead, title, detail, action }, index) => (
           <li key={title} className="relative flex flex-col gap-3 rounded-xl border border-brand-blue/15 bg-brand-blue/[0.05] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] backdrop-blur-2xl sm:p-6">
             <span className="inline-flex items-center gap-2 self-start text-sm font-medium">
