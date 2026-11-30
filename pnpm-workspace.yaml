@@ -15,12 +15,23 @@ overrides:
   axios: ^1.16.0
   browserslist: ^4.28.9
   defu: ^6.1.5
+  follow-redirects: ^1.16.3
   h3: ^1.15.6
-  hono: ^4.12.25
+  hono: ^4.13.16
   lodash: ^4.17.24
   nanoid: 3.3.18
   picomatch: ^2.3.2
   postcss: ^8.5.18
-  sharp: ^0.35.0
+  sharp: ^0.35.6
   socket.io-parser: ^4.2.6
+  source-map-js: ^1.2.2
   ws: ^8.21.0
+  zod: ^4.6.7
+
+# shortcut: decode-uri-component 0.5 is ESM only and would break query-string 7, which loads it with require().
+# Both only sit in the lazily loaded WalletConnect connector, which SkillsSync never uses (wagmi injected only).
+# Drop these ignores once @reown/appkit ships without query-string 7.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-qr28-fpjm-wq7f
+    - GHSA-vcc3-ghjq-m6fr
