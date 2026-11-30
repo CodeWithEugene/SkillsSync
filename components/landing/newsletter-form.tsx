@@ -87,9 +87,7 @@ export function NewsletterForm({
     ? "flex-1 min-w-0 rounded-full border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
     : "flex-1 min-w-0 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#007AFF] transition-colors disabled:opacity-60"
 
-  const buttonClass = isAccount
-    ? "inline-flex items-center justify-center rounded-full bg-primary px-4 py-2.5 text-sm font-semibold capitalize text-primary-foreground hover:bg-primary/90 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-60 disabled:pointer-events-none"
-    : "inline-flex items-center justify-center rounded-full bg-[#007AFF] px-4 py-2.5 text-sm font-semibold capitalize text-white hover:bg-[#0070e0] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:opacity-60 disabled:pointer-events-none"
+  const buttonClass = "pill pill-ink px-4 py-2.5 text-sm font-semibold disabled:pointer-events-none disabled:opacity-60"
 
   return (
     <div className={isAccount ? "space-y-2" : "max-w-sm mx-auto lg:mx-0"}>

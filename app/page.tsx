@@ -2,6 +2,9 @@ import { getCurrentUser } from "@/lib/supabase-auth"
 import { redirect } from "next/navigation"
 import { LandingNav } from "@/components/landing/landing-nav"
 import { Hero } from "@/components/landing/hero"
+import { RoadmapPreview } from "@/components/landing/roadmap-preview"
+import { CareerCapabilities } from "@/components/landing/career-capabilities"
+import { CareerBenefits } from "@/components/landing/career-benefits"
 import { ServicesIntro } from "@/components/landing/services-intro"
 import { CaseStudies } from "@/components/landing/case-studies"
 import { Testimonial } from "@/components/landing/testimonial"
@@ -23,7 +26,10 @@ export default async function HomePage() {
     <div className="font-sans min-h-screen flex flex-col bg-background text-foreground">
       <LandingNav />
       <main className="flex-1">
-        <Reveal><Hero /></Reveal>
+        <Hero />
+        <RoadmapPreview />
+        <CareerCapabilities />
+        <CareerBenefits />
         <Reveal><ServicesIntro /></Reveal>
         <Reveal><CaseStudies /></Reveal>
         <Reveal><Testimonial /></Reveal>

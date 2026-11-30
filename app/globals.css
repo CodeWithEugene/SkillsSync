@@ -134,6 +134,8 @@
 }
 
 @theme inline {
+  --color-brand-blue: #0190fe;
+  --color-action-blue: #0072c9; /* Same brand hue, enough contrast for small white labels. */
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
@@ -227,6 +229,7 @@
   [data-slot="sheet-title"],
   [data-slot="dialog-title"],
   [data-slot="alert-dialog-title"],
+  button, [role="button"], input:is([type="button"], [type="submit"], [type="reset"]),
   [data-slot="button"],
   .display-serif,
   .pill {
@@ -326,25 +329,23 @@
   .pill:focus-visible {
     box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--lime);
   }
-  .pill-ink {
-    background: #0190fe;
+  .pill-ink, .pill-lime {
+    background: var(--color-action-blue);
     color: white;
+  }
+  .pill-ink {
+    border: 1px solid transparent;
     padding: 1rem 1.5rem;
   }
-  .pill-ink:hover { background: #017fe0; }
-  .pill-lime {
-    background: var(--lime);
-    color: var(--lime-foreground);
-    padding: 1rem 1.5rem;
-  }
-  .pill-lime:hover { filter: brightness(1.05); }
+  .pill-lime { padding: 1rem 1.5rem; }
+  .pill-ink:hover, .pill-lime:hover { background: #0064b2; }
   .pill-outline {
     background: transparent;
     color: var(--foreground);
     border: 1px solid var(--border);
     padding: 1rem 1.5rem;
   }
-  .pill-outline:hover { background: #0190fe; color: white; border-color: #0190fe; }
+  .pill-outline:hover { background: var(--color-action-blue); color: white; border-color: var(--color-action-blue); }
 
   /* Soft grain wash echoing the Figma "Background Noise" layer */
   .landing-grain {
@@ -363,22 +364,6 @@
   .dark .landing-grain::before {
     background-image:
       radial-gradient(oklch(1 0 0 / 0.02) 1px, transparent 1px);
-  }
-
-  /* Infinite logo marquee — track holds two identical copies; -50% loops seamlessly */
-  @keyframes marquee-x {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-  .animate-marquee {
-    animation: marquee-x 32s linear infinite;
-    will-change: transform;
-  }
-  .marquee-pause:hover .animate-marquee {
-    animation-play-state: paused;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .animate-marquee { animation: none; }
   }
 
   /* Oversized metric block — big serif numeral with a small-caps label */

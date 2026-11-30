@@ -304,6 +304,7 @@ async function extractSkills(documentId: string): Promise<Skill[]> {
 
 ### React Components
 
+- Use Title Case for button labels, including links styled as buttons. Use white text on solid blue buttons in both themes. Use the shared `Button` or the landing page `pill pill-ink` style for primary actions.
 - Use functional components with hooks
 - Keep components small and focused
 - Use TypeScript interfaces for props
@@ -326,6 +327,14 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 - Follow the existing design system
 - Use CSS variables for custom colors
 - Ensure responsive design
+
+#### Fullscreen layout
+
+Fullscreen is the default for new and revised SkillsSync pages and major sections unless the design brief explicitly calls for a contained layout.
+
+1. Use the full available width for the navbar, page shell and section grids. Align their edges with small responsive gutters. Limit the width of individual paragraphs or forms for readability rather than capping the whole section.
+2. On desktop, size each major section to fill the viewport below the sticky navbar. Use the actual navbar height and a minimum height so content can grow. Arrange the heading, primary action and cards to fit together before the next scroll, with deliberate spacing rather than empty bands.
+3. Check the layout at 1366 × 768 and 390 × 844. On desktop, scroll the section into view and check that the navbar clears the heading and the last row is visible. On mobile or with enlarged text, stack content and allow vertical scrolling. Keep every control reachable and avoid clipping or horizontal overflow.
 
 ### File Organization
 

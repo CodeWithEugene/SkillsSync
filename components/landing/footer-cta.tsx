@@ -31,7 +31,7 @@ export function FooterCta() {
           </div>
           <Link href="/auth/register" className="pill pill-lime shrink-0">
             Get Started
-            <span className="inline-flex items-center justify-center size-6 rounded-full bg-lime-foreground text-lime">
+            <span className="inline-flex items-center justify-center size-6 rounded-full bg-white text-action-blue">
               <ArrowUpRight className="size-4" />
             </span>
           </Link>

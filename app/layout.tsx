@@ -151,7 +151,7 @@ export default function RootLayout({
                 "!rounded-md !border !border-border !bg-card !text-card-foreground !shadow-lg !font-sans",
               title: "!font-medium !text-sm capitalize",
               description: "!text-muted-foreground !text-xs",
-              actionButton: "!bg-primary !text-primary-foreground !rounded-sm !text-xs capitalize",
+              actionButton: "!bg-action-blue !text-white !rounded-sm !text-xs capitalize",
               success: "!border-success/40",
               error: "!border-destructive/40",
               cancelButton: "!bg-muted !text-muted-foreground !rounded-sm !text-xs capitalize",

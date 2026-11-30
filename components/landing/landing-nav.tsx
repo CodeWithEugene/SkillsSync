@@ -88,7 +88,7 @@ function Dropdown({ item }: { item: NavItem }) {
             : "opacity-0 -translate-y-1 pointer-events-none",
         )}
       >
-        <div className="rounded-2xl border border-border bg-card shadow-xl p-2">
+        <div className="rounded-2xl border border-border bg-card text-card-foreground shadow-xl p-2">
           {item.children?.map((c) => (
             <Link
               key={c.label}
@@ -111,10 +111,18 @@ function Dropdown({ item }: { item: NavItem }) {
 
 export function LandingNav() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   return (
-    <header className="sticky top-0 z-50 bg-background">
-      <nav className="landing-shell h-16 sm:h-[76px] flex items-center justify-between gap-6">
+    <header className={cn("sticky top-0 z-50 -mb-16 text-foreground transition-colors motion-reduce:transition-none sm:-mb-[76px]", scrolled ? "bg-background/95" : "bg-transparent")}>
+      <nav className="flex h-16 w-full items-center justify-between gap-6 px-[clamp(0.75rem,1.8vw,2.25rem)] sm:h-[76px]">
         {/* Left: logo + nav */}
         <div className="flex items-center gap-10 xl:gap-14 min-w-0">
           <Link href="/" className="flex items-center shrink-0" title="SkillsSync — Home">
@@ -150,13 +158,13 @@ export function LandingNav() {
           <ThemeToggle />
           <Link
             href="/auth/register"
-            className="hidden sm:inline-flex items-center rounded-full border border-[#007AFF] bg-[#007AFF] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0070e0] hover:border-[#0070e0] transition-colors"
+            className="pill pill-ink hidden px-5 py-2.5 text-sm leading-5 font-bold sm:inline-flex"
           >
             Get Started
           </Link>
           <Link
             href="/auth/login"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#0190fe] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#017fe0] transition-colors"
+            className="pill pill-ink hidden gap-1.5 px-5 py-2.5 text-sm leading-5 font-bold sm:inline-flex"
           >
             Login
             <ArrowUpRight className="size-5" />
@@ -165,7 +173,7 @@ export function LandingNav() {
             type="button"
             aria-label="Toggle Menu"
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden inline-flex items-center justify-center size-10 rounded-full border border-border text-foreground"
+            className="lg:hidden inline-flex items-center justify-center size-10 rounded-full border border-foreground/40 text-foreground"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -186,7 +194,7 @@ export function LandingNav() {
       {/* Drawer */}
       <div
         className={cn(
-          "lg:hidden fixed inset-y-0 left-0 z-[70] w-[82%] max-w-xs bg-background shadow-2xl flex flex-col transition-transform duration-300 ease-out",
+          "lg:hidden fixed inset-y-0 left-0 z-[70] w-[82%] max-w-xs bg-background text-foreground shadow-2xl flex flex-col transition-transform duration-300 ease-out",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -230,7 +238,7 @@ export function LandingNav() {
             <Link
               href="/auth/register"
               onClick={() => setOpen(false)}
-              className="text-center rounded-full border border-foreground/90 px-5 py-3 text-sm font-bold"
+              className="pill pill-ink px-5 py-3 text-sm font-bold"
             >
               Get Started
             </Link>

@@ -45,6 +45,7 @@ Document lifecycle: upload → Supabase Storage (`coursework` bucket) → `docum
 `typescript.ignoreBuildErrors: true` in `next.config.mjs` – builds succeed even with type errors. Fix type issues but don't rely on CI catching them.
 
 ### UI Components
+- For page, navbar and section layout changes, follow the [project fullscreen layout rule](../CONTRIBUTING.md#fullscreen-layout).
 - Primitives live in `components/ui/` (shadcn/ui pattern over Radix UI).
 - Forms use **react-hook-form** + **zod** (`lib/validations.ts`). Password validation is shared between Zod schemas and a standalone `lib/password-validation.ts` used server-side in API routes.
 - Icons: **lucide-react** only.
