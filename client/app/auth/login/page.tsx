@@ -115,12 +115,12 @@ export default function LoginPage() {
     <AuthSplitLayout
       headline={
         <>
-          Coursework, Measured Against The Job.
+          Your Next Role, One Skill at a Time.
         </>
       }
-      quote="I had three years of assignments and no idea how to put them on a CV. SkillSync showed me I was already 80% of the way to a data analyst role — and exactly which two skills to learn next."
-      quoteName="Aisha Mwangi"
-      quoteRole="BSc Statistics graduate, Nairobi"
+      quote="A statistics graduate adds their degree and two class projects. Their gap report shows employers ask most for SQL and Power BI, so they start with SQL and build a dashboard to show in interviews."
+      quoteName="Statistics graduate"
+      quoteRole="Example journey, aiming for a data analyst role"
       quoteImage="/images/avatars/student-1.jpeg"
     >
       <div className="mb-8 space-y-2">
@@ -128,7 +128,7 @@ export default function LoginPage() {
           Welcome Back
         </h1>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Sign in to pick up your skill map, documents, and career gap analysis.
+          Sign in to pick up your skills profile, gap report and roadmap.
         </p>
       </div>
 

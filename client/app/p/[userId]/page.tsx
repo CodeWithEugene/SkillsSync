@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import { Code2, Heart, Repeat2 } from "lucide-react"
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 
 interface PageProps {
   params: Promise<{ userId: string }>
@@ -12,28 +13,13 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { userId } = await params
   const profile = await getPublicUserProfile(userId)
-  if (!profile) return { title: "Profile Not Found | SkillsSync" }
-  const title = `${profile.careerGoal ?? "Verified Skills Profile"} | SkillsSync`
-  const description = `View verified skills, coursework evidence, and O*NET career readiness for ${profile.careerGoal ?? "student"} with ${profile.skills.length} demonstrated skills on SkillsSync.`
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/p/${userId}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `/p/${userId}`,
-      siteName: "SkillsSync",
-      type: "profile",
-    },
-    twitter: {
-      card: "summary",
-      title,
-      description,
-    },
-  }
+  if (!profile) return { title: "Profile Not Found", robots: { index: false } }
+  const goal = profile.careerGoal ?? "their next role"
+  return pageMetadata({
+    title: `Skills Profile for ${goal}`,
+    description: `A SkillsSync skills profile working toward ${goal}, showing ${profile.skills.length} skills and the path to the role.`,
+    path: `/p/${userId}`,
+  })
 }
 
 const TYPE_CONFIG = {

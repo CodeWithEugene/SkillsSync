@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { ArrowUpRight, Home } from "lucide-react"
 import type { Metadata } from "next"
 
-export const metadata: Metadata = { title: "Page not found" }
+export const metadata: Metadata = { title: "Page Not Found", robots: { index: false } }
 
 /**
  * Rendered — with a real HTTP 404 status — whenever a URL doesn't match a route,

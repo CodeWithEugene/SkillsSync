@@ -1,11 +1,11 @@
 {
-  "name": "SkillsSync — AI Skill Tracking",
+  "name": "SkillsSync Global",
   "short_name": "SkillsSync",
-  "description": "SkillsSync (SkillSync) turns coursework into verifiable industry skills benchmarked against O*NET.",
+  "description": "Find the right skills for your next role. See what employers ask for, which skill to learn first, where to learn it and how to show you can do it.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
-  "theme_color": "#3b82f6",
+  "theme_color": "#0190fe",
   "icons": [
     {
       "src": "/favicon.svg",
@@ -17,5 +17,9 @@
       "sizes": "any",
       "type": "image/svg+xml"
     }
+  ],
+  "categories": [
+    "education",
+    "productivity"
   ]
 }

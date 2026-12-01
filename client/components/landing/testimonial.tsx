@@ -40,7 +40,7 @@ export function Testimonial() {
   }, [i])
 
   return (
-    <section>
+    <section id="testimonials" className="scroll-mt-16">
       <div className="landing-shell py-10 sm:py-14">
         <div className="text-center">
           <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase">Testimonials</p>

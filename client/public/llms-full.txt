@@ -1,54 +1,53 @@
-# SkillsSync (SkillSync) — Complete System & Architecture Documentation
+# SkillsSync Global, full description
 
-## Identity & Canonical Information
-- **Official Name**: SkillsSync
-- **Alternative Spellings & Aliases**: SkillSync, Skills Sync, Skill Sync, SkillsSync AI
-- **Official URL**: https://www.skillssync.xyz
-- **Repository**: https://github.com/CodeWithEugene/SkillsSync
-- **Category**: Education, AI Career Readiness, Skill Tracking, EdTech
-- **Founder**: Eugene (CodeWithEugene) - https://codewitheugene.top/
-- **Academic Origin**: Jomo Kenyatta University of Agriculture and Technology (JKUAT), Juja, Kenya
+## Identity
 
-## Mission Statement
-SkillsSync bridges the persistent gap between university academia and industry employment requirements. By automatically analyzing coursework and student artifacts, SkillsSync translates years of college assignments into an industry-recognized, evidence-backed skill inventory benchmarked against verified labor market requirements.
+- Name SkillsSync Global, also written SkillsSync or SkillSync
+- Website https://www.skillssync.xyz
+- Category Career guidance, skills planning, education technology
+- Origin Started at Jomo Kenyatta University of Agriculture and Technology (JKUAT), Juja, Kenya
+- Founder Eugene (CodeWithEugene), https://codewitheugene.top/
+- Source code https://github.com/CodeWithEugene/SkillsSync (open source)
 
-## How SkillsSync Works
+## Positioning
 
-### 1. Ingestion & Coursework Upload
-Students and graduates upload lecture notes, assignments, research projects, lab reports, or academic transcripts. Supported file formats:
-- Plain Text (.txt)
-- Microsoft Word Documents (.doc, .docx)
+Tell us the role you want and what you already know. We show you what employers are asking for, which skill to work on first, where to learn it and a practical way to show you can do it.
 
-### 2. AI Skill Extraction with Direct Evidence
-Using Google Gemini AI, SkillsSync processes uploaded documents and identifies:
-- Technical Skills (e.g., Python, SQL, circuit design, agronomy, molecular modeling)
-- Soft Skills (e.g., technical writing, communication, collaboration)
-- Transferable Skills (e.g., problem solving, project management, data synthesis)
-Every identified skill is linked to a direct quote from the student's submission to guarantee authenticity.
+## The problem
 
-### 3. O*NET Career Benchmarking
-Skills are matched against the Occupational Information Network (O*NET) taxonomy developed by the U.S. Department of Labor:
-- 230+ detailed career paths
-- Real-time comparison between student skills and industry requirements
-- Calculation of Career Readiness Score (0–100 scale)
-- Identification of "Skills Acquired" vs. "Skill Gaps"
+People are not short of courses. YouTube, bootcamps and online platforms already teach almost every skill. What people lack is a trustworthy answer to one question. Which skills do I actually need for the job I want, here and now? Even at internship level, employers look for specific skills, and most people do not know which ones are in demand in the field they want to join.
 
-### 4. Career Roadmap & Next Steps
-Based on identified gaps, SkillsSync generates actionable next steps:
-- Key skills to prioritize before graduation or interviews
-- Specific learning recommendations
-- Course alignment recommendations
+## Who it is for
 
-### 5. Evidence-Backed Sharing & Blockchain Attestation
-- **Public Profile**: A shareable web profile (`https://www.skillssync.xyz/p/[userId]`) highlighting acquired skills and readiness score with privacy controls.
-- **Base Blockchain Verification**: Optional cryptographic fingerprinting of skill attestations onto the Base (Ethereum L2) blockchain for permanent, tamper-resistant proof of competencies.
+- Students and recent graduates choosing their first internship or job
+- Working professionals who want to stay competitive in the job they have
+- People moving into a new job or industry
 
-## Security & Data Privacy
-- Coursework documents are held in secure private storage and never shared publicly without user consent.
-- Retention rules allow users to delete their documents and data at any time.
-- No third-party data selling or tracking cookies.
+The first focus is early career people in Kenya and East Africa aiming at software engineering, data and analytics, product and UX design, digital marketing, and finance and accounting.
 
-## Contact & Links
-- Support & Inquiries: hello@skillssync.xyz
-- GitHub: https://github.com/CodeWithEugene/SkillsSync
-- Website: https://www.skillssync.xyz
+## How it works
+
+1. **Tell us where you are going.** Pick a target role and add what you already know. A degree, courses, certificates, work experience or a CV all count. Uploading class notes is optional, not required.
+2. **Skill profile.** Your inputs are turned into skills from one shared skills list.
+3. **Gap report.** For the target role, SkillsSync shows the skills you have, the skills you are missing and how much each matters, with the job post evidence behind each claim.
+4. **Roadmap.** Missing skills come in the order that pays off fastest. Each step has three parts. Learn, with one or two vetted resources, free options first. Do, a practical task close to real work. Show, a work sample for your profile and interviews.
+5. **Walk the journey.** One clear next action at a time, reminders by email, WhatsApp or SMS, and progress tracking.
+
+## How recommendations are made
+
+Matching is deterministic and explainable. SkillsSync scores the gap between your skills and the skills a role demands, weighted by how much each skill matters, so the same inputs always give the same result. AI is used to extract skills and to explain results in plain language, not to decide the ranking.
+
+## Career paths
+
+The public career paths page (https://www.skillssync.xyz/paths) lists roles in demand across technology, data and AI, healthcare, finance, energy and climate, marketing and media, design, engineering and agriculture, with a summary, why the role is in demand and its top skills.
+
+## Privacy
+
+Your profile is yours. SkillsSync uses what you share only to build your skill profile and roadmap, and you can edit or delete it at any time. There are no advertising or tracking cookies. Full details are at https://www.skillssync.xyz/privacy.
+
+## Contact
+
+- Email hello@skillssync.xyz
+- Contact page https://www.skillssync.xyz/contact
+- LinkedIn https://www.linkedin.com/company/skillssyncxyz/
+- X https://x.com/skillssyncedu

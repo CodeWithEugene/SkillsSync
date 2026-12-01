@@ -80,8 +80,8 @@ export function CaseStudies() {
           </p>
         </div>
 
-        {/* Horizontal row: skill meter + career cards (bleeds to the right) */}
-        <div className="mt-10 sm:mt-12 landing-bleed-end">
+        {/* Horizontal row: skill meter + career cards (bleeds to both screen edges) */}
+        <div className="mt-10 sm:mt-12 landing-bleed-end -ml-[var(--landing-gutter)]">
           <div
             ref={trackRef}
             className="flex gap-5 sm:gap-6 overflow-x-auto pb-2 pr-[var(--landing-gutter)] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"

@@ -94,9 +94,9 @@ export default function RegisterPage() {
           A Profile Employers Can Actually Read.
         </>
       }
-      quote="It stopped me guessing. Instead of an opinion, I got my own work measured against what the job actually requires. The evidence it quoted from my projects is what I took into the interview room."
-      quoteName="Brian Kiptoo"
-      quoteRole="Computer Science finalist, JKUAT"
+      quote="After five years answering customer questions, a customer service lead already writes well and knows the audience. Their roadmap starts with campaign planning, one free course, then a three post plan to show employers."
+      quoteName="Customer service lead"
+      quoteRole="Example journey, moving into digital marketing"
       quoteImage="/images/avatars/student-2.jpeg"
     >
       <div className="mb-8 space-y-2">

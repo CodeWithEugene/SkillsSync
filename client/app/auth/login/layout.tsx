@@ -1,14 +1,13 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Sign In",
   description:
-    "Sign in to your SkillsSync account to track demonstrated skills, measure career readiness, and benchmark against O*NET career paths.",
-  alternates: {
-    canonical: "/auth/login",
-  },
-}
+    "Sign in to SkillsSync to pick up your skills profile, gap report and roadmap for the role you want.",
+  path: "/auth/login",
+})
 
 export default function LoginLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>

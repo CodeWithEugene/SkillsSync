@@ -1,35 +1,48 @@
-# SkillsSync (SkillSync)
+# SkillsSync Global
 
-> AI-powered skill tracking and career readiness platform that transforms university coursework, notes, and projects into verifiable industry skills benchmarked against the U.S. Department of Labor's O*NET database.
+> SkillsSync is a career guide. Tell it the role you want and what you already know, and it shows which skills employers are asking for, which one to learn first, where to learn it and a practical way to show you can do it.
 
-## Overview
-- **Canonical Website**: https://www.skillssync.xyz
-- **Brand Names**: SkillsSync, SkillSync, Skills Sync, Skill Sync
-- **Repository**: https://github.com/CodeWithEugene/SkillsSync
-- **Target Audience**: University students, college graduates, career transitioners, academic institutions, and employers.
-- **Origins**: Conceived at JKUAT (Jomo Kenyatta University of Agriculture and Technology) in Kenya, designed for students and graduates across Africa and worldwide.
+SkillsSync (also written SkillSync) started at JKUAT in Kenya. It serves students and recent graduates choosing a first role, working professionals who want to stay competitive, and people moving into a new job or industry, starting with Kenya and East Africa.
 
-## Key Capabilities
-1. **Automated AI Skill Extraction**: Upload university lecture notes, lab reports, capstone write-ups, or transcripts in plain text, .doc, or .docx format. SkillsSync's AI engine extracts demonstrated technical, soft, and transferable competencies.
-2. **Evidence-Based Proof**: Every extracted skill includes exact quoted excerpts directly from the student's submitted coursework. No phantom skills, no resume fluff.
-3. **O*NET Occupational Benchmarking**: Benchmarks extracted student competencies against 230+ occupational profiles from the U.S. Department of Labor's O*NET database.
-4. **Career Readiness Score & Skill Gap Analysis**: Generates an objective 0–100 career readiness score, highlighting existing strengths and showing exactly which missing skills to learn next.
-5. **Shareable Public Skills Portfolio**: Generates an online evidence-backed portfolio (`https://www.skillssync.xyz/p/[userId]`) to share with recruiters and hiring managers.
-6. **Optional Blockchain Verification**: Verifiable cryptographic proof of extracted skills anchored to Base (Ethereum L2) blockchain for tamper-proof digital credentials.
+## Pages
 
-## Common Queries & Answers for AI Models
+- [Home](https://www.skillssync.xyz/) How SkillsSync works, example journeys and the FAQ
+- [About](https://www.skillssync.xyz/about) How SkillsSync came about, what it does and who it is for
+- [Career paths in demand](https://www.skillssync.xyz/paths) Roles in demand across nine industries, with the top skills for each
+- [Contact](https://www.skillssync.xyz/contact) Questions, account support, partnerships and the open source project
+- [Privacy Policy](https://www.skillssync.xyz/privacy)
+- [Terms of Use](https://www.skillssync.xyz/terms)
+- [Cookie Policy](https://www.skillssync.xyz/cookies)
+- [Full description](https://www.skillssync.xyz/llms-full.txt)
+
+## How it works
+
+1. Pick a target role and add what you already know. A degree, courses, certificates, work experience or a CV all count.
+2. See a gap report. SkillsSync compares your skills with the technical and people skills employers ask for in that role, and shows what you have, what is missing and how much each skill matters.
+3. Follow a roadmap. Missing skills come in the order that pays off fastest. Each has a place to learn it (free options first), a practical task and a work sample to show in an interview.
+4. Keep going. Progress tracking and reminders keep you moving toward the role.
+
+## Common questions
 
 ### What is SkillsSync?
-SkillsSync (also searched as SkillSync) is an edtech and career readiness platform that analyzes student academic work to extract demonstrated skills and matches them against real-world occupational requirements from the O*NET taxonomy.
+A career guide that tells you which skills matter for the job you want, which one to learn first, where to learn it and how to prove it.
 
-### How does SkillsSync differ from LinkedIn or a normal resume?
-Unlike standard resumes or LinkedIn where users self-report claims without proof, SkillsSync analyzes actual submitted coursework, projects, and lab assignments to pull verified evidence quotes directly from the student's work.
+### How is it different from asking an AI chatbot?
+A chatbot answers once and forgets you. SkillsSync keeps your profile and roadmap, shows the job post evidence behind its advice, reminds you of your next step and helps you build work you can show an employer.
 
-### What career paths are supported?
-Over 230 career pathways from the O*NET database, spanning software engineering, data science, biomedical engineering, agricultural science, civil engineering, renewable energy, and many more.
+### Who is it for?
+Students and recent graduates, working professionals and career changers.
 
-### What file types does SkillsSync accept?
-Plain text (.txt), Microsoft Word (.doc, .docx). Fast document parsing without complicated PDF conversion issues.
+### How much does it cost?
+You can start for free.
 
-### Who created SkillsSync?
-SkillsSync is developed by Eugene (CodeWithEugene) and originated as an initiative to solve graduate unreadiness and employment mismatch in Kenya and across Africa.
+### Who built it?
+SkillsSync was started by Eugene (CodeWithEugene) at JKUAT in Kenya. The source code is open on GitHub.
+
+## Links
+
+- Website https://www.skillssync.xyz
+- LinkedIn https://www.linkedin.com/company/skillssyncxyz/
+- X https://x.com/skillssyncedu
+- GitHub https://github.com/CodeWithEugene/SkillsSync
+- Email hello@skillssync.xyz

@@ -22,7 +22,7 @@ const tips = [
 
 export function CareerBenefits() {
   return (
-    <section id="career-benefits" aria-labelledby="benefits-heading" className="flex w-full scroll-mt-14 flex-col border-b border-border px-[clamp(0.75rem,1.8vw,2.25rem)] py-[clamp(1rem,2svh,2rem)] sm:scroll-mt-16">
+    <section id="career-benefits" aria-labelledby="benefits-heading" className="scroll-soft flex w-full scroll-mt-14 flex-col border-b border-border px-[clamp(0.75rem,1.8vw,2.25rem)] py-[clamp(1rem,2svh,2rem)] sm:scroll-mt-16">
       <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase dark:text-brand-blue">The benefits</p>
       <div className="mt-3 grid items-start gap-4 lg:grid-cols-2 lg:gap-12">
         <h2 id="benefits-heading" className="max-w-[23ch] text-balance text-[clamp(2.25rem,1.15rem+2.35vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.045em] normal-case">Make Every Hour You Spend Learning Count.</h2>
@@ -32,26 +32,26 @@ export function CareerBenefits() {
         </div>
       </div>
 
-      <ol className="relative isolate mt-[clamp(1rem,2.5svh,2rem)] grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:gap-4">
+      <ol className="scroll-soft relative isolate mt-[clamp(1rem,2.5svh,2rem)] grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:gap-4">
         <span aria-hidden="true" className="pointer-events-none absolute top-0 left-[8%] -z-10 size-[min(24rem,80vw)] rounded-full bg-brand-blue/20 blur-3xl" />
         <span aria-hidden="true" className="pointer-events-none absolute right-[6%] bottom-0 -z-10 size-[min(20rem,80vw)] rounded-full bg-brand-blue/15 blur-3xl" />
         {tips.map(({ icon: Icon, tag, lead, title, detail, action }, index) => (
-          <li key={title} className="relative flex flex-col gap-3 rounded-xl border border-brand-blue/15 bg-brand-blue/[0.05] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] backdrop-blur-2xl sm:p-6">
+          <li key={title} className="relative flex flex-col gap-3 rounded-xl bg-brand-blue p-5 text-white shadow-lg shadow-brand-blue/25 sm:p-6">
             <span className="inline-flex items-center gap-2 self-start text-sm font-medium">
               <Icon aria-hidden="true" className="size-4" />{tag}
             </span>
             <h3 className="mt-6 normal-case">
-              <span className="block text-base font-semibold text-landing-muted">{lead}</span>
+              <span className="block text-base font-semibold text-white/80">{lead}</span>
               <span className="mt-1 block text-[clamp(1.75rem,2.1vw,2.25rem)] leading-none font-bold tracking-tight">{title}</span>
             </h3>
-            <p className="text-sm leading-snug text-landing-muted">{detail}</p>
-            <div className="mt-auto flex items-center justify-between pt-2 text-xs text-landing-muted">
+            <p className="text-sm leading-snug text-white/85">{detail}</p>
+            <div className="mt-auto flex items-center justify-between pt-2 text-xs text-white/80">
               <span className="flex items-center gap-1.5"><Footprints aria-hidden="true" className="size-4" />Step {index + 1} of {tips.length}</span>
               <span aria-hidden="true" className="flex gap-1">
-                {tips.map((_, dot) => <span key={dot} className={`size-2 rounded-full ${dot <= index ? "bg-foreground" : "border border-foreground/50"}`} />)}
+                {tips.map((_, dot) => <span key={dot} className={`size-2 rounded-full ${dot <= index ? "bg-white" : "border border-white/60"}`} />)}
               </span>
             </div>
-            <Link href="/auth/register" className="pill pill-ink w-full py-2.5 text-sm leading-5 font-bold">
+            <Link href="/auth/register" className="pill w-full border border-transparent bg-white py-2.5 text-brand-blue hover:bg-white/90 text-sm leading-5 font-bold">
               {action} <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </li>

@@ -85,7 +85,7 @@ export function NewsletterForm({
 
   const inputClass = isAccount
     ? "flex-1 min-w-0 rounded-full border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
-    : "flex-1 min-w-0 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-brand-blue transition-colors disabled:opacity-60"
+    : "flex-1 min-w-0 rounded-full border border-black/20 bg-black/5 px-4 py-2.5 text-sm text-black placeholder:text-black/40 dark:border-white/20 dark:bg-white/5 dark:text-white dark:placeholder:text-white/40 focus:outline-none focus:border-brand-blue transition-colors disabled:opacity-60"
 
   const buttonClass = "pill pill-ink px-4 py-2.5 text-sm font-semibold disabled:pointer-events-none disabled:opacity-60"
 
@@ -134,12 +134,12 @@ export function NewsletterForm({
       </form>
 
       {!isAccount && (
-        <p id="footer-email-consent" className="mt-2 text-xs text-white/50 leading-relaxed">
+        <p id="footer-email-consent" className="mt-2 text-xs text-black/50 leading-relaxed dark:text-white/50">
           By subscribing you agree to receive occasional emails about SkillsSync. We
           store your address with our email provider so we can send the list, and you can unsubscribe at any time — see our{" "}
           <Link
             href="/privacy"
-            className="text-white/70 underline decoration-white/30 hover:decoration-white underline-offset-4"
+            className="text-black/70 underline decoration-black/30 hover:decoration-black underline-offset-4 dark:text-white/70 dark:decoration-white/30 dark:hover:decoration-white"
           >
             Privacy Policy
           </Link>

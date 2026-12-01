@@ -1,133 +1,136 @@
-import type React from "react"
 import { FAQS } from "@/components/landing/faq-data"
+import { CAREER_PATHS } from "@/components/paths/career-paths"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL, TAGLINE } from "@/lib/seo"
 
-const BASE_URL = "https://www.skillssync.xyz"
-const REPO_URL = "https://github.com/CodeWithEugene/SkillsSync"
+function Script({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+}
 
+const ORG_ID = `${SITE_URL}/#organization`
+
+/** Site wide entities. Rendered once in the root layout. */
 export function JsonLd() {
-  const organizationSchema = {
+  const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": `${BASE_URL}/#organization`,
-    name: "SkillsSync",
-    alternateName: [
-      "SkillSync",
-      "Skills Sync",
-      "Skill Sync",
-      "SkillsSync AI",
-      "SkillsSync Global",
-      "SkillsSync Africa",
-    ],
-    url: BASE_URL,
-    logo: {
-      "@type": "ImageObject",
-      "@id": `${BASE_URL}/#logo`,
-      url: `${BASE_URL}/logo.png`,
-      caption: "SkillsSync — AI Skill Tracking & Career Readiness",
-      width: 595,
-      height: 118,
-    },
-    image: `${BASE_URL}/og-image.png`,
+    "@id": ORG_ID,
+    name: SITE_NAME,
+    alternateName: ["SkillsSync", "SkillSync", "Skills Sync"],
+    url: SITE_URL,
+    logo: { "@type": "ImageObject", "@id": `${SITE_URL}/#logo`, url: `${SITE_URL}/logo.png`, width: 595, height: 118 },
+    image: `${SITE_URL}/opengraph-image`,
     description:
-      "SkillsSync (also known as SkillSync) is an AI-powered skill tracking and career readiness platform that extracts demonstrated skills from coursework, notes, and university projects, benchmarking them against the U.S. Department of Labor O*NET occupational database.",
-    foundingLocation: {
-      "@type": "Place",
-      name: "Juja, Kenya (JKUAT)",
-    },
-    founder: {
-      "@type": "Person",
-      name: "Eugene",
-      url: "https://codewitheugene.top/",
-    },
-    sameAs: [
-      REPO_URL,
-      "https://codewitheugene.top/",
-    ],
+      "SkillsSync Global is a career guide. People tell it the role they want and what they already know, and it shows which skills employers ask for, which one to learn first, where to learn it and a practical way to prove it.",
+    slogan: TAGLINE,
+    foundingLocation: { "@type": "Place", name: "Juja, Kenya (JKUAT)" },
+    founder: { "@type": "Person", name: "Eugene", url: "https://codewitheugene.top/" },
+    areaServed: ["Kenya", "Africa"],
+    sameAs: [SOCIAL.linkedin, SOCIAL.x, SOCIAL.github],
     contactPoint: {
       "@type": "ContactPoint",
       email: "hello@skillssync.xyz",
+      url: `${SITE_URL}/contact`,
       contactType: "customer support",
-      availableLanguage: ["English", "Swahili"],
+      availableLanguage: ["English"],
     },
   }
 
-  const websiteSchema = {
+  const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${BASE_URL}/#website`,
-    url: BASE_URL,
-    name: "SkillsSync",
-    alternateName: ["SkillSync", "Skills Sync", "Skill Sync"],
-    description:
-      "Turn university coursework into verifiable career evidence. Benchmark skills against 230+ O*NET career paths.",
-    publisher: {
-      "@id": `${BASE_URL}/#organization`,
-    },
-    inLanguage: "en-US",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: SITE_NAME,
+    alternateName: ["SkillsSync", "SkillSync"],
+    description: SITE_DESCRIPTION,
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en",
   }
 
-  const softwareAppSchema = {
+  const app = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "@id": `${BASE_URL}/#webapp`,
+    "@id": `${SITE_URL}/#webapp`,
     name: "SkillsSync",
-    alternateName: ["SkillSync", "Skills Sync"],
     applicationCategory: "EducationalApplication",
-    operatingSystem: "All modern web browsers",
-    browserRequirements: "Requires JavaScript. Requires HTML5.",
-    url: BASE_URL,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      category: "Free tier available",
-    },
-    description:
-      "AI-powered skill tracking platform that analyzes student notes, assignments, and transcripts to extract demonstrated technical, soft, and transferable skills, benchmarking them against O*NET occupational requirements.",
+    operatingSystem: "Any modern web browser",
+    url: SITE_URL,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "KES", category: "Free" },
+    description: SITE_DESCRIPTION,
+    audience: { "@type": "Audience", audienceType: "Students, recent graduates, working professionals and career changers" },
     featureList: [
-      "AI Coursework Skill Extraction from text, doc, and docx documents",
-      "O*NET Career Benchmarking across 230+ occupational profiles",
-      "Evidence-backed skill quotes directly from student work",
-      "Real-time career readiness scoring and skill gap analysis",
-      "Personalized learning roadmaps and course recommendations",
-      "Shareable public skills portfolio with verified evidence",
-      "Optional on-chain cryptographic skill verification on Base blockchain",
+      "Pick a target role and add what you already know, such as a degree, courses, work experience or a CV",
+      "Gap report comparing your skills with the skills employers ask for in that role",
+      "Ranked list of which skill to learn first",
+      "Roadmap with a place to learn each skill, a practical task and a work sample to show employers",
+      "Progress tracking and reminders",
+      "Shareable skills profile",
     ],
-    screenshot: `${BASE_URL}/og-image.png`,
-    author: {
-      "@id": `${BASE_URL}/#organization`,
-    },
-  }
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": `${BASE_URL}/#faq`,
-    mainEntity: FAQS.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
+    screenshot: `${SITE_URL}/opengraph-image`,
+    author: { "@id": ORG_ID },
   }
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <Script data={organization} />
+      <Script data={website} />
+      <Script data={app} />
     </>
+  )
+}
+
+/** FAQ answers, only on the home page where the FAQ is visible. */
+export function FaqJsonLd() {
+  return (
+    <Script
+      data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: FAQS.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      }}
+    />
+  )
+}
+
+/** The career paths list, for search and answer engines. */
+export function CareerPathsJsonLd() {
+  return (
+    <Script
+      data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Career paths in demand",
+        url: `${SITE_URL}/paths`,
+        numberOfItems: CAREER_PATHS.length,
+        itemListElement: CAREER_PATHS.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Occupation",
+            name: p.title,
+            occupationalCategory: p.industry,
+            description: `${p.summary} ${p.whyNow}`,
+            skills: p.skills.join(", "),
+          },
+        })),
+      }}
+    />
+  )
+}
+
+/** Breadcrumb trail for an inner page. */
+export function BreadcrumbJsonLd({ name, path }: { name: string; path: string }) {
+  return (
+    <Script
+      data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${path}` },
+        ],
+      }}
+    />
   )
 }

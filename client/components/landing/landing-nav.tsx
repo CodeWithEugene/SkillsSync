@@ -3,35 +3,28 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react"
+import { ArrowUpRight, ChevronDown, Github, Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { cn } from "@/lib/utils"
+import { ABOUT_SECTIONS, HOME_SECTIONS, LEGAL_LINKS, REPO_URL } from "@/components/landing/site-links"
+import { INDUSTRIES } from "@/components/paths/career-paths"
 
 type NavChild = { label: string; href: string; desc?: string }
 type NavItem = { label: string; href?: string; children?: NavChild[] }
 
 const NAV: NavItem[] = [
+  { label: "Home", href: "/", children: HOME_SECTIONS },
+  { label: "About", href: "/about", children: ABOUT_SECTIONS },
   {
-    label: "Product",
+    label: "Paths",
+    href: "/paths",
     children: [
-      { label: "How It Works", href: "#roadmap-preview", desc: "Upload, extract, benchmark" },
-      { label: "Outcomes", href: "#outcomes", desc: "Real coursework → careers" },
+      { label: "All Career Paths", href: "/paths", desc: "Roles in demand right now" },
+      ...INDUSTRIES.map((industry) => ({ label: industry, href: `/paths?industry=${encodeURIComponent(industry)}` })),
     ],
   },
-  {
-    label: "Use Cases",
-    children: [
-      { label: "For Students", href: "/auth/register", desc: "Prove what you've learned" },
-      { label: "For Institutions", href: "#outcomes", desc: "Objective skill mapping" },
-    ],
-  },
-  {
-    label: "Resources",
-    children: [
-      { label: "FAQ", href: "#faq", desc: "Common questions" },
-    ],
-  },
-  { label: "Contact", href: "mailto:hello@skillssync.xyz" },
+  { label: "Legal", href: "/privacy", children: LEGAL_LINKS },
+  { label: "Contact", href: "/contact" },
 ]
 
 function Dropdown({ item }: { item: NavItem }) {
@@ -64,18 +57,22 @@ function Dropdown({ item }: { item: NavItem }) {
 
   return (
     <div ref={ref} className="relative" onMouseEnter={enter} onMouseLeave={leave}>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="menu"
-        onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 text-sm font-semibold text-foreground/90 hover:text-foreground transition-colors"
-      >
-        {item.label}
-        <ChevronDown
-          className={cn("size-4 transition-transform", open && "rotate-180")}
-        />
-      </button>
+      {/* The label goes to the section's main page, the chevron opens the menu */}
+      <div className="flex items-center gap-1 text-sm font-semibold text-foreground/90">
+        <Link href={item.href ?? "#"} onClick={() => setOpen(false)} className="transition-colors hover:text-foreground">
+          {item.label}
+        </Link>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-haspopup="menu"
+          aria-label={`Show ${item.label} menu`}
+          onClick={() => setOpen((v) => !v)}
+          className="-m-1 rounded-full p-1 transition-colors hover:text-foreground"
+        >
+          <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform", open && "rotate-180")} />
+        </button>
+      </div>
 
       <div
         role="menu"
@@ -145,6 +142,16 @@ export function LandingNav() {
 
         {/* Right: CTAs */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SkillsSync on GitHub (opens in a new tab)"
+            title="SkillsSync on GitHub"
+            className="inline-flex size-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:outline-none"
+          >
+            <Github aria-hidden="true" className="size-4" />
+          </a>
           <ThemeToggle />
           <Link
             href="/auth/register"
@@ -209,21 +216,28 @@ export function LandingNav() {
         </div>
 
         <ul className="px-4 py-4 flex flex-col gap-1 overflow-y-auto">
-          {NAV.flatMap((item) =>
-            item.children
-              ? item.children.map((c) => ({ label: c.label, href: c.href }))
-              : [{ label: item.label, href: item.href ?? "#" }],
-          ).map((l) => (
-            <li key={l.label + l.href}>
-              <Link
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="block py-2.5 text-sm font-semibold text-foreground"
-              >
-                {l.label}
-              </Link>
-            </li>
-          ))}
+          {NAV.map((item) =>
+            item.children ? (
+              <li key={item.label} className="pt-3 first:pt-0">
+                <Link href={item.href ?? "#"} onClick={() => setOpen(false)} className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase">{item.label}</Link>
+                <ul>
+                  {item.children.map((c) => (
+                    <li key={c.href}>
+                      <Link href={c.href} onClick={() => setOpen(false)} className="block py-2 text-sm font-semibold text-foreground">
+                        {c.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li key={item.label} className="pt-3">
+                <Link href={item.href ?? "#"} onClick={() => setOpen(false)} className="block py-2 text-sm font-semibold text-foreground">
+                  {item.label}
+                </Link>
+              </li>
+            ),
+          )}
           <li className="pt-2 flex flex-col gap-3">
             <Link
               href="/auth/register"

@@ -405,4 +405,29 @@
     from { opacity: 0; transform: translateY(8px); }
     to   { opacity: 1; transform: translateY(0); }
   }
+
+  /* Scroll reveal: children of .scroll-soft fade and rise as they scroll in. Decorative, so no fallback */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .scroll-soft > :not(.scroll-soft) {
+        animation: soft-rise auto cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 25%;
+      }
+    }
+  }
+  @keyframes soft-rise {
+    from { opacity: 0; transform: translateY(24px); }
+  }
+}
+
+/* Body text for the legal pages */
+@layer components {
+  .legal-prose :where(p, li) { max-width: 110ch; font-size: 1rem; line-height: 1.7; color: var(--landing-muted, var(--muted-foreground)); }
+  .legal-prose :where(ul) { list-style: disc; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+  .legal-prose :where(strong) { color: var(--foreground); font-weight: 600; }
+  .legal-prose :where(a) { color: var(--foreground); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-brand-blue), transparent 50%); text-underline-offset: 4px; }
+  .legal-prose :where(a:hover) { text-decoration-color: var(--color-brand-blue); }
+  .legal-prose :where(code) { font-family: var(--font-mono); font-size: 0.875em; }
+  @media (min-width: 96rem) { .legal-prose :where(p, li) { font-size: 1.0625rem; } }
 }

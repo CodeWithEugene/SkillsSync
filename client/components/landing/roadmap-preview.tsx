@@ -36,7 +36,7 @@ export function RoadmapPreview() {
 
   return (
     <section id="roadmap-preview" aria-labelledby="roadmap-heading" className="mt-8 scroll-mt-14 px-3 pb-4 sm:mt-12 sm:scroll-mt-16 sm:px-6 sm:pb-8">
-      <div className="relative isolate mx-auto max-w-[100rem] overflow-hidden rounded-2xl border border-brand-blue/10 bg-brand-blue/[0.12] px-3 pt-10 text-center text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.5)] backdrop-blur-xl sm:rounded-3xl sm:px-10 sm:pt-16 dark:border-brand-blue/10 dark:bg-brand-blue/[0.12] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]">
+      <div className="scroll-soft relative isolate mx-auto max-w-[100rem] overflow-hidden rounded-2xl border border-brand-blue/10 bg-brand-blue/[0.12] px-3 pt-10 text-center text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.5)] backdrop-blur-xl sm:rounded-3xl sm:px-10 sm:pt-16 dark:border-brand-blue/10 dark:bg-brand-blue/[0.12] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]">
         <span aria-hidden="true" className="pointer-events-none absolute -top-24 left-[10%] -z-10 size-[28rem] rounded-full bg-brand-blue/35 blur-3xl dark:bg-brand-blue/40" />
         <span aria-hidden="true" className="pointer-events-none absolute top-1/3 right-[5%] -z-10 size-[22rem] rounded-full bg-brand-blue/25 blur-3xl dark:bg-brand-blue/30" />
         <span aria-hidden="true" className="pointer-events-none absolute bottom-0 -left-16 -z-10 size-[26rem] rounded-full bg-brand-blue/20 blur-3xl dark:bg-brand-blue/25" />

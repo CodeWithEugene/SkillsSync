@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Toaster } from "sonner"
 import { ThemeProvider } from "@/components/theme-provider"
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL, TAGLINE } from "@/lib/seo"
 import { WagmiProviderWrapper } from "@/components/providers/wagmi-provider"
 import { JsonLd } from "@/components/seo/json-ld"
 import "./globals.css"
@@ -20,18 +21,14 @@ const geistMono = Geist_Mono({
   display: "swap",
 })
 
-const SITE_URL = "https://www.skillssync.xyz"
-const OG_IMAGE = "/og-image.png"
-const TITLE = "SkillsSync (SkillSync) — AI Skill Tracking & Career Readiness Platform"
-const DESCRIPTION =
-  "SkillsSync (SkillSync) turns university coursework, projects, and assignments into verifiable career evidence. Extract demonstrated skills, benchmark against 230+ O*NET career paths, and bridge the gap to top industry roles."
+const TITLE = `${SITE_NAME} | ${TAGLINE}`
 
 export const metadata: Metadata = {
   title: {
     default: TITLE,
     template: "%s | SkillsSync",
   },
-  description: DESCRIPTION,
+  description: SITE_DESCRIPTION,
   applicationName: "SkillsSync",
   authors: [
     { name: "CodeWithEugene", url: "https://codewitheugene.top/" },
@@ -41,35 +38,30 @@ export const metadata: Metadata = {
   keywords: [
     "SkillsSync",
     "SkillSync",
-    "Skills Sync",
-    "Skill Sync",
-    "skills",
-    "skill tracking",
-    "skills tracking",
-    "AI skill extraction",
-    "O*NET skill matching",
-    "career skills",
-    "coursework to career",
-    "student skill portfolio",
-    "career readiness",
-    "job readiness assessment",
-    "industry verified skills",
+    "SkillsSync Global",
+    "skills employers want",
+    "in demand skills Kenya",
+    "which skills to learn",
     "skill gap analysis",
-    "verifiable career evidence",
-    "academic skill mapping",
-    "African graduate careers",
-    "JKUAT skill sync",
-    "skillssync.xyz",
-    "skillsync ai",
-    "university skills to jobs",
-    "technical skills benchmark",
-    "evidence based CV",
+    "career roadmap",
+    "career guidance",
+    "upskilling",
+    "career change",
+    "internship skills",
+    "first job skills",
+    "learning roadmap",
+    "work sample portfolio",
+    "career paths in demand",
+    "jobs in demand Africa",
+    "skills for software engineer",
+    "skills for data analyst",
+    "skills for digital marketing",
   ],
   referrer: "origin-when-cross-origin",
   creator: "CodeWithEugene",
   publisher: "SkillsSync",
   category: "education",
-  classification: "AI Skill Tracking and Career Readiness",
+  classification: "Career guidance and skills planning",
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
@@ -89,26 +81,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "SkillsSync",
+    siteName: SITE_NAME,
     title: TITLE,
-    description: DESCRIPTION,
-    images: [
-      {
-        url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: "SkillsSync — Turn coursework into verifiable career evidence",
-        type: "image/png",
-      },
-    ],
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description: DESCRIPTION,
-    images: [OG_IMAGE],
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url],
     creator: "@CodeWithEugene",
-    site: "@SkillsSync",
+    site: SOCIAL.xHandle,
   },
   icons: {
     icon: [
