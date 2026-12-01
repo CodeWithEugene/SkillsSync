@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server"
 import { HTTP, apiError, readJsonBody } from "../../lib/api-errors"
-import { EMAIL_FROM, EMAIL_FROM_NAME, EMAIL_REPLY_TO } from "../../lib/email/brand"
+import { CONTACT_INBOX, EMAIL_FROM, EMAIL_FROM_NAME } from "../../lib/email/brand"
 import { brevoFetch } from "../../lib/email/client"
 import { escapeHtml, validateContact, type ContactBody } from "../../lib/contact"
 
 /**
- * Public contact form. Emails the team inbox through Brevo with the visitor as reply-to.
+ * Public contact form. Emails CONTACT_INBOX through Brevo with the visitor as reply-to.
  * shortcut: spam defence is a honeypot plus length limits only, add a rate limit if the inbox gets abused.
  */
 export async function POST(request: Request) {
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       method: "POST",
       body: JSON.stringify({
         sender: { name: EMAIL_FROM_NAME, email: EMAIL_FROM },
-        to: [{ email: EMAIL_REPLY_TO, name: EMAIL_FROM_NAME }],
+        to: [{ email: CONTACT_INBOX, name: "Eugene" }],
         replyTo: { email, name },
         subject: `[Contact] ${topic} from ${name}`,
         htmlContent: `<p><strong>From</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p><p><strong>Topic</strong> ${escapeHtml(topic)}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,

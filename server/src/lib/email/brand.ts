@@ -2,6 +2,8 @@ export const EMAIL_LOGO_URL = "https://www.skillssync.xyz/logo.png"
 export const EMAIL_FROM_NAME = "SkillsSync Global"
 export const EMAIL_FROM = "noreply@skillssync.xyz"
 export const EMAIL_REPLY_TO = "hello@skillssync.xyz"
+/** Where contact form messages are delivered, for every topic. */
+export const CONTACT_INBOX = "eugene@skillssync.xyz"
 export const EMAIL_SITE = "https://www.skillssync.xyz"
 export const EMAIL_BRAND = "#0084FF"
 export const EMAIL_INK = "#010205"
