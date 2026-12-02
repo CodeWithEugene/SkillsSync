@@ -18,7 +18,7 @@ overrides:
   sharp: ^0.35.6
   socket.io-parser: ^4.2.6
   source-map-js: ^1.2.2
-  ws: ^8.21.0
+  ws: ^8.23.0
   zod: ^4.6.7
 
 importers:
@@ -56,7 +56,7 @@ importers:
         specifier: 2.46.3
         version: 2.46.3(typescript@5.0.2)(zod@4.6.7)
       ws:
-        specifier: ^8.21.0
+        specifier: ^8.23.0
         version: 8.23.1
       zod:
         specifier: ^4.6.7
@@ -1579,7 +1579,7 @@ packages:
   isows@1.0.7:
     resolution: {integrity: sha512-I1fSfDCZL5P0v33sVqeTDSpcstAg/N+wF5HS033mogOVIp4B+oHC7oOCsA3axAbBSGTJ8QubbNmnIRN/h8U7hg==}
     peerDependencies:
-      ws: ^8.21.0
+      ws: ^8.23.0
 
   iterator.prototype@1.1.5:
     resolution: {integrity: sha512-H0dkQoCa3b2VEeKQBOxFph+JAbcrQdE7KC0UkqwpLmv2EC4P41QXP+rqo9wYodACiG5/WM5s9oDApTU8utwj9g==}
@@ -1753,7 +1753,7 @@ packages:
       '@smithy/hash-node': '>=4.3.0 <5'
       '@smithy/signature-v4': '>=5.4.0 <6'
       undici: '>=5 <9'
-      ws: ^8.21.0
+      ws: ^8.23.0
       zod: ^4.6.7
     peerDependenciesMeta:
       '@aws-sdk/credential-provider-node':
