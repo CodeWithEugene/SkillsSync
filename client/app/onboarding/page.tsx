@@ -177,22 +177,21 @@ export default function OnboardingPage() {
           {Array.from({ length: totalSteps }).map((_, i) => (
             <span
               key={i}
-              className={`h-0.5 flex-1 transition-colors ${
-                i < step ? "bg-primary" : "bg-border"
+              className={`h-1 flex-1 rounded-full transition-colors ${
+                i < step ? "bg-brand-blue" : "bg-border"
               }`}
             />
           ))}
         </div>
 
-        <header className="space-y-2 mb-8">
-          <p className="editorial-eyebrow">{cur.eyebrow}</p>
-          <h1 className="display-serif text-4xl sm:text-5xl leading-[1.02] tracking-tight">
+        <header className="mb-8 space-y-2">
+          <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase">{cur.eyebrow}</p>
+          <h1 className="text-4xl leading-[1.04] font-bold tracking-[-0.045em] normal-case sm:text-5xl">
             {cur.title}
           </h1>
           {cur.help && (
-            <p className="text-sm text-muted-foreground max-w-xl pt-2">{cur.help}</p>
+            <p className="max-w-[65ch] pt-2 text-base leading-relaxed text-landing-muted">{cur.help}</p>
           )}
-          <div className="editorial-rule" />
         </header>
 
         <div className="space-y-6 min-h-[200px]">
@@ -200,7 +199,7 @@ export default function OnboardingPage() {
             <div className="space-y-3 animate-in fade-in-50 duration-500">
               <Label className="text-xs">Target career</Label>
               <CareerPicker value={pickedCareer} onChange={handleCareerPick} autoFocus />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-landing-muted">
                 Type to search the O*NET database — over 1,000 occupations.
               </p>
             </div>
@@ -228,9 +227,10 @@ export default function OnboardingPage() {
 
           {step === 3 && (
             <div className="space-y-3 animate-in fade-in-50 duration-500 max-w-md">
-              <Label htmlFor="currentStudy" className="text-xs">Current programme</Label>
+              <Label htmlFor="currentStudy" className="text-sm font-semibold">Current programme</Label>
               <Input
                 id="currentStudy"
+                className="h-12 rounded-xl px-4 text-base"
                 placeholder="B.Sc. Computer Science, web bootcamp…"
                 value={formData.currentStudy}
                 onChange={(e) => setFormData({ ...formData, currentStudy: e.target.value })}
@@ -241,9 +241,10 @@ export default function OnboardingPage() {
 
           {step === 4 && (
             <div className="space-y-3 animate-in fade-in-50 duration-500 max-w-md">
-              <Label htmlFor="studyYear" className="text-xs">Year of study</Label>
+              <Label htmlFor="studyYear" className="text-sm font-semibold">Year of study</Label>
               <Input
                 id="studyYear"
+                className="h-12 rounded-xl px-4 text-base"
                 placeholder="Year 2, final year, six months in…"
                 value={formData.studyYear}
                 onChange={(e) => setFormData({ ...formData, studyYear: e.target.value })}
@@ -254,16 +255,16 @@ export default function OnboardingPage() {
 
           {step === 5 && (
             <div className="space-y-3 animate-in fade-in-50 duration-500">
-              <Label htmlFor="courses" className="text-xs">Active courses</Label>
+              <Label htmlFor="courses" className="text-sm font-semibold">Active courses</Label>
               <textarea
                 id="courses"
                 rows={4}
-                className="flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 outline-none"
+                className="flex w-full rounded-xl border border-border bg-background px-4 py-3 text-base placeholder:text-landing-muted/70 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 outline-none"
                 placeholder="Intro to Machine Learning, Data Structures, Web Development…"
                 value={formData.courses}
                 onChange={(e) => setFormData({ ...formData, courses: e.target.value })}
               />
-              <p className="text-xs text-muted-foreground">Comma-separated or new lines.</p>
+              <p className="text-xs text-landing-muted">Comma-separated or new lines.</p>
             </div>
           )}
 
@@ -290,25 +291,26 @@ export default function OnboardingPage() {
         </div>
 
         <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 mt-10 pt-6 border-t border-border">
-          <span className="font-mono text-xs tabular text-muted-foreground">
+          <span className="font-mono text-xs tabular text-landing-muted">
             {String(step).padStart(2, "0")} / {String(totalSteps).padStart(2, "0")}
           </span>
           <div className="flex gap-2 sm:justify-end">
             {step > 1 && (
-              <Button type="button" variant="outline" onClick={handleBack}>
+              <Button type="button" variant="outline" onClick={handleBack} className="h-11 rounded-full px-6 font-bold">
                 Back
               </Button>
             )}
             {step < totalSteps ? (
               <Button
                 type="button"
+                className="h-11 rounded-full px-6 font-bold"
                 onClick={handleNext}
                 disabled={step === 1 && !formData.socCode}
               >
                 Continue
               </Button>
             ) : (
-              <Button type="button" onClick={handleSubmit} disabled={isSubmitting}>
+              <Button type="button" onClick={handleSubmit} disabled={isSubmitting} className="h-11 rounded-full px-6 font-bold">
                 {isSubmitting ? "Saving…" : "Complete Setup"}
               </Button>
             )}

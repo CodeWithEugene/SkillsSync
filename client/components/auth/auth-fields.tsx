@@ -36,12 +36,12 @@ export function AuthField({
 }: FieldProps) {
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={id} className="text-[13px] font-medium">
+      <Label htmlFor={id} className="text-sm font-semibold">
         {label}
       </Label>
       <div className="relative">
         <Icon
-          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-landing-muted"
           aria-hidden
         />
         <Input
@@ -53,7 +53,7 @@ export function AuthField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={onFocus}
-          className="h-12 rounded-lg bg-card pl-10"
+          className="h-12 rounded-xl bg-card pl-10"
         />
       </div>
       {extra}
@@ -78,14 +78,14 @@ export function AuthPasswordField({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-3">
-        <Label htmlFor={id} className="text-[13px] font-medium">
+        <Label htmlFor={id} className="text-sm font-semibold">
           {label}
         </Label>
         {extra}
       </div>
       <div className="relative">
         <Lock
-          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-landing-muted"
           aria-hidden
         />
         <Input
@@ -98,12 +98,12 @@ export function AuthPasswordField({
           onChange={(e) => onChange(e.target.value)}
           onFocus={onFocus}
           placeholder={placeholder}
-          className="h-12 rounded-lg bg-card px-10"
+          className="h-12 rounded-xl bg-card px-10"
         />
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm p-1 text-muted-foreground hover:text-foreground"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm p-1 text-landing-muted hover:text-foreground"
           aria-label={visible ? "Hide Password" : "Show Password"}
         >
           {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -128,7 +128,7 @@ export function GoogleButton({
     <Button
       type="button"
       variant="outline"
-      className="h-12 w-full rounded-lg"
+      className="h-12 w-full rounded-full font-bold"
       onClick={onClick}
       disabled={disabled}
     >
@@ -168,7 +168,7 @@ export function AuthDivider({ label = "OR" }: { label?: string }) {
   return (
     <div className="flex items-center gap-3 py-1">
       <span className="h-px flex-1 bg-border" />
-      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-landing-muted">
         {label}
       </span>
       <span className="h-px flex-1 bg-border" />
@@ -186,11 +186,11 @@ export function AuthFooter({
   linkLabel: string
 }) {
   return (
-    <p className="pt-1 text-center text-sm text-muted-foreground">
+    <p className="pt-1 text-center text-sm text-landing-muted">
       {prompt}{" "}
       <Link
         href={href}
-        className="font-semibold text-primary underline-offset-4 hover:underline"
+        className="font-semibold text-brand-blue underline-offset-4 hover:underline"
       >
         {linkLabel}
       </Link>

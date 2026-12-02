@@ -124,10 +124,10 @@ export default function LoginPage() {
       quoteImage="/images/avatars/student-1.jpeg"
     >
       <div className="mb-8 space-y-2">
-        <h1 className="display-serif text-4xl leading-[1.05] tracking-tight sm:text-[2.75rem]">
+        <h1 className="text-4xl leading-[1.04] font-bold tracking-[-0.045em] normal-case sm:text-5xl">
           Welcome Back
         </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-landing-muted">
           Sign in to pick up your skills profile, gap report and roadmap.
         </p>
       </div>
@@ -155,7 +155,7 @@ export default function LoginPage() {
           extra={
             <Link
               href="/auth/reset-password"
-              className="text-xs font-medium text-primary hover:underline underline-offset-4"
+              className="text-xs font-semibold text-brand-blue hover:underline underline-offset-4"
             >
               Forgot Password?
             </Link>
@@ -166,7 +166,7 @@ export default function LoginPage() {
 
         <Button
           type="submit"
-          className="h-12 w-full rounded-lg text-[15px] font-semibold"
+          className="h-12 w-full rounded-full text-[15px] font-bold"
           disabled={isLoading}
         >
           {isLoading ? (
@@ -195,7 +195,7 @@ export default function LoginPage() {
         <Button
           type="button"
           variant="outline"
-          className="h-12 w-full rounded-lg"
+          className="h-12 w-full rounded-full font-bold"
           onClick={() => setShowOtp((v) => !v)}
           disabled={isLoading}
         >
@@ -203,7 +203,7 @@ export default function LoginPage() {
         </Button>
 
         {showOtp && (
-          <div className="space-y-3 rounded-lg border border-border bg-card p-4">
+          <div className="space-y-3 rounded-xl border border-border bg-card p-4">
             <div className="space-y-1.5">
               <Label htmlFor="otp-email" className="text-[13px] font-medium">Email</Label>
               <Input
@@ -213,10 +213,10 @@ export default function LoginPage() {
                 required
                 value={otpEmail}
                 onChange={(e) => setOtpEmail(e.target.value)}
-                className="h-11 rounded-lg"
+                className="h-11 rounded-xl"
               />
             </div>
-            <Button type="button" className="w-full rounded-lg" onClick={handleSendOtp} disabled={isOtpSending}>
+            <Button type="button" className="h-11 w-full rounded-full font-bold" onClick={handleSendOtp} disabled={isOtpSending}>
               {isOtpSending ? (
                 <>
                   <Loader2 className="size-4 animate-spin" />
@@ -237,10 +237,10 @@ export default function LoginPage() {
                     required
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value)}
-                    className="h-11 rounded-lg"
+                    className="h-11 rounded-xl"
                   />
                 </div>
-                <Button type="button" className="w-full rounded-lg" onClick={handleVerifyOtp} disabled={isOtpVerifying}>
+                <Button type="button" className="h-11 w-full rounded-full font-bold" onClick={handleVerifyOtp} disabled={isOtpVerifying}>
                   {isOtpVerifying ? (
                     <>
                       <Loader2 className="size-4 animate-spin" />

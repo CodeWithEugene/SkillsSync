@@ -73,7 +73,7 @@ export function AuthSplitLayout({
                 Home
               </Link>
             </div>
-            <h2 className="display-serif mt-5 max-w-xl text-[2.6rem] leading-[1.05] tracking-tight text-white xl:text-5xl">
+            <h2 className="mt-5 max-w-xl text-balance text-[2.6rem] leading-[1.04] font-bold tracking-[-0.045em] normal-case text-white xl:text-5xl">
               {headline}
             </h2>
           </div>
@@ -81,7 +81,7 @@ export function AuthSplitLayout({
           <figure className="max-w-lg">
             <span
               aria-hidden
-              className="display-serif block text-7xl leading-none text-primary"
+              className="block text-7xl leading-none font-bold text-brand-blue"
             >
               “
             </span>
@@ -105,7 +105,7 @@ export function AuthSplitLayout({
 
           <div>
             <div className="mb-5 flex items-center gap-4">
-              <p className="shrink-0 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-white/55">
+              <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
                 {proofLabel}
               </p>
               <span className="h-px flex-1 bg-white/20" />

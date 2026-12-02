@@ -100,10 +100,10 @@ export default function RegisterPage() {
       quoteImage="/images/avatars/student-2.jpeg"
     >
       <div className="mb-8 space-y-2">
-        <h1 className="display-serif text-4xl leading-[1.05] tracking-tight sm:text-[2.75rem]">
+        <h1 className="text-4xl leading-[1.04] font-bold tracking-[-0.045em] normal-case sm:text-5xl">
           Create Your Account
         </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-landing-muted">
           You&rsquo;ll pick a target career on the next screen. Free to start.
         </p>
       </div>
@@ -159,7 +159,7 @@ export default function RegisterPage() {
           extra={
             validation ? (
               <span
-                className={`font-mono text-[10px] uppercase tracking-widest ${getPasswordStrengthColor(validation.strength)}`}
+                className={`text-xs font-semibold uppercase tracking-[0.16em] ${getPasswordStrengthColor(validation.strength)}`}
               >
                 {validation.strength}
               </span>
@@ -168,15 +168,15 @@ export default function RegisterPage() {
         />
 
         {showPasswordRequirements && password && (
-          <div className="space-y-1 rounded-lg border border-border bg-muted/30 p-3 text-xs">
+          <div className="space-y-1 rounded-xl border border-border bg-muted/30 p-3 text-xs">
             {getPasswordRequirements(password).map((req, i) => (
               <div key={i} className="flex items-center gap-2">
                 {req.met ? (
                   <CheckCircle2 className="size-3.5 shrink-0 text-success" />
                 ) : (
-                  <XCircle className="size-3.5 shrink-0 text-muted-foreground" />
+                  <XCircle className="size-3.5 shrink-0 text-landing-muted" />
                 )}
-                <span className={req.met ? "text-success" : "text-muted-foreground"}>
+                <span className={req.met ? "text-success" : "text-landing-muted"}>
                   {req.text}
                 </span>
               </div>
@@ -206,7 +206,7 @@ export default function RegisterPage() {
 
         <Button
           type="submit"
-          className="h-12 w-full rounded-lg text-[15px] font-semibold"
+          className="h-12 w-full rounded-full text-[15px] font-bold"
           disabled={isLoading}
         >
           {isLoading ? (

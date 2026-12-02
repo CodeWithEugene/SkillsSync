@@ -2,11 +2,13 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import type { MailPreferences } from "@server/lib/email/unsubscribe"
 import { Loader2 } from "lucide-react"
+
+const FIELD =
+  "w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground placeholder:text-landing-muted focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/30 disabled:opacity-60"
+const PRIMARY = "pill pill-ink px-6 py-3 text-sm leading-5 font-bold disabled:opacity-60"
+const SECONDARY = "pill pill-outline px-6 py-3 text-sm leading-5 font-bold hover:border-brand-blue disabled:opacity-60"
 
 const STOP = [
   { title: "Newsletter", body: "Occasional notes from SkillsSync. Not a daily drip." },
@@ -113,10 +115,10 @@ export function UnsubscribeClient({ token, tokenValid, initial }: Props) {
   }
 
   return (
-    <div className="w-full max-w-2xl space-y-10">
-      <header className="space-y-3">
-        <p className="editorial-eyebrow">Email preferences</p>
-        <h1 className="display-serif text-4xl sm:text-5xl leading-[0.95] tracking-tight">
+    <div className="w-full space-y-10 sm:space-y-14">
+      <header className="text-center">
+        <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase">Email Preferences</p>
+        <h1 className="mx-auto mt-3 max-w-[20ch] text-balance text-[clamp(2.25rem,1.15rem+2.35vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.045em] normal-case">
           {optionalOff ? (
             <>
               You&apos;re Unsubscribed
@@ -127,7 +129,7 @@ export function UnsubscribeClient({ token, tokenValid, initial }: Props) {
             </>
           )}
         </h1>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed normal-case">
+        <p className="mx-auto mt-4 max-w-[65ch] text-pretty text-base leading-relaxed text-landing-muted normal-case 2xl:text-lg">
           {masked ? (
             <>
               Preferences for <span className="text-foreground font-medium">{masked}</span>.
@@ -144,10 +146,9 @@ export function UnsubscribeClient({ token, tokenValid, initial }: Props) {
             </>
           )}
         </p>
-        <div className="editorial-rule" />
       </header>
 
-      <div className="grid gap-px bg-border border border-border sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-3 xl:gap-4">
         {[
           {
             label: "Optional mail",
@@ -165,39 +166,39 @@ export function UnsubscribeClient({ token, tokenValid, initial }: Props) {
             hint: "Codes, password, payment",
           },
         ].map((item) => (
-          <div key={item.label} className="bg-card p-5 space-y-1">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+          <div key={item.label} className="flex flex-col gap-2 rounded-xl bg-brand-blue p-5 text-white sm:p-6">
+            <p className="text-xs font-semibold tracking-[0.16em] text-white/85 uppercase">
               {item.label}
             </p>
-            <p className="display-serif text-2xl tracking-tight">{item.value}</p>
-            <p className="text-xs text-muted-foreground leading-snug">{item.hint}</p>
+            <p className="text-2xl leading-tight font-bold tracking-tight normal-case">{item.value}</p>
+            <p className="text-sm text-white/85 leading-snug">{item.hint}</p>
           </div>
         ))}
       </div>
 
       <section className="space-y-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase">
           This will stop
         </p>
-        <div className="grid gap-px bg-border border border-border sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3 xl:gap-4">
           {STOP.map((item) => (
-            <div key={item.title} className="bg-card p-5 space-y-1.5">
+            <div key={item.title} className="rounded-xl border border-border p-5 space-y-1.5 sm:p-6">
               <p className="text-sm font-semibold capitalize">{item.title}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed normal-case">{item.body}</p>
+              <p className="max-w-[75ch] text-base text-landing-muted leading-relaxed normal-case">{item.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="space-y-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase">
           This still sends
         </p>
-        <div className="grid gap-px bg-border border border-border sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3 xl:gap-4">
           {KEEP.map((item) => (
-            <div key={item.title} className="bg-card p-5 space-y-1.5">
+            <div key={item.title} className="rounded-xl border border-border p-5 space-y-1.5 sm:p-6">
               <p className="text-sm font-semibold capitalize">{item.title}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed normal-case">{item.body}</p>
+              <p className="max-w-[75ch] text-base text-landing-muted leading-relaxed normal-case">{item.body}</p>
             </div>
           ))}
         </div>
@@ -210,74 +211,71 @@ export function UnsubscribeClient({ token, tokenValid, initial }: Props) {
       )}
 
       {done === "link_sent" ? (
-        <div className="border border-border bg-card p-6 space-y-3">
-          <p className="display-serif text-2xl tracking-tight">Check Your Inbox.</p>
-          <p className="text-sm text-muted-foreground leading-relaxed normal-case">
+        <div className="rounded-xl border border-border p-5 sm:p-8 space-y-3">
+          <p className="text-2xl leading-tight font-bold tracking-tight normal-case">Check Your Inbox.</p>
+          <p className="max-w-[75ch] text-base text-landing-muted leading-relaxed normal-case">
             If {email || "that address"} receives SkillsSync mail, a preferences link is on the
             way. Opening it does not unsubscribe you — you confirm on the next page.
           </p>
-          <Button
+          <button className={SECONDARY}
             type="button"
-            variant="outline"
             onClick={() => {
               setDone(null)
               setEmail("")
             }}
           >
             Use a Different Address
-          </Button>
+          </button>
         </div>
       ) : done === "resubscribed" ? (
-        <div className="border border-border bg-card p-6 space-y-3">
-          <p className="display-serif text-2xl tracking-tight">Optional Mail Is On Again.</p>
-          <p className="text-sm text-muted-foreground leading-relaxed normal-case">
+        <div className="rounded-xl border border-border p-5 sm:p-8 space-y-3">
+          <p className="text-2xl leading-tight font-bold tracking-tight normal-case">Optional Mail Is On Again.</p>
+          <p className="max-w-[75ch] text-base text-landing-muted leading-relaxed normal-case">
             {prefs?.newsletter
               ? "You're back on product updates and the newsletter."
               : "You're back on product updates. The newsletter is still off unless you join it below."}
           </p>
           {!prefs?.newsletter && (
-            <Button
+            <button className={SECONDARY}
               type="button"
-              variant="outline"
               disabled={busy}
               onClick={() => void setNewsletter(true)}
             >
               {busy ? <Loader2 className="size-4 animate-spin" /> : null}
               Join the Newsletter Too
-            </Button>
+            </button>
           )}
         </div>
       ) : optionalOff ? (
-        <div className="border border-border bg-card p-6 space-y-4">
-          <p className="display-serif text-2xl tracking-tight">Optional Mail Has Stopped.</p>
-          <p className="text-sm text-muted-foreground leading-relaxed normal-case">
+        <div className="rounded-xl border border-border p-5 sm:p-8 space-y-4">
+          <p className="text-2xl leading-tight font-bold tracking-tight normal-case">Optional Mail Has Stopped.</p>
+          <p className="max-w-[75ch] text-base text-landing-muted leading-relaxed normal-case">
             We will not send the newsletter or product updates to this address. Sign-in codes,
             password mail, and payment receipts will still arrive.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button type="button" disabled={busy} onClick={() => void resubscribe(false)}>
+            <button className={PRIMARY} type="button" disabled={busy} onClick={() => void resubscribe(false)}>
               {busy ? <Loader2 className="size-4 animate-spin" /> : null}
               Resubscribe to Product Mail
-            </Button>
-            <Button
+            </button>
+            <button className={SECONDARY}
               type="button"
-              variant="outline"
               disabled={busy}
               onClick={() => void resubscribe(true)}
             >
               Resubscribe and Join the Newsletter
-            </Button>
+            </button>
           </div>
         </div>
       ) : tokenValid ? (
         <div className="space-y-4">
-          <form onSubmit={unsubscribe} className="border border-border bg-card p-6 space-y-4">
-            <p className="display-serif text-2xl tracking-tight">Stop Optional Mail</p>
-            <p className="text-sm text-muted-foreground leading-relaxed normal-case">
+          <form onSubmit={unsubscribe} className="rounded-xl border border-border p-5 sm:p-8 space-y-4">
+            <p className="text-2xl leading-tight font-bold tracking-tight normal-case">Stop Optional Mail</p>
+            <p className="max-w-[75ch] text-base text-landing-muted leading-relaxed normal-case">
               This takes you off the newsletter and product updates in one step. It does not
               delete your account, and it does not stop sign-in, password, or payment mail.
             </p>
-            <Button type="submit" disabled={busy}>
+            <button className={PRIMARY} type="submit" disabled={busy}>
               {busy ? (
                 <>
                   <Loader2 className="size-4 animate-spin" />
@@ -286,36 +284,36 @@ export function UnsubscribeClient({ token, tokenValid, initial }: Props) {
               ) : (
                 "Unsubscribe from Optional Emails"
               )}
-            </Button>
+            </button>
           </form>
-          <div className="border border-border bg-card p-6 space-y-3">
-            <p className="display-serif text-2xl tracking-tight">Newsletter Only</p>
-            <p className="text-sm text-muted-foreground leading-relaxed normal-case">
+          <div className="rounded-xl border border-border p-5 sm:p-8 space-y-3">
+            <p className="text-2xl leading-tight font-bold tracking-tight normal-case">Newsletter Only</p>
+            <p className="max-w-[75ch] text-base text-landing-muted leading-relaxed normal-case">
               {prefs?.newsletter
                 ? "Leave the occasional list without stopping product updates."
                 : "Join the occasional list. Product updates stay as they are."}
             </p>
-            <Button
+            <button className={SECONDARY}
               type="button"
-              variant="outline"
               disabled={busy}
               onClick={() => void setNewsletter(!prefs?.newsletter)}
             >
               {busy ? <Loader2 className="size-4 animate-spin" /> : null}
               {prefs?.newsletter ? "Leave the Newsletter" : "Join the Newsletter"}
-            </Button>
+            </button>
           </div>
         </div>
       ) : (
-        <form onSubmit={requestLink} className="border border-border bg-card p-6 space-y-4">
-          <p className="display-serif text-2xl tracking-tight">Request a Preferences Link</p>
-          <p className="text-sm text-muted-foreground leading-relaxed normal-case">
+        <form onSubmit={requestLink} className="rounded-xl border border-border p-5 sm:p-8 space-y-4">
+          <p className="text-2xl leading-tight font-bold tracking-tight normal-case">Request a Preferences Link</p>
+          <p className="max-w-[75ch] text-base text-landing-muted leading-relaxed normal-case">
             Enter the address SkillsSync writes to. We email a signed link — we do not
             unsubscribe you from this page, so nobody else can change your mail.
           </p>
-          <div className="space-y-1.5">
-            <Label htmlFor="email">Email</Label>
-            <Input
+          <div className="max-w-md">
+            <label htmlFor="email" className="mb-1.5 block text-sm font-semibold">Email address</label>
+            <input
+              className={FIELD}
               id="email"
               type="email"
               required
@@ -326,7 +324,7 @@ export function UnsubscribeClient({ token, tokenValid, initial }: Props) {
               placeholder="you@email.com"
             />
           </div>
-          <Button type="submit" disabled={busy}>
+          <button className={PRIMARY} type="submit" disabled={busy}>
             {busy ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
@@ -335,11 +333,11 @@ export function UnsubscribeClient({ token, tokenValid, initial }: Props) {
             ) : (
               "Email Me a Preferences Link"
             )}
-          </Button>
+          </button>
         </form>
       )}
 
-      <p className="text-xs text-muted-foreground leading-relaxed normal-case">
+      <p className="text-xs text-landing-muted leading-relaxed normal-case">
         Have an account?{" "}
         <Link href="/auth/login" className="text-foreground underline underline-offset-4">
           Sign In

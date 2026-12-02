@@ -66,13 +66,13 @@ export function OnboardingSplitLayout({
           </div>
 
           <div className="max-w-lg">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-white/55">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
               {overlayKicker}
             </p>
-            <h2 className="display-serif mt-4 text-[2.6rem] leading-[1.08] tracking-tight text-white xl:text-5xl">
+            <h2 className="mt-4 text-balance text-[2.6rem] leading-[1.04] font-bold tracking-[-0.045em] normal-case text-white xl:text-5xl">
               {overlayHeadline}
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-white/75">{overlayBody}</p>
+            <p className="mt-5 text-base leading-relaxed text-white/85">{overlayBody}</p>
           </div>
         </div>
       </aside>

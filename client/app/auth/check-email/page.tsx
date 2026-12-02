@@ -15,10 +15,10 @@ export default function CheckEmailPage() {
         <div className="inline-flex size-14 items-center justify-center rounded-full border border-border bg-card">
           <Mail className="size-6 text-primary" />
         </div>
-        <h1 className="display-serif text-4xl leading-[1.05] tracking-tight sm:text-[2.75rem]">
+        <h1 className="text-4xl leading-[1.04] font-bold tracking-[-0.045em] normal-case sm:text-5xl">
           Check Your Email
         </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-landing-muted">
           We sent a confirmation link. Click it to activate your account, then sign in.
         </p>
       </div>

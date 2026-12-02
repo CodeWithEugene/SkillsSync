@@ -56,10 +56,10 @@ export default function ResetPasswordPage() {
       quoteImage="/images/avatars/student-1.jpeg"
     >
       <div className="mb-8 space-y-2">
-        <h1 className="display-serif text-4xl leading-[1.05] tracking-tight sm:text-[2.75rem]">
+        <h1 className="text-4xl leading-[1.04] font-bold tracking-[-0.045em] normal-case sm:text-5xl">
           Reset Your Password
         </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-landing-muted">
           {emailSent
             ? "Check your email for the reset link."
             : "We'll send a link to your inbox."}
@@ -72,7 +72,7 @@ export default function ResetPasswordPage() {
             <CheckCircle2 className="size-5 text-success flex-shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="text-sm font-medium text-success">Email sent.</p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-landing-muted">
                 The link expires in 60 minutes.
               </p>
             </div>
@@ -98,7 +98,7 @@ export default function ResetPasswordPage() {
             />
           </div>
           {error && <p className="text-xs text-destructive">{error}</p>}
-          <Button type="submit" className="w-full" disabled={isLoading}>
+          <Button type="submit" className="h-12 w-full rounded-full font-bold" disabled={isLoading}>
             {isLoading ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
@@ -108,7 +108,7 @@ export default function ResetPasswordPage() {
               "Send Reset Link"
             )}
           </Button>
-          <p className="text-center text-xs text-muted-foreground pt-2">
+          <p className="text-center text-xs text-landing-muted pt-2">
             Remembered it?{" "}
             <Link
               href="/auth/login"

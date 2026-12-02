@@ -85,10 +85,10 @@ export default function UpdatePasswordPage() {
       quoteImage="/images/avatars/student-1.jpeg"
     >
       <div className="mb-8 space-y-2">
-        <h1 className="display-serif text-4xl leading-[1.05] tracking-tight sm:text-[2.75rem]">
+        <h1 className="text-4xl leading-[1.04] font-bold tracking-[-0.045em] normal-case sm:text-5xl">
           New Password
         </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-landing-muted">
           Choose a passphrase you have not used here before.
         </p>
       </div>
@@ -99,12 +99,12 @@ export default function UpdatePasswordPage() {
                 <CheckCircle2 className="size-10 text-success" />
                 <div className="space-y-1">
                   <p className="text-sm font-semibold text-success">Password updated.</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-landing-muted">
                     Redirecting to sign-in in {countdown}s…
                   </p>
                 </div>
               </div>
-              <Button onClick={() => router.push("/auth/login")} className="w-full">
+              <Button onClick={() => router.push("/auth/login")} className="h-12 w-full rounded-full font-bold">
                 Go To Sign In
               </Button>
             </div>
@@ -115,7 +115,7 @@ export default function UpdatePasswordPage() {
                   <Label htmlFor="password" className="text-xs">New password</Label>
                   {validation && (
                     <span
-                      className={`font-mono text-[10px] uppercase tracking-widest ${getPasswordStrengthColor(validation.strength)}`}
+                      className={`text-xs font-semibold uppercase tracking-[0.16em] ${getPasswordStrengthColor(validation.strength)}`}
                     >
                       {validation.strength}
                     </span>
@@ -140,9 +140,9 @@ export default function UpdatePasswordPage() {
                         {req.met ? (
                           <CheckCircle2 className="size-3.5 text-success shrink-0" />
                         ) : (
-                          <XCircle className="size-3.5 text-muted-foreground shrink-0" />
+                          <XCircle className="size-3.5 text-landing-muted shrink-0" />
                         )}
-                        <span className={req.met ? "text-success" : "text-muted-foreground"}>
+                        <span className={req.met ? "text-success" : "text-landing-muted"}>
                           {req.text}
                         </span>
                       </div>
@@ -167,7 +167,7 @@ export default function UpdatePasswordPage() {
 
               {error && <p className="text-xs text-destructive">{error}</p>}
 
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button type="submit" className="h-12 w-full rounded-full font-bold" disabled={isLoading}>
                 {isLoading ? (
                   <>
                     <Loader2 className="size-4 animate-spin" />

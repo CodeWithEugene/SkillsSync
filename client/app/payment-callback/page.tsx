@@ -46,32 +46,32 @@ export default function PaymentCallbackPage() {
   }, [])
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-5 p-6 bg-background text-foreground text-center">
+    <div className="landing-shell flex min-h-screen flex-col items-center justify-center gap-4 bg-background py-16 text-center font-sans text-foreground">
       {status === "verifying" && (
         <>
-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-          <p className="editorial-eyebrow">Verifying</p>
-          <p className="display-serif text-3xl tracking-tight">One Moment.</p>
+          <div className="size-10 animate-spin rounded-full border-2 border-brand-blue border-t-transparent" />
+          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-brand-blue">Verifying</p>
+          <p className="text-3xl leading-tight font-bold tracking-tight normal-case">One Moment.</p>
         </>
       )}
       {status === "success" && (
         <>
-          <p className="editorial-eyebrow text-success">Confirmed</p>
-          <h1 className="display-serif text-4xl sm:text-5xl tracking-tight leading-[1]">
+          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-success">Confirmed</p>
+          <h1 className="text-balance text-[clamp(2.25rem,1.15rem+2.35vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.045em] normal-case">
             Payment Received.
           </h1>
-          <p className="text-sm text-muted-foreground max-w-sm">
+          <p className="max-w-[65ch] text-base leading-relaxed text-landing-muted">
             You can close this window.
           </p>
         </>
       )}
       {status === "failed" && (
         <>
-          <p className="editorial-eyebrow text-destructive">Failed</p>
-          <h1 className="display-serif text-4xl sm:text-5xl tracking-tight leading-[1]">
+          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-destructive">Failed</p>
+          <h1 className="text-balance text-[clamp(2.25rem,1.15rem+2.35vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.045em] normal-case">
             Could Not Verify.
           </h1>
-          <p className="text-sm text-muted-foreground max-w-sm">
+          <p className="max-w-[65ch] text-base leading-relaxed text-landing-muted">
             Please try again from Evidence.
           </p>
         </>
